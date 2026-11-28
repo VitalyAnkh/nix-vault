@@ -24,7 +24,12 @@ in
     masApps = [ ];
     brewsAlsoFromNix = [ "fish" ];
     casksAlsoFromNix = [ ];
-    taps = [ ];
+    taps = [
+      {
+        name = "stablyai/orca";
+        trusted = true;
+      }
+    ];
   };
   shellEnvironment = {
     fishEnabled = true;

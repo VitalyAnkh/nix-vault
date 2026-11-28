@@ -21,17 +21,18 @@ in
       kubectl-ai
       cursor-cli
       qrtool
-
-      # Antigravity desktop app (`antigravity`, Antigravity.app on macOS). The
-      # Antigravity IDE is a separate package, pkgs.antigravity-ide.
-      agentPackages.antigravity-hub
     ]
-    # These llm-agents desktop apps are Linux-only upstream.
+    # Linux only. astra installs Antigravity and Orca from Homebrew casks
+    # (hosts/darwin-astra/homebrew.nix), because they update themselves; the
+    # others are not installed on macOS.
     ++ (lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+      # Antigravity desktop app (`antigravity`). The Antigravity IDE is a
+      # separate package, pkgs.antigravity-ide.
+      agentPackages.antigravity-hub
       agentPackages.grok-bot
       agentPackages.orca
       agentPackages.zcode
-      # magpie is the fourth of these, but llm-agents does not package it and
+      # magpie is the fifth of these, but llm-agents does not package it and
       # it owns a user service and an autostart entry, so all of its wiring
       # lives in home/linux/gui/base/magpie.nix instead.
     ])

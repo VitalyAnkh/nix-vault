@@ -12,7 +12,8 @@ let
   };
   fishNixConfig = home.xdg.configFile."fish/conf.d/nix.fish".text or "";
   brewNames = map (brew: brew.name) system.homebrew.brews;
-  caskNames = map (cask: cask.name) system.homebrew.casks;
+  # A cask from a third-party tap is named user/tap/cask; compare its last part.
+  caskNames = map (cask: lib.last (lib.splitString "/" cask.name)) system.homebrew.casks;
   nixPackages = system.environment.systemPackages ++ home.home.packages;
   nixNames = lib.unique (
     map lib.getName nixPackages ++ map (package: package.meta.mainProgram or "") nixPackages
@@ -66,7 +67,8 @@ in
     # Each tool has one source; only Warp's Fish is also provided by Nix.
     brewsAlsoFromNix = lib.intersectLists nixNames brewNames;
     casksAlsoFromNix = lib.intersectLists nixNames caskNames;
-    taps = map (tap: tap.name) system.homebrew.taps;
+    # Homebrew 6 refuses casks from an untrusted third-party tap.
+    taps = map (tap: { inherit (tap) name trusted; }) system.homebrew.taps;
   };
   shellEnvironment = {
     fishEnabled = home.programs.fish.enable;

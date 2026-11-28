@@ -259,6 +259,16 @@ Nix 声明 astra 需要哪些 Homebrew 包，Homebrew 负责安装和更新它�
     `/Applications/UURemote.app`，还装入以 root 运行的 LaunchDaemon `com.netease.uuremote.daemon`
     和每个登录会话的 LaunchAgent
     `com.netease.uuremote.agent`，前者开机运行，后者在登录时运行，退出后都由 launchd 重启；不想让它常驻时，在“系统设置 > 通用 > 登录项与扩展”中关闭它的后台运行。要让别的设备控制这台 Mac，需在“系统设置 > 隐私与安全性”中给它“屏幕录制”和“辅助功能”权限；只用它控制别的设备时不需要。
+  - Google Antigravity（管理多个编程代理的桌面应用）用 `antigravity`
+    cask，会自行更新；Linux 主机用 llm-agents 的 `antigravity-hub`。cask 只安装
+    `/Applications/Antigravity.app`，没有 `antigravity` 命令，在终端中用 `open -a Antigravity`
+    打开。它的命令行工具 `agy`（llm-agents 的 `antigravity-cli`）仍由 Nix 安装；Antigravity
+    IDE 是另一个软件。数据在 `~/Library/Application Support/Antigravity`、`~/.antigravity` 和
+    `~/.gemini/antigravity`，与安装来源无关。
+  - Orca（stablyai 的多代理编程工具）用厂商 tap `stablyai/orca` 中的 cask
+    `stablyai/orca/orca`，会自行更新，并把 `orca` 命令链接到
+    `/opt/homebrew/bin`。Homebrew 官方仓库的 `orca`
+    cask 是 Plotly 的 Orca，不是同一个软件。Linux 主机的 Orca 来自 llm-agents；llm-agents 也构建 macOS 版，但 Orca 会自行更新，按上面第一条规则用 cask。
 - **Mac App Store 的应用**：astra 不用 `homebrew.masApps`，一个都不声明，`evalTests`
   检查它为空。`masApps` 在 `cleanup = "check"` 下是全有全无的：清单里只要有一条 `mas`
   行，`brew bundle cleanup` 就会把所有未声明的 App
@@ -311,7 +321,9 @@ nix-darwin 激活时，Homebrew 一步位于字体和 NVRAM 之后、HM 之前�
 - 共享的 `modules/darwin/apps.nix` 使用 `cleanup = "zap"` 和 `autoUpdate = true`，astra 不导入。
 - nix-homebrew 会接管现有的
   `/opt/homebrew`，并从 GitHub 获取 tap；astra 继续使用自行安装的 Homebrew 和国内镜像。
-- 不声明第三方 tap。确需使用时，为它设置 `trusted`：Homebrew 6 起拒绝加载未信任 tap 中的包。
+- 第三方 tap 只用于 Homebrew 官方仓库没有的软件，目前只有 Orca 的 `stablyai/orca`。tap 要声明在
+  `homebrew.taps` 中并设置 `trusted`：Homebrew 6 起拒绝加载未信任 tap 中的包；未声明的 tap 会被
+  `brew bundle cleanup` 列出，使激活检查失败。
 
 维护命令：
 

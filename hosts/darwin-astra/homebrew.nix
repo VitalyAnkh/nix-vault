@@ -28,6 +28,15 @@
     # `brew bundle check` and `brew bundle cleanup` read the generated Brewfile.
     global.brewfile = true;
 
+    # Third-party taps, only for apps missing from Homebrew's own repositories. Since
+    # Homebrew 6 a tap must be trusted before its casks load.
+    taps = [
+      {
+        name = "stablyai/orca";
+        trusted = true;
+      }
+    ];
+
     # Apps that update themselves or need the vendor's installation in /Applications,
     # plus Godot's official release (pkgs.godot builds Godot's development branch).
     casks = [
@@ -35,6 +44,9 @@
       "android-platform-tools"
       # Google's IDE; its setup wizard installs the SDK in ~/Library/Android/sdk.
       "android-studio"
+      # Google Antigravity, the agent desktop app (llm-agents' antigravity-hub on Linux).
+      # Its CLI `agy` and the Antigravity IDE are separate.
+      "antigravity"
       # Bambu Lab's slicer; nixpkgs builds it for Linux only.
       "bambu-studio"
       # Mozilla's release build; the Linux hosts install Firefox from Nix.
@@ -45,6 +57,9 @@
       "karabiner-elements"
       "microsoft-edge"
       "obsidian"
+      # Orca, the editor for parallel coding agents, from its vendor's tap; the Linux
+      # hosts install it from llm-agents. Homebrew's own `orca` cask is Plotly's Orca.
+      "stablyai/orca/orca"
       # NetEase UU Remote (网易UU远程); its pkg installs a launch daemon and agent.
       "uuremote"
       "warp"
