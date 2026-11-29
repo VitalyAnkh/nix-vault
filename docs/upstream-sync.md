@@ -810,6 +810,82 @@ non-conflicting hunks，上游也没有删除文件。`darwin.reviewed`
   `nix-prefetch-url --unpack --name source --print-path <归档 URL> <base32>`，它会复现出同一个 FOD 路径；缓存路径用
   `nix copy --from <cache> <path>`（签名照常校验）。取完之后构建一次通过。
 
+### 2026-11-29：合入 fa6cded1
+
+在 astra 上合并（8078a3c3），在 eva 上验证。上游这一段有 3 个提交，没有修改 ai 主机的文件：
+
+- fa6cded1：`just dsh-web tailnet` 监听本机的 Tailscale
+  IPv4 地址（`tailscale ip -4`），三方合并进小写的 `justfile`，本地的代理和 `no_proxy`
+  改动不变。eva 上可用；astra 只装了 Tailscale.app，`PATH` 中没有 `tailscale`
+  命令（2026-11-29 实测），在 astra 上这个模式会失败。
+- 9b114f5e：上游只在 Linux 上安装 dsh，Mac 改用 dsh 的桌面版。本地的 dsh 来自 llm-agents，不是上游的 nur-ryan4yin 构建。astra 在用它的命令行，`just dsh-web`
+  也调用它，`/Applications`
+  中没有桌面版（2026-11-29 实测）。用户决定 astra 保留命令行版（2026-11-29），`home/base/tui/agents/packages.nix`
+  取本地版本，并在注释中写明原因。
+- 359c05c7：上游在 macOS 上用 launchd 运行 OpenSSH 的 ssh-agent（`services.ssh-agent`），各个 shell 的
+  `SSH_AUTH_SOCK` 改为指向它，理由是 Apple 的 ssh-agent 不接收 `AddKeysToAgent`
+  交给它的 FIDO 密钥。这个提交重新加入了
+  `home/darwin/ssh.nix`，本地一直保留着这个文件，所以是 add/add 冲突。astra 上实测（2026-11-29）：`~/.ssh`
+  中只有一个没有密码的 ED25519 私钥，没有 FIDO（`-sk`）密钥；Apple 的 agent 中没有密钥；`~/.ssh/config`
+  不由 Home Manager 管理，其中没有 `AddKeysToAgent` 和
+  `UseKeychain`。所以 agent 在 astra 上不带来便利：ssh 直接读私钥文件，也不用输入密码。改用之后反而有两处不便：Home
+  Manager 只在各个 shell 的初始化中设置
+  `SSH_AUTH_SOCK`，由 launchd 启动的图形应用仍连 Apple 的 agent，两边 `ssh-add`
+  的密钥不共享；以后给私钥加密码时，也用不上 Apple 钥匙串的
+  `UseKeychain`。用户先选择采用，讨论后撤回，决定不采用（2026-11-29），`home/darwin/ssh.nix`
+  保持本地版本。以后在 astra 上用安全密钥做 SSH 登录、需要把它加进 agent 时，再加
+  `services.ssh-agent.enable = true`。
+
+冲突只有 `home/base/tui/agents/packages.nix` 和
+`home/darwin/ssh.nix`，都按上面的决定取本地版本。`just merge-audit`
+列出这两个文件、`justfile`（理由同上次）和本次更新的 `flake.lock`、`pkgs/_sources`；`packages.nix`
+的 drops non-conflicting
+hunks 正是上游只在 Linux 上安装 dsh 的那部分。上游没有删除文件。`darwin.reviewed`
+推进到 fa6cded1：这一段的 Darwin 改动只有 359c05c7。
+
+合并之后，按用户要求把 llm-agents、antigravity、doomemacs 和 Emacs 更新到最新：
+
+- llm-agents a8e2ca87 → e9d37d94（2026-11-28）：`antigravity-cli` 1.5.17 → 1.5.19，`antigravity-hub`
+  2.35.2 → 2.36.0（只在 Linux 上安装），orca 1.4.277 → 1.4.281，kimi-code 2.8.0 → 2.8.1，pi 1.6.1 →
+  1.7.0；dsh 仍是 0.2.2-rc.5。
+- nixpkgs-master e9917741 → 1d93d4fc（2026-11-28）。Antigravity
+  IDE 仍是 2.9.0，它的更新服务返回的最新稳定版也是 2.9.0（2026-11-29 查询）；eva 和 muon 用到的 pkgs-master 应用路径都没有变化。
+- astra 的 Antigravity 改为来自 cask 之后（70a6c20a），用 `brew upgrade --cask antigravity`
+  升级到 2.36.0。Orca 的 cask 仍是 1.4.279：没有运行
+  `brew update`，它的 tap 没有刷新；Orca 会自行更新。
+- doomemacs（`doomemacs/core`）8b9b1ea1 → 6d989840（2026-11-26）。
+- Emacs 的 IGC pin aae371b6 → 0673a078（多 154 个提交）。`configure.ac` 仍是
+  `AC_INIT 32.0.50`。igc3 已经包含 `.dir-locals.el` 的两个修复：`lisp/files.el` 中有
+  `set-auto-mode--dir-local-valid-p`，`set-auto-mode--from-matching-alist-entry`
+  与打过两个补丁后的版本逐字相同，再应用 nixpkgs 的这两个补丁时 patchPhase 失败。所以两个补丁移到
+  `skippedPatches`，nixpkgs 的 Emacs 补丁只应用原生编译的那一个。
+- 同一个 pin 在 astra 上第一次构建失败：上游 master 的 feab5fe2（igc3 也有）新增的
+  `ffap--darwin-bypass-xcode-p` 对 `(ignore-errors (call-process "xcode-select" ...))` 的结果调用
+  `zerop`。构建沙箱的 `exec-path` 中没有 `xcode-select`，`call-process` 报错，`zerop` 拿到
+  `nil`，加载 ffap 失败，导出 Org 手册时整个构建中止。上游 master 到 2026-11-29 还没修复。8dfd65af 在 Darwin 的
+  `postPatch` 中把它改为 `eql 0`，用
+  `--replace-fail`，上游改动这一行后构建会失败，届时删除。eva 和 muon 的 Emacs 不受影响：非 Darwin 上这个函数不调用
+  `xcode-select`，加入修复后两台重新求值，结果仍是已构建的系统。
+- 网络（2026-11-29）：eva 直连 GitHub 不通，经 7911 的代理可以，所以 `nix flake update`
+  和 nvfetcher 都带 `https_proxy`
+  在 eva 上运行。doomemacs 用 git 取源，经代理也一再因 TLS 中断失败；在 astra 上用
+  `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.version GIT_CONFIG_VALUE_0=HTTP/1.1`
+  让 git 改用 HTTP/1.1 后一次成功。nvfetcher 下载 RoxyBrowser 失败后，把 `source-roxy-browser`
+  从生成文件中删掉了，所以只手动替换了 Emacs 的 rev 和哈希。nix-daemon 不走代理，下载 Emacs 源码的 FOD 会失败，在客户端用
+  `nix-prefetch-url --unpack --name source --print-path <归档 URL> <base32>` 经代理取回。
+
+验证（2026-11-29）：eva 上 `just test` 通过，`just host-diff 70a6c20a eva muon`
+两台都为空；aarch64-darwin 的 eval 测试通过。构建结果：
+
+- eva `dxaqrbdi…`、muon `jhx35b1q…`，在 eva 上构建，GC root 为
+  `~/.cache/nix-vault-roots/{eva,muon}-merge-fa6c`。eva 的内核、initrd、内核参数和 fstab 与正在运行的第 299 代相同；两台的闭包只有上面这些包的版本变化。
+- astra `23aqwmj8…`，GC root 为
+  `~/.cache/nix-vault-roots/astra-merge-fa6c`。与第 24 代相比，闭包少了
+  `antigravity-hub`（改由 cask 安装），其余是上面这些包的版本变化；Brewfile 只多了
+  `cask "antigravity"`。
+
+这一轮只构建，没有激活。
+
 ### 吸收的上游重构
 
 | 上游改动                                                                                              | 本地结果                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -900,7 +976,7 @@ non-conflicting hunks，上游也没有删除文件。`darwin.reviewed`
 | `home/darwin/rime-squirrel.nix`                                                                                                                     | c    | 上游 5e5707dd 删除了它，改用共享的 Rime 模块；本地保留自己的方案                                                                                                                         |
 | `home/base/core/theme.nix`                                                                                                                          | b    | Catppuccin 只用于 Neovim（`autoEnable = false`），其余程序保持各自的主题                                                                                                                 |
 | `modules/base/nix.nix`                                                                                                                              | b    | 用户决定保留 `trusted-users`；上游 #335 出于安全考虑删除了它。substituters 保留本地的列表，不用上游 youko 的缓存代理（58d1af8f）和 ryan4yin.cachix.org（dfa53c71）                       |
-| `home/base/tui/agents/{packages.nix,README.md,dsh.md}`、`flake.nix`                                                                                 | b    | 本地的 agent CLI 列表；dsh 用 llm-agents 的普通构建，不用上游的 nur-ryan4yin 构建及其 Nushell 插件，因此没有 `dsh-nu` input；Codex 用 pnpm 安装                                          |
+| `home/base/tui/agents/{packages.nix,README.md,dsh.md}`、`flake.nix`                                                                                 | b    | 本地的 agent CLI 列表；dsh 用 llm-agents 的普通构建，不用上游的 nur-ryan4yin 构建及其 Nushell 插件，因此没有 `dsh-nu` input；astra 也装，不跟随 9b114f5e；Codex 用 pnpm 安装             |
 | `home/linux/gui/base/vinput`                                                                                                                        | b    | 配置由用户自己管理，不采用上游 #445 的 `config.json`（Ryan 局域网的 ASR 服务和 DeepSeek 场景）、`aqua-provider.py` 和必需的 `EnvironmentFile`；eva 和 muon 继续持久化 `~/.config/vinput` |
 | `hosts/{eva,muon}/default.nix` 中的 exporter                                                                                                        | b    | 关闭 node 和 smartctl exporter，原因见上表                                                                                                                                               |
 | `outputs/x86_64-linux/tests/{cpu-power,microvm-guest-parity}`、`outputs/aarch64-linux/tests/cpu-power`                                              | b    | 主机列表按本地主机改写，原因见上文“2026-10-26：合入 b334336c”                                                                                                                            |
@@ -912,7 +988,7 @@ non-conflicting hunks，上游也没有删除文件。`darwin.reviewed`
 | `home/base/tui/tuios/config.toml`                                                                                                                   | b    | leader 键为 Ctrl+Z                                                                                                                                                                       |
 | `justfile` 的 `clean`                                                                                                                               | b    | 保留 `--older-than 7d`，不像上游 59f194f0 那样清除全部历史 generation                                                                                                                    |
 | `justfile` 的 `dsh-web`                                                                                                                             | b    | 代理用 eva、astra 的 7911，不用上游的 7897（muon 的 Clash Verge 仍在 7897，muon 上 dsh 的请求都会失败）；`no_proxy` 合并已有条目，去掉 Ryan 局域网的地址                                 |
-| `home/darwin/ssh.nix`                                                                                                                               | c    | 上游 b44d2770 改用系统级 SSH 配置并删除此文件；独立 HM 输出 `vitalyr@aarch64-darwin` 不经过 nix-darwin，主机别名只能来自这里                                                             |
+| `home/darwin/ssh.nix`                                                                                                                               | c    | 上游 b44d2770 改用系统级 SSH 配置并删除此文件；独立 HM 输出 `vitalyr@aarch64-darwin` 不经过 nix-darwin，主机别名只能来自这里；不采用 359c05c7 的 ssh-agent（见 2026-11-29 合并）         |
 | `home/darwin/default.nix`                                                                                                                           | b    | Home Manager 26.05 在 Darwin 上默认 `programs.man.package = null`，因此关闭 man 缓存                                                                                                     |
 | `home/darwin/proxy`                                                                                                                                 | b    | 加了启用开关；proxychains 的链接指向 `repoRoot` 下的仓库，而不是上游的 `~/nix-config`                                                                                                    |
 | `home/darwin/karabiner`、`home/darwin/input-source-pro`、`home/darwin/README.md`                                                                    | b    | astra 的键位与输入法                                                                                                                                                                     |

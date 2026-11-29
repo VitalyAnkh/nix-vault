@@ -21,9 +21,11 @@ in
     # agentPackages.codex
     agentPackages.grok
     agentPackages.kimi-code
-    # `dsh` is the llm-agents package for DeepSeek Harness. Upstream installs
-    # nur-ryan4yin's dsh instead, which shims llm-agents' dsh for a nixpkgs
-    # node it cannot boot on (node-addon-require-builtin probe):
+    # `dsh` is the llm-agents package for DeepSeek Harness, on every host:
+    # astra uses this CLI too, and `just dsh-web` runs it. Upstream installs
+    # nur-ryan4yin's dsh instead, and only on Linux (its Macs use the desktop
+    # app); that build shims llm-agents' dsh for a nixpkgs node it cannot boot
+    # on (node-addon-require-builtin probe):
     # nur-ryan4yin.packages.${pkgs.stdenv.hostPlatform.system}.dsh
     agentPackages.dsh
     opencode
