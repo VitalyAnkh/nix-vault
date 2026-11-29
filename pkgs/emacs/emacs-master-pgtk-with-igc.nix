@@ -11,9 +11,10 @@ let
   source-emacs = source-emacs-master-igc;
   isDarwin = stdenv.hostPlatform.isDarwin;
   baseEmacs = if isDarwin then emacs31 else emacs31-pgtk;
-  # No local patches. Of nixpkgs' Emacs patches only native-comp is applied: it
-  # adds the store paths of libgccjit, binutils and (on Darwin) the SDK to
-  # native-comp-driver-options, without which native compilation fails.
+  # No local patches except the Darwin-only ffap fix in postPatch. Of nixpkgs'
+  # Emacs patches only native-comp is applied: it adds the store paths of
+  # libgccjit, binutils and (on Darwin) the SDK to native-comp-driver-options,
+  # without which native compilation fails.
   # The IGC source already has the fixes nixpkgs backports to Emacs 31 as
   # patches: the CVE fixes (master abc802ee and 044b0203) and, checked at igc3
   # 0673a078, the .dir-locals.el code-execution fix (bug#82213) with its
@@ -73,13 +74,24 @@ in
         unknown == [ ]
       ) "emacs: decide whether the IGC source needs nixpkgs' new patches: ${toString unknown}";
       builtins.filter (patch: builtins.elem (patchName patch) appliedPatches) old.patches;
-    postPatch = old.postPatch + ''
-      grep -qF 'AC_INIT([GNU Emacs], [${version}],' configure.ac || {
-        echo "emacs: version ${version} does not match AC_INIT in configure.ac:" >&2
-        grep -F 'AC_INIT(' configure.ac >&2
-        exit 1
-      }
-    '';
+    postPatch =
+      old.postPatch
+      + ''
+        grep -qF 'AC_INIT([GNU Emacs], [${version}],' configure.ac || {
+          echo "emacs: version ${version} does not match AC_INIT in configure.ac:" >&2
+          grep -F 'AC_INIT(' configure.ac >&2
+          exit 1
+        }
+      ''
+      # Upstream bug since master feab5fe2 (also in igc3): without xcode-select
+      # on exec-path, as in the build sandbox, ffap--darwin-bypass-xcode-p calls
+      # zerop on nil, so loading ffap fails and the org manual export aborts the
+      # build. The function returns nil at once off Darwin. --replace-fail stops
+      # the build once upstream changes the line; drop this then.
+      + lib.optionalString isDarwin ''
+        substituteInPlace lisp/ffap.el \
+          --replace-fail '(not (zerop (ignore-errors' '(not (eql 0 (ignore-errors'
+      '';
     # IGC builds the MPS copy bundled in its source tree (mps/); no system libmps is linked.
     configureFlags =
       old.configureFlags
