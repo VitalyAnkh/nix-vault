@@ -101,7 +101,9 @@ git fetch ryan main
    - 逐个核对上游中涉及 ai 主机的提交：`git log --format='%h %s' <merge base>..ryan/main -- hosts/idols-ai home/hosts/linux/idols-ai.nix outputs/x86_64-linux/src/idols-ai.nix`。每个提交要么已在 eva 上生效（迁移过来，或经共享模块自动生效），要么不适用于 eva，要么在下文的合并表格中记录了用户的决定；其余的都要问用户。只看冲突和主机差异会漏掉 eva 从未跟随的改动。
 
 5. **验证。**
-   - `just test`（`evalTests` 也包含 Darwin 主机的测试）。
+   - `just test`（`evalTests`
+     也包含 Darwin 主机的测试）。合并中的每次修改之后都要重跑，包括为修复构建失败而改的 pin 和补丁列表。`evalTests`
+     遇到第一个失败的系统就报错退出，Linux 的测试失败时看不到 Darwin 的测试结果。
    - 构建 eva 和 muon：`nix build --max-jobs 8 --cores 8 --no-link .#nixosConfigurations.<主机>.config.system.build.toplevel`。
    - 构建 astra：
      `nix build --no-write-lock-file --max-jobs 8 --cores 8 --out-link result-astra .#darwinConfigurations.astra.system`。
@@ -875,7 +877,10 @@ hunks 正是上游只在 Linux 上安装 dsh 的那部分。上游没有删除�
   `nix-prefetch-url --unpack --name source --print-path <归档 URL> <base32>` 经代理取回。
 
 验证（2026-11-29）：eva 上 `just test` 通过，`just host-diff 70a6c20a eva muon`
-两台都为空；aarch64-darwin 的 eval 测试通过。构建结果：
+两台都为空；aarch64-darwin 的 eval 测试通过。更正（2026-11-30）：这两项测试是在 e4041130 把两个
+`.dir-locals.el` 补丁移到 `skippedPatches`
+之前跑的，之后没有重跑。e4041130之后测试的期望值已经过时，`just test`
+实际会失败，见下一节。构建结果：
 
 - eva `dxaqrbdi…`、muon `jhx35b1q…`，在 eva 上构建，GC root 为
   `~/.cache/nix-vault-roots/{eva,muon}-merge-fa6c`。eva 的内核、initrd、内核参数和 fstab 与正在运行的第 299 代相同；两台的闭包只有上面这些包的版本变化。
@@ -883,6 +888,45 @@ hunks 正是上游只在 Linux 上安装 dsh 的那部分。上游没有删除�
   `~/.cache/nix-vault-roots/astra-merge-fa6c`。与第 24 代相比，闭包少了
   `antigravity-hub`（改由 cask 安装），其余是上面这些包的版本变化；Brewfile 只多了
   `cask "antigravity"`。
+
+这一轮只构建，没有激活。
+
+### 2026-11-30：上游没有新提交，只更新依赖
+
+`ryan/main` 仍是 fa6cded1，没有要合并的提交，`darwin.reviewed`
+不变。这一轮在 astra 上更新依赖，在 eva 上验证 eva 和 muon：
+
+- llm-agents e9d37d94 → 541bbe73：antigravity-cli 1.5.19 → 1.5.20，orca 1.4.281 → 1.4.282，opencode2
+  2.4.2 → 2.4.3。
+- nixpkgs-master 1d93d4fc → 6997c1d6：Linux 主机上取自 `pkgs-master` 的 OrcaSlicer 2.4.2 →
+  2.5.3。Antigravity IDE 仍是 2.9.0，与它的更新服务返回的最新稳定版相同。astra 上的 Antigravity
+  cask 已是最新的 2.36.0；Orca 的 cask 有 1.4.283，Orca.app 自己更新，没有用 brew 升级。
+- doomemacs 6d989840 之后没有新提交，不变。
+- Emacs 的 IGC pin 0673a078 → 3b21fef2，手动修改 `pkgs/_sources/generated.{json,nix}`
+  中的 rev 和哈希。`configure.ac` 仍是 32.0.50；`lisp/files.el` 没有变化，所以两个 `.dir-locals.el`
+  补丁仍在 `skippedPatches` 中；ffap 中对 `xcode-select` 结果调用 `zerop` 的那一行仍在，Darwin 上的
+  `--replace-fail` 修复仍然需要。
+- fe069549 修正测试：e4041130 把两个 `.dir-locals.el` 补丁移到了 `skippedPatches`，但
+  `emacs-package`（Linux）和
+  `darwin-packages`（Darwin）两个测试的期望值仍列着它们，所以从 e4041130 起 `just test`
+  就会失败。现在两个期望值都只有 `native-comp-driver-options-30.patch`。`evalTests`
+  遇到第一个失败的系统就报错退出，所以 eva 上只报了 Linux 的那一个，Darwin 的同类错误是查看代码时发现的。
+- 这一轮从 astra 用 SSH 密码认证登录 eva（`-o PreferredAuthentications=password`），所有命令复用同一个 ControlMaster 连接。
+
+验证（2026-11-30）：
+
+- eva 上，`just test`
+  在 fe069549 上通过（包括 Darwin 主机的测试）。`just host-diff ca8c3e6c eva muon`
+  两台都为空。astra 上，aarch64-darwin 的 eval 测试通过。
+- eva `0lazw2yb…`、muon `f48srgv4…`，在 eva 上构建，GC root 为
+  `~/.cache/nix-vault-roots/{eva,muon}-update-1130`。eva 的内核、initrd、内核参数和 fstab 与正在运行的第 299 代相同。与上一轮的构建相比，两台的闭包有两类变化：
+  - 上面这些包的版本变化；
+  - orca 1.4.282 和 OrcaSlicer
+    2.5.3 带来的第二份 git、openssh、python3、uv、xvfb、opencascade 等依赖。orca 用的是 llm-agents 自带的 nixpkgs。
+- astra `frfg16hx…`，GC root 为 `~/.cache/nix-vault-roots/astra-update-1130`。与上一轮的 `23aqwmj8…`
+  相比，只有 antigravity-cli、Emacs、opencode2 和它们的依赖变化；Brewfile、launchd 的 plist 和 Home
+  Manager 的 LaunchAgents 都相同。
+- fe069549 只改测试文件。在它上面重新求值，三台主机都得到上面已构建的系统。
 
 这一轮只构建，没有激活。
 
