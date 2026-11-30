@@ -803,10 +803,10 @@
     "mysecrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1794285132,
-        "narHash": "sha256-drFhgChjJ0vfMxM2d+qgxDEVnXSAsMi8jK5o8GjW+ns=",
+        "lastModified": 1796039014,
+        "narHash": "sha256-tlTN2u0QUGsuknq0ud5a75dsmeWoEIRGkjj+0snl0Lg=",
         "ref": "refs/heads/main",
-        "rev": "fe116f03940fed8855084685643870a99cc99d56",
+        "rev": "7f84beb29cdcf70fec16c2c6ac48ce65c2fb49b7",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/VitalyAnkh/vr-nix-secrets.git"
