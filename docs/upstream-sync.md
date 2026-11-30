@@ -928,7 +928,10 @@ hunks 正是上游只在 Linux 上安装 dsh 的那部分。上游没有删除�
   Manager 的 LaunchAgents 都相同。
 - fe069549 只改测试文件。在它上面重新求值，三台主机都得到上面已构建的系统。
 
-这一轮只构建，没有激活。
+eva 和 muon 只构建，没有激活。astra 于 2026-11-30 17:47 激活为第 25 代：激活前退出了 Home
+Manager 那份 Antigravity（新系统不再安装它），Homebrew 和 Home Manager 的检查都通过；激活后
+`/etc/static` 与当前系统一致。Emacs 换了版本，随后从干净的登录 shell 运行了
+`doom sync -e -b`（9 分钟，没有错误）。
 
 ### 吸收的上游重构
 
