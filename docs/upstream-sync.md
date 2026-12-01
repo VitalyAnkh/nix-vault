@@ -933,6 +933,40 @@ Manager 那份 Antigravity（新系统不再安装它），Homebrew 和 Home Man
 `/etc/static` 与当前系统一致。Emacs 换了版本，随后从干净的登录 shell 运行了
 `doom sync -e -b`（9 分钟，没有错误）。
 
+### 2026-12-01：上游没有新提交，只更新依赖
+
+`ryan/main` 仍是 fa6cded1，没有要合并的提交，`darwin.reviewed`
+不变。astra 和 eva 上都没有未推送的本地提交。同一天上午，ad91ef25 更新了
+`mysecrets`，08ab4772 把 uu-remote-linux 从 0.2.64 更新到 0.2.71，eva 先后在线切换为第 302 代和第 303 代。这一轮在 astra 上更新依赖，在 eva 上验证 eva 和 muon：
+
+- llm-agents 541bbe73 → 31fa4e3b：antigravity-cli 1.5.20 → 1.5.21，orca 1.4.282 →
+  1.4.283。主机用到的其他包（antigravity-hub、codex、dsh、grok、grok-bot、kimi-code、opencode2、pi、zcode）版本不变。
+- nixpkgs-master 6997c1d6 → b29df482：取自 `pkgs-master` 的应用版本都不变。Antigravity
+  IDE 仍是 2.9.0，与它的更新服务返回的最新稳定版相同；astra 上的 Antigravity
+  cask 已是最新的 2.36.0。
+- uu-remote-linux 0.2.71 →
+  0.2.72：上游有两个提交，把报告给网易服务器的客户端版本改为 4.49.0.6162，以修复登录错误 2007。上游没有修改 Nix 文件和模块。
+- doomemacs 6d989840 之后没有新提交，`mysecrets` 也没有新提交，两者不变。
+- Emacs 的 IGC pin 3b21fef2 → 88ad7acd（13 个提交，只改 C 源码和
+  `admin/notes/igc.changelog`），手动修改 `pkgs/_sources/generated.{json,nix}`
+  中的 rev 和哈希。`configure.ac`、`lisp/files.el` 和 `lisp/ffap.el` 都没有变化，两个
+  `.dir-locals.el` 补丁仍在 `skippedPatches` 中，Darwin 上的 ffap 修复仍然需要。
+
+验证（2026-12-01）：
+
+- eva 上 `just test` 通过（`evalTests` 为 `true`）。`just host-diff 08ab4772 eva muon`：eva 只有
+  `NAUTILUS_4_EXTENSION_DIR`
+  指向新的 system-path（uu-remote-linux 是 eva 的系统包），muon 为空。astra 上 aarch64-darwin 的 eval 测试通过。
+- eva `niivf6lf…`、muon `k3qcdgjl…`，在 eva 上构建，GC root 为
+  `~/.cache/nix-vault-roots/{eva,muon}-update-1201`。eva 的内核、initrd、内核参数、init 和 fstab 与正在运行的第 303 代相同。eva 与第 303 代相比、muon 与上午构建的
+  `jwa8ddwr…`
+  相比，闭包变化相同：上面这些包的版本变化，以及 nixpkgs-master 中的 OrcaSlicer 改用的 uv 0.13.9 →
+  0.13.10。
+- astra `lyilycf3…`，GC root 为
+  `~/.cache/nix-vault-roots/astra-update-1201`。与正在运行的第 25 代相比，只有 antigravity-cli 和 Emacs 变化；Brewfile 和 launchd 的 plist 都相同。
+
+这一轮只构建，没有激活。Emacs 换了版本，各主机切换后要运行 `doom sync`。
+
 ### 吸收的上游重构
 
 | 上游改动                                                                                              | 本地结果                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
