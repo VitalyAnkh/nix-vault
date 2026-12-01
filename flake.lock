@@ -1689,11 +1689,11 @@
         "systems": "systems_5"
       },
       "locked": {
-        "lastModified": 1795264122,
-        "narHash": "sha256-JOwLs8eT2rIeyB5r1ppwoDNx+jALl8UipW4alOvtT7I=",
+        "lastModified": 1795950429,
+        "narHash": "sha256-uVSdMfm26sc8dnglHcit/75ViAKNSpAmM19s6E4nzxk=",
         "owner": "VallierDev",
         "repo": "uu-remote-linux",
-        "rev": "e48e418b90ef3b4c202b211f02aff5a97b2e1781",
+        "rev": "bedbed667e3a82497537ae46d2e6051a5b42b71c",
         "type": "github"
       },
       "original": {
