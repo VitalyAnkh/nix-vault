@@ -985,6 +985,12 @@ Manager 那份 Antigravity（新系统不再安装它），Homebrew 和 Home Man
 IDE 仍是 Google 稳定版 2.9.0，原有 nixpkgs 来源不变；astra 的桌面应用仍由 Homebrew 管理。Doom
 Emacs 更新至 348189fb，Emacs IGC 更新至 f45c9b5c，Magpie 更新至 0.1.5594。
 
+验证：EVA 与 MUON 均以 `--max-jobs 8 --cores 8` 完成构建；离线 `evalTests` 返回
+`true`。`just host-diff a1a8eca8 eva muon` 只报告两台主机各新增 MiniMax
+Code。合并审计的差异均为本文所列的取舍和依赖更新。更广的 `nix flake check --no-build` 在
+`packages.x86_64-linux.aquamarine` 安装 ISO 的 `boot.initrd.systemd.emergencyAccess`
+处失败，合并前的 a1a8eca8 可复现。不在 EVA 上构建 astra，也没有激活任何主机。
+
 ### 吸收的上游重构
 
 | 上游改动                                                                                              | 本地结果                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
