@@ -194,9 +194,16 @@ Every host shares the origin `pam://ryan4yin`, so one registration covers idols-
 Servers and agent hosts (`modules/nixos/server/ssh-agent-sudo.nix`) run pam_rssh: sudo there sends a
 challenge back through the forwarded agent, and the CanoKey signs it after a touch. Nothing to
 enroll beyond the SSH key below. Only the `canokeySshKeys` count, so a file key in the agent cannot
-satisfy sudo. Agent forwarding is on for `192.168.*` and the `hostsAddr` aliases
+satisfy sudo. Agent forwarding is on for `192.168.*` when personal SSH settings are enabled
 ([ssh.nix](../home/base/tui/ssh.nix)); without a forwarded agent, or with the key unplugged, sudo
 asks for the password.
+
+Other addresses, such as a tailnet IP, forward only with `ssh -A` unless a local SSH fragment
+enables forwarding. Without forwarding, the server falls back to its own agent, so sudo asks for the
+password and git can fail with `agent refused operation`. This fork keeps 30-second SSH connection
+reuse by default and 30 minutes for `hostsAddr` aliases and `192.168.*`. A reused connection
+inherits the master's forwarding setting; use `ssh -A -S none <host>` to open a fresh connection
+without ending an existing session.
 
 While a session is open, root on that server can also use the forwarded agent. Each signature still
 needs a touch, so an unexpected blink is the signal to refuse it.

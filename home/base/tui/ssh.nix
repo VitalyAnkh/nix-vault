@@ -58,14 +58,14 @@ in
         ServerAliveCountMax = 3;
         HashKnownHosts = false;
         UserKnownHostsFile = "~/.ssh/known_hosts";
-        # A connection reused within 30 s needs no new touch.
+        # Use a fresh connection when changing agent forwarding.
         ControlMaster = "auto";
         ControlPath = "~/.ssh/master-%r@%n:%p";
         ControlPersist = "30s";
       };
 
       "github.com" = lib.mkIf cfg.enable {
-        # avoid clash fake-IP6 hang, see hosts/eva/proxy.nix
+        # Avoid Clash fake-IP6 hangs (see hosts/eva/proxy.nix).
         AddressFamily = "inet";
         HostName = "ssh.github.com";
         Port = 443;

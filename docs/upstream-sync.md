@@ -967,6 +967,24 @@ Manager 那份 Antigravity（新系统不再安装它），Homebrew 和 Home Man
 
 这一轮只构建，没有激活。Emacs 换了版本，各主机切换后要运行 `doom sync`。
 
+### 2026-12-04：合入 b49a1dc3
+
+这一轮只有
+[#540](https://github.com/ryan4yin/nix-config/pull/540)。上游将普通主机的 30 秒 SSH 复用缩小到 GitHub 和局域网，避免复用已有的连接时忽略后续的
+`ssh -A`。EVA 当前对普通地址使用 30 秒、局域网使用 30 分钟。本地保留 11 月 22 日已确认的复用策略，也不扩大
+`hostsAddr` 别名的代理转发范围。需要转发又不想复用已有连接时，可用
+`ssh -A -S none <host>`；用法已补入 [security-keys.md](./security-keys.md)。
+
+保留 `modules.ssh.personalConfig`、私有 `~/.ssh/config.d/*`、Linux 的用户自有 `~/.ssh/config`
+和 GitHub 的 IPv4 设置。上游未改 ai 主机、Darwin 专用路径或
+`Justfile`。EVA/MUON 的磁盘、网络、preservation 和本地包流水线未改。
+
+本轮依赖更新：`llm-agents` 31fa4e3b → 6a857f7c，提供 Kimi Code 2.9.0、Grok 1.0.100、Grok Bot
+1.7.0、Orca 1.4.287、Antigravity CLI 1.5.23 和 Hub 2.37.0，并新增 MiniMax Code
+0.8.2（`mcode`）。Orca 和 Antigravity 直接使用上游包，没有本地版本覆盖。Antigravity
+IDE 仍是 Google 稳定版 2.9.0，原有 nixpkgs 来源不变；astra 的桌面应用仍由 Homebrew 管理。Doom
+Emacs 更新至 348189fb，Emacs IGC 更新至 f45c9b5c，Magpie 更新至 0.1.5594。
+
 ### 吸收的上游重构
 
 | 上游改动                                                                                              | 本地结果                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
