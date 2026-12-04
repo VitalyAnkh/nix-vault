@@ -16,13 +16,13 @@ Markdown with no Nix dependency; this module only wires it into place.
   from `agents/skills/`; the inventory is
   [agents/skills/README.md](../../../../agents/skills/README.md). Off unless
   `modules.agents.skills.enable` is set, for the same reason.
-- `packages.nix`: agent CLIs (`grok`, `kimi-code`, `dsh`, `opencode`, `pi`, `antigravity-cli`) from
-  the `llm-agents` flake input, plus `pkgs.ctx7` (the find-docs skill's CLI) and `pkgs.mcp-grafana`
-  (the Grafana MCP server). `opencode` is llm-agents' `opencode2` (OpenCode V2) under its normal
-  command name. Codex is installed through pnpm instead. The desktop agent apps (`antigravity-hub`
-  on every platform; `grok-bot`, `orca`, `zcode` on Linux) are installed by the GUI layer,
-  `home/base/gui/dev-tools.nix`, together with magpie (Linux), which llm-agents does not package and
-  which comes from its own release flake input, `magpie`.
+- `packages.nix`: agent CLIs (`grok`, `kimi-code`, `minimax-code`, `dsh`, `opencode`, `pi`,
+  `antigravity-cli`) from the `llm-agents` flake input, plus `pkgs.ctx7` (the find-docs skill's CLI)
+  and `pkgs.mcp-grafana` (the Grafana MCP server). `opencode` is llm-agents' `opencode2` (OpenCode
+  V2) under its normal command name. Codex is installed through pnpm instead. The desktop agent apps
+  (`antigravity-hub` on every platform; `grok-bot`, `orca`, `zcode` on Linux) are installed by the
+  GUI layer, `home/base/gui/dev-tools.nix`, together with magpie (Linux), which llm-agents does not
+  package and which comes from its own release flake input, `magpie`.
 - `env.nix`: telemetry and auto-update opt-outs for the agents. magpie's (`MAGPIE_NO_STATS`) sits
   beside its package in `dev-tools.nix`, also set for the systemd user manager so that the app
   started from the desktop sees it.

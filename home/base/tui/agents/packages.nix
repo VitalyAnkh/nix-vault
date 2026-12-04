@@ -21,6 +21,7 @@ in
     # agentPackages.codex
     agentPackages.grok
     agentPackages.kimi-code
+    agentPackages.minimax-code
     # `dsh` is the llm-agents package for DeepSeek Harness, on every host:
     # astra uses this CLI too, and `just dsh-web` runs it. Upstream installs
     # nur-ryan4yin's dsh instead, and only on Linux (its Macs use the desktop
