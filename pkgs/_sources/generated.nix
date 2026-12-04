@@ -25,6 +25,22 @@
       sha256 = "sha256-LL8wN3hPUua5ntg+2ysJzquwu2Xgceiq7ajZYpQmL18=";
     };
   };
+  source-cursor-aarch64-linux = {
+    pname = "source-cursor-aarch64-linux";
+    version = "d3b7354f6e7809088c6623719f50cfbdf33a048f/linux/arm64/Cursor-3.32.25-aarch64";
+    src = fetchurl {
+      url = "https://downloads.cursor.com/production/d3b7354f6e7809088c6623719f50cfbdf33a048f/linux/arm64/Cursor-3.32.25-aarch64.AppImage";
+      sha256 = "sha256-VRNqMzl43AH+bTAxuDuTU498OZTgkS40KXKLh+uWlJA=";
+    };
+  };
+  source-cursor-x86_64-linux = {
+    pname = "source-cursor-x86_64-linux";
+    version = "d3b7354f6e7809088c6623719f50cfbdf33a048f/linux/x64/Cursor-3.32.25-x86_64";
+    src = fetchurl {
+      url = "https://downloads.cursor.com/production/d3b7354f6e7809088c6623719f50cfbdf33a048f/linux/x64/Cursor-3.32.25-x86_64.AppImage";
+      sha256 = "sha256-EQ0SPKksynuZabiErN6XDUeYNVd0r/ddz1dtl0M3SrA=";
+    };
+  };
   source-emacs-lsp-booster = {
     pname = "source-emacs-lsp-booster";
     version = "004bb508c9a2d2877b9145fcccd5437f23a0b669";

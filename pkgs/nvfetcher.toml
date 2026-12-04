@@ -51,6 +51,17 @@ src.webpage = "https://api.github.com/repos/bambulab/BambuStudio/releases/latest
 src.regex = "releases/download/(v[0-9.]+/BambuStudio_ubu24-v[0-9.]+-[0-9]+)\\.AppImage"
 fetch.url = "https://github.com/bambulab/BambuStudio/releases/download/$ver.AppImage"
 
+[source-cursor-x86_64-linux]
+# Capture the immutable CDN path from downloadUrl, including its release ID.
+src.webpage = "https://api2.cursor.sh/updates/api/download/stable/linux-x64/cursor"
+src.regex = '"downloadUrl"\s*:\s*"https://downloads\.cursor\.com/production/([0-9a-f]+/linux/x64/Cursor-[0-9.]+-x86_64)\.AppImage"'
+fetch.url = "https://downloads.cursor.com/production/$ver.AppImage"
+
+[source-cursor-aarch64-linux]
+src.webpage = "https://api2.cursor.sh/updates/api/download/stable/linux-arm64/cursor"
+src.regex = '"downloadUrl"\s*:\s*"https://downloads\.cursor\.com/production/([0-9a-f]+/linux/arm64/Cursor-[0-9.]+-aarch64)\.AppImage"'
+fetch.url = "https://downloads.cursor.com/production/$ver.AppImage"
+
 [source-feishu]
 # The official download API returns a signed link whose path carries a
 # per-release directory, so take "<dir>/Feishu-linux_x64-<version>" and fetch

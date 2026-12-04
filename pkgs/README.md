@@ -51,6 +51,10 @@ emacs.overrideAttrs (
 
 ## 如何更新软件的源码?
 
+Cursor 桌面版由 `pkgs.cursor` 提供。它从官方 Linux 稳定渠道获取 x86_64 和 ARM64
+AppImage；更新时在本目录运行 `nvfetcher --keep-old --keep-going -f '^source-cursor-'`，然后用
+`nix build .#cursor` 验证打包。应用版本由 Nix 管理，Cursor CLI 仍由 `llm-agents` 提供。
+
 在当前目录下执行：
 
 ```bash

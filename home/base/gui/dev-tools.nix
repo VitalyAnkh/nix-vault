@@ -19,9 +19,9 @@ in
       # AI cli tools packaged in nixpkgs
       k8sgpt
       kubectl-ai
-      cursor-cli
       qrtool
     ]
+    ++ [ agentPackages.cursor-agent ]
     # Linux only. astra installs Antigravity and Orca from Homebrew casks
     # (hosts/darwin-astra/homebrew.nix), because they update themselves; the
     # others are not installed on macOS.
