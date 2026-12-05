@@ -16,7 +16,6 @@ those entry points.
   [standalone Home Manager](standalone-home-manager.md).
 - eva and muon: [eva host notes](../hosts/eva/README.md) and
   [muon host notes](../hosts/muon/README.md).
-- [Agent guidance schema](guidance-schema.md), which `AGENTS.md` follows.
 
 ## Repository
 

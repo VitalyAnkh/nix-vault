@@ -1218,6 +1218,13 @@ Code。合并审计的差异均为本文所列的取舍和依赖更新。更广�
 - 要用安全密钥代替 sudo 的密码或登录 SSH 时，按 [security-keys.md](./security-keys.md)
   注册，把结果填入 `vars/default.nix` 的 `canokeyU2fKeys`、`canokeySshKeys`。
 
+### 2026-12-05：移除本地 OMX 集成
+
+本仓库不再使用 oh-my-codex（OMX）编排 Codex。移除通用流程、运行时标记和配套的指导文档；保留
+`AGENTS.md` 中的主机约束、构建限制，以及合并 `ryan/main`
+的仓库专用 skill。这是本地维护决定，不改变此前合并记录中的取舍，也不启用 Home
+Manager 的全局 rules 或 skills。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git

@@ -146,13 +146,13 @@ Static checks:
 ```bash
 git diff --check
 git diff --cached --check
-rg -n "^<<<<<<<|^=======|^>>>>>>>" . --glob '!task_plan.md' --glob '!findings.md' --glob '!progress.md' --glob '!.omx/**'
+rg -n "^<<<<<<<|^=======|^>>>>>>>" . --glob '!task_plan.md' --glob '!findings.md' --glob '!progress.md'
 ```
 
 Targeted scans depend on the merge. For example, after AAGL removal:
 
 ```bash
-rg -n "aagl|anime-game-launcher|honkers-railway-launcher|sleepy-launcher|mihoyo-telemetry" . --glob '!task_plan.md' --glob '!findings.md' --glob '!progress.md' --glob '!.omx/**'
+rg -n "aagl|anime-game-launcher|honkers-railway-launcher|sleepy-launcher|mihoyo-telemetry" . --glob '!task_plan.md' --glob '!findings.md' --glob '!progress.md'
 ```
 
 Evaluate host and package invariants:
@@ -184,8 +184,8 @@ Before committing or reporting:
 
 1. Confirm there are no conflict markers.
 2. Confirm new flake-visible files are staged before final Nix evaluation.
-3. Confirm planning files, `.omx/`, `.direnv/`, `result` links, `.venv`, `uv.lock` byproducts, and
-   other process artifacts are not accidentally staged unless explicitly requested.
+3. Confirm planning files, `.direnv/`, `result` links, `.venv`, `uv.lock` byproducts, and other
+   process artifacts are not accidentally staged unless explicitly requested.
 4. If the task requests a completed merge, create a merge commit only after verification. Use a
    commit message that names upstream changes, migrated `eva` behavior, preserved local pipelines,
    and any compatibility fixes.

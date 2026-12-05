@@ -18,8 +18,7 @@ let
 in
 {
   # Off by default: these hosts keep ~/.codex/AGENTS.md and the other global rule
-  # files user-managed (oh-my-codex writes its own), and enabling this replaces
-  # them with links to upstream's rules.
+  # files user-managed. Enabling this replaces them with links to the repository's rules.
   options.modules.agents.globalRules.enable =
     lib.mkEnableOption "the repository's global agent rules (agents/global-rules.md) in every agent's config location";
 

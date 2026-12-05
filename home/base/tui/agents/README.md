@@ -11,7 +11,7 @@ Markdown with no Nix dependency; this module only wires it into place.
 
 - `rules.nix`: links the global rules to every agent's config location. Off unless
   `modules.agents.globalRules.enable` is set: these hosts keep `~/.codex/AGENTS.md` and the other
-  rule files user-managed (oh-my-codex writes its own).
+  rule files user-managed.
 - `skills.nix`: links the global skills into `~/.agents/skills/<name>`, from pinned flake inputs and
   from `agents/skills/`; the inventory is
   [agents/skills/README.md](../../../../agents/skills/README.md). Off unless

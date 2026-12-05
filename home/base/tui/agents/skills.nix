@@ -52,8 +52,7 @@ let
   };
 in
 {
-  # Off by default: ~/.agents/skills is user-managed on these hosts (personal
-  # skills, and oh-my-codex installs its own there).
+  # Off by default: ~/.agents/skills is user-managed on these hosts.
   options.modules.agents.skills.enable =
     lib.mkEnableOption "the repository's and upstream's agent skills in ~/.agents/skills";
 
