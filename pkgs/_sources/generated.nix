@@ -8,21 +8,21 @@
 {
   source-bambu-studio = {
     pname = "source-bambu-studio";
-    version = "v02.09.01.70/BambuStudio_ubu24-v02.09.01.70-20261103183404";
+    version = "v02.09.02.62/BambuStudio_ubu24-v02.09.02.62-20261124164959";
     src = fetchurl {
-      url = "https://github.com/bambulab/BambuStudio/releases/download/v02.09.01.70/BambuStudio_ubu24-v02.09.01.70-20261103183404.AppImage";
-      sha256 = "sha256-Zo2rsb5Tx1gYnta8iZNShd6l4K9GIWVGsbr9aILpr/A=";
+      url = "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/BambuStudio_ubu24-v02.09.02.62-20261124164959.AppImage";
+      sha256 = "sha256-AanSUXnfZJXss9QCYoIysxoQz/H4mR8FKYg4Ot9oDuo=";
     };
   };
   source-codex-desktop-linux = {
     pname = "source-codex-desktop-linux";
-    version = "11d027be63f4e1ba5ddded514f7632db2ead9485";
+    version = "2af0cb7995a80304814c9cfade6e48540ae9271a";
     src = fetchFromGitHub {
       owner = "ilysenko";
       repo = "codex-desktop-linux";
-      rev = "11d027be63f4e1ba5ddded514f7632db2ead9485";
+      rev = "2af0cb7995a80304814c9cfade6e48540ae9271a";
       fetchSubmodules = false;
-      sha256 = "sha256-LL8wN3hPUua5ntg+2ysJzquwu2Xgceiq7ajZYpQmL18=";
+      sha256 = "sha256-3l3+OAcygEFqChSqeT8C6rN+3Z8nzibSzko7wRMP+jA=";
     };
   };
   source-cursor-aarch64-linux = {
@@ -79,13 +79,13 @@
   };
   source-godot-master = {
     pname = "source-godot-master";
-    version = "4d10419cacd6d3009976e8f9fd3abd970fd58018";
+    version = "5ba7e0ac415f3c73859c42241a0c4c174f7d29a1";
     src = fetchFromGitHub {
       owner = "godotengine";
       repo = "godot";
-      rev = "4d10419cacd6d3009976e8f9fd3abd970fd58018";
+      rev = "5ba7e0ac415f3c73859c42241a0c4c174f7d29a1";
       fetchSubmodules = false;
-      sha256 = "sha256-pXyVnftF87KKSoI+ah/4OU87QhtRdYwX7aORh5OXHWk=";
+      sha256 = "sha256-cgFiCxUKSLpa+sMcsPwPGAgL/9lFULR1IK0kxpzfla8=";
     };
   };
   source-nutstore-client = {
@@ -106,21 +106,21 @@
   };
   source-roxy-browser = {
     pname = "source-roxy-browser";
-    version = "4.1.2";
+    version = "4.1.5";
     src = fetchurl {
-      url = "https://sgp1.vultrobjects.com/roxybrowseross/private/package/app/Linux/x64/4.1.2/RoxyBrowser_x64_4.1.2.deb";
-      sha256 = "sha256-pJRQCz7lXQ5ImcGgkO0roI6fN6QJnCGGYVvYKkur7ew=";
+      url = "https://sgp1.vultrobjects.com/roxybrowseross/private/package/app/Linux/x64/4.1.5/RoxyBrowser_x64_4.1.5.deb";
+      sha256 = "sha256-5gF8+nTfIizH6VpOVR5bvpL5cEMEA2RmyeeRagUAteE=";
     };
   };
   source-warp-terminal = {
     pname = "source-warp-terminal";
-    version = "3e2b62975ada8119f495f136f22474e1b26fa278";
+    version = "2bc200cbec3370e6941d671ff2a0a485d3328167";
     src = fetchFromGitHub {
       owner = "warpdotdev";
       repo = "Warp";
-      rev = "3e2b62975ada8119f495f136f22474e1b26fa278";
+      rev = "2bc200cbec3370e6941d671ff2a0a485d3328167";
       fetchSubmodules = false;
-      sha256 = "sha256-asE6NpWLUJ7RJtCZxw62pwLOwV5/od6FwHt10kE4+NY=";
+      sha256 = "sha256-DLCQog2MtbeNNEm5/pD2cvTKu2mi9ctMAzRkjAlK8+Y=";
     };
   };
 }

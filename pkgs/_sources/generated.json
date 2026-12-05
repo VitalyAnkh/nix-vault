@@ -8,11 +8,11 @@
     "pinned": false,
     "src": {
       "name": null,
-      "sha256": "sha256-Zo2rsb5Tx1gYnta8iZNShd6l4K9GIWVGsbr9aILpr/A=",
+      "sha256": "sha256-AanSUXnfZJXss9QCYoIysxoQz/H4mR8FKYg4Ot9oDuo=",
       "type": "url",
-      "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.01.70/BambuStudio_ubu24-v02.09.01.70-20261103183404.AppImage"
+      "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/BambuStudio_ubu24-v02.09.02.62-20261124164959.AppImage"
     },
-    "version": "v02.09.01.70/BambuStudio_ubu24-v02.09.01.70-20261103183404"
+    "version": "v02.09.02.62/BambuStudio_ubu24-v02.09.02.62-20261124164959"
   },
   "source-codex-desktop-linux": {
     "cargoLock": null,
@@ -28,12 +28,12 @@
       "name": null,
       "owner": "ilysenko",
       "repo": "codex-desktop-linux",
-      "rev": "11d027be63f4e1ba5ddded514f7632db2ead9485",
-      "sha256": "sha256-LL8wN3hPUua5ntg+2ysJzquwu2Xgceiq7ajZYpQmL18=",
+      "rev": "2af0cb7995a80304814c9cfade6e48540ae9271a",
+      "sha256": "sha256-3l3+OAcygEFqChSqeT8C6rN+3Z8nzibSzko7wRMP+jA=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "11d027be63f4e1ba5ddded514f7632db2ead9485"
+    "version": "2af0cb7995a80304814c9cfade6e48540ae9271a"
   },
   "source-cursor-aarch64-linux": {
     "cargoLock": null,
@@ -138,12 +138,12 @@
       "name": null,
       "owner": "godotengine",
       "repo": "godot",
-      "rev": "4d10419cacd6d3009976e8f9fd3abd970fd58018",
-      "sha256": "sha256-pXyVnftF87KKSoI+ah/4OU87QhtRdYwX7aORh5OXHWk=",
+      "rev": "5ba7e0ac415f3c73859c42241a0c4c174f7d29a1",
+      "sha256": "sha256-cgFiCxUKSLpa+sMcsPwPGAgL/9lFULR1IK0kxpzfla8=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "4d10419cacd6d3009976e8f9fd3abd970fd58018"
+    "version": "5ba7e0ac415f3c73859c42241a0c4c174f7d29a1"
   },
   "source-nutstore-client": {
     "cargoLock": null,
@@ -184,11 +184,11 @@
     "pinned": false,
     "src": {
       "name": null,
-      "sha256": "sha256-pJRQCz7lXQ5ImcGgkO0roI6fN6QJnCGGYVvYKkur7ew=",
+      "sha256": "sha256-5gF8+nTfIizH6VpOVR5bvpL5cEMEA2RmyeeRagUAteE=",
       "type": "url",
-      "url": "https://sgp1.vultrobjects.com/roxybrowseross/private/package/app/Linux/x64/4.1.2/RoxyBrowser_x64_4.1.2.deb"
+      "url": "https://sgp1.vultrobjects.com/roxybrowseross/private/package/app/Linux/x64/4.1.5/RoxyBrowser_x64_4.1.5.deb"
     },
-    "version": "4.1.2"
+    "version": "4.1.5"
   },
   "source-warp-terminal": {
     "cargoLock": null,
@@ -204,11 +204,11 @@
       "name": null,
       "owner": "warpdotdev",
       "repo": "Warp",
-      "rev": "3e2b62975ada8119f495f136f22474e1b26fa278",
-      "sha256": "sha256-asE6NpWLUJ7RJtCZxw62pwLOwV5/od6FwHt10kE4+NY=",
+      "rev": "2bc200cbec3370e6941d671ff2a0a485d3328167",
+      "sha256": "sha256-DLCQog2MtbeNNEm5/pD2cvTKu2mi9ctMAzRkjAlK8+Y=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "3e2b62975ada8119f495f136f22474e1b26fa278"
+    "version": "2bc200cbec3370e6941d671ff2a0a485d3328167"
   }
 }
