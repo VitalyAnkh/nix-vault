@@ -230,10 +230,10 @@
     "doomemacs": {
       "flake": false,
       "locked": {
-        "lastModified": 1796266502,
-        "narHash": "sha256-v+O79MEZWCrJ9JHl80UHqbPWSb3sXMzKsFngl2V9v80=",
+        "lastModified": 1796344406,
+        "narHash": "sha256-pv1VWVPtAZgYU+nvC1VACkxhPE2Z+wLrs9pfPW2yXnE=",
         "ref": "refs/heads/master",
-        "rev": "348189fba917645a93ccbd6c6a90719c756f6c81",
+        "rev": "8f3d0d4b99f0002595f0e99dea68933834c62660",
         "shallow": true,
         "submodules": true,
         "type": "git",
@@ -723,11 +723,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1796329380,
-        "narHash": "sha256-1EucZyuO+EhI1OxoDvDJxL9dv7p+XvJdpcUV91kf5D8=",
+        "lastModified": 1796457869,
+        "narHash": "sha256-qYqQHnui1zoi17ofQmYcxyAOKUhTFUATzX8083LXiN0=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "6a857f7c6d24407ac519eb96cbce9e198db4894b",
+        "rev": "1d0d27de0d5df22d022daaf30e15f434621a86e4",
         "type": "github"
       },
       "original": {
@@ -743,11 +743,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796371953,
-        "narHash": "sha256-0pZJlEgsGAyOu4H3mjqZHoMNLn3HS0G3G56+DgNLgjA=",
+        "lastModified": 1796460214,
+        "narHash": "sha256-RT8brEsyliFZGH9U1CkTEC9zO+Ign/2qF4962j4qvpc=",
         "owner": "yetone",
         "repo": "magpie-releases",
-        "rev": "c27902e0fb644e83f261c1f3671bed2575f90c38",
+        "rev": "94903608952dcf311d225919356daade560d1b1b",
         "type": "github"
       },
       "original": {
