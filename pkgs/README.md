@@ -51,9 +51,13 @@ emacs.overrideAttrs (
 
 ## 如何更新软件的源码?
 
-Cursor 桌面版由 `pkgs.cursor` 提供。它从官方 Linux 稳定渠道获取 x86_64 和 ARM64
-AppImage；更新时在本目录运行 `nvfetcher --keep-old --keep-going -f '^source-cursor-'`，然后用
-`nix build .#cursor` 验证打包。应用版本由 Nix 管理，Cursor CLI 仍由 `llm-agents` 提供。
+[Grok Build 桌面版](https://grok.com/product/download#build)（原 Cursor）仍使用 Cursor 官方稳定渠道的
+x86_64 和 ARM64 AppImage。包名保留 `pkgs.cursor`；`grokbuild`、`grok-build` 和 `cursor`
+打开同一编辑器，沿用原配置、工作区关联和 `cursor:` 链接，无需移动项目。在本目录运行
+`nvfetcher --keep-old --keep-going -f '^source-cursor-'` 更新，从仓库根目录用 `nix build .#cursor` 验证。
+
+终端版由 `llm-agents.grok` 提供：运行 `grok`、`agent` 或 `grok-build agent`。
+`cursor-agent` 和 `cursor agent` 保留旧 CLI 的参数和会话。Grok Bot 是另一个桌面应用。
 
 在当前目录下执行：
 

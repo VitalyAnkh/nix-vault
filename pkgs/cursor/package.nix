@@ -35,9 +35,30 @@ code-cursor.overrideAttrs (old: {
   '';
 
   preFixup = (old.preFixup or "") + ''
+    # Dispatch before the GTK wrapper prepends Electron/Wayland flags. The
+    # bundled editor script would run a network installer in ~/.local/bin.
+    gappsWrapperArgs+=(--run 'if [[ "$1" == agent ]]; then
+      if [[ "$CURSOR_CLI_BLOCK_CURSOR_AGENT" == true ]]; then
+        echo "Agent disabled by CURSOR_CLI_BLOCK_CURSOR_AGENT" >&2
+        exit 1
+      fi
+      shift
+      if [[ "''${0##*/}" == cursor ]]; then exec cursor-agent "$@"; fi
+      exec agent "$@"
+    fi')
+
     sed -i -e '/^MimeType=application\/x-cursor-workspace;$/d' \
       -e 's|^MimeType=|MimeType=application/x-cursor-workspace;|' \
       "$out/share/applications/cursor.desktop"
+    substituteInPlace "$out/share/applications/cursor.desktop" \
+      --replace-fail 'Name=Cursor' 'Name=Grok Build' \
+      --replace-fail 'Exec=cursor ' 'Exec=grokbuild '
+  '';
+
+  # Link to the wrapped editor, not the unwrapped Electron binary.
+  postFixup = (old.postFixup or "") + ''
+    ln -s cursor "$out/bin/grokbuild"
+    ln -s cursor "$out/bin/grok-build"
   '';
 
   passthru = removeAttrs (old.passthru or { }) [
@@ -48,6 +69,8 @@ code-cursor.overrideAttrs (old: {
   ];
   meta = old.meta // {
     platforms = builtins.attrNames sources;
-    description = "Cursor editor from the official stable Linux AppImage";
+    description = "Grok Build editor (formerly Cursor) from the official stable Linux AppImage";
+    homepage = "https://grok.com/product/build";
+    mainProgram = "grokbuild";
   };
 })

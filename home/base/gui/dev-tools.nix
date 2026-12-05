@@ -21,6 +21,8 @@ in
       kubectl-ai
       qrtool
     ]
+    # Grok Build TUI (grok/agent) is already in the shared TUI profile.
+    # Keep the real cursor-agent for existing scripts, flags and sessions.
     ++ [ agentPackages.cursor-agent ]
     # Linux only. astra installs Antigravity and Orca from Homebrew casks
     # (hosts/darwin-astra/homebrew.nix), because they update themselves; the
