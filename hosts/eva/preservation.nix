@@ -169,7 +169,7 @@ in
           mode = "0700";
         }
 
-        # google gemini
+        # Gemini and Antigravity project data.
         ".gemini"
 
         "Zotero"
@@ -269,9 +269,14 @@ in
         ".config/zed"
         ".local/share/zed"
 
-        # google ai editor (antigravity)
+        # Antigravity Hub keeps Electron data here and the active credential
+        # scope in the separate, lowercase XDG directory. Projects are in .gemini.
         ".config/Antigravity"
         ".antigravity"
+        {
+          directory = ".config/antigravity";
+          mode = "0700";
+        }
 
         # ======================================
         # Unreal Engine / Epic Games
