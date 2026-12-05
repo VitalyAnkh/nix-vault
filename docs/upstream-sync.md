@@ -1225,6 +1225,26 @@ Code。合并审计的差异均为本文所列的取舍和依赖更新。更广�
 的仓库专用 skill。这是本地维护决定，不改变此前合并记录中的取舍，也不启用 Home
 Manager 的全局 rules 或 skills。
 
+### 2026-12-05：刷新编辑器和代理工具
+
+重新拉取后，`ryan/main` 仍是已合入的
+`b49a1dc3`，本轮没有新的 Linux、Darwin 或 AI 主机改动，也没有另建合并提交。
+
+- `llm-agents` 更新到 `1d0d27de`：Kimi Code 2.9.0、Grok CLI 1.0.100、Grok Bot 1.7.0、Orca
+  1.4.290、Antigravity CLI 1.5.24，Hub 仍是 2.37.0。
+- Emacs、Doom、Magpie 不在此输入中，继续沿用各自的来源：Emacs PGTK 的 IGC 分支更新至
+  `b423114f`（32.0.50），Doom 至 `8f3d0d4b`，Magpie 至 0.1.5721。
+- [Grok Build 桌面版](https://grok.com/product/download#build)（原 Cursor）更新至 3.33.23。Linux 继续使用官方 AppImage，保留原桌面 ID 和配置目录；Grok 和 Cursor
+  Agent CLI 分别由 `llm-agents` 提供，旧脚本仍可调用 `cursor-agent`（2026.12.04-3564be9）。Grok
+  Bot 是单独的应用。
+
+Antigravity 的小写账号目录已声明持久化，但 EVA 的当前账号标记和持久副本不一致。两份均已有备份，用户决定暂不覆盖；启用新挂载前仍须确认要保留的账号。
+
+验证：更新前后的 `just test` 均通过；`just host-diff 8a35a43b eva muon`
+没有报告主机配置差异。EVA（`1c9qd5hm`）和 MUON（`1k1qv7l6`）均以 `--max-jobs 8 --cores 8`
+构建通过，没有激活。全仓 `nix flake check --no-build --impure` 仍在 Aquamarine 安装 ISO 的
+`boot.initrd.systemd.emergencyAccess` 类型冲突处失败，见 12 月 4 日记录。未在 astra 上构建。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
