@@ -15,7 +15,7 @@ let
   load =
     name:
     (pkgs.callPackage (../../../../hardening/nixpaks + "/${name}.nix") { inherit mkNixPak; }).config;
-  firefox = load "firefox";
+  firefox = pkgs.nixpaks.firefox.config;
   qq = load "qq";
   telegram = load "telegram-desktop";
   hasFido = app: lib.elem "/dev/fido-hidraw" app.bubblewrap.bind.dev;
@@ -40,4 +40,7 @@ in
   qqX11 = qq.bubblewrap.sockets.x11 && !lib.elem "/tmp" qq.bubblewrap.tmpfs;
   telegramWaylandOnly = !telegram.bubblewrap.sockets.x11 && lib.elem "/tmp" telegram.bubblewrap.tmpfs;
   firefoxWaylandOnly = !firefox.bubblewrap.sockets.x11 && lib.elem "/tmp" firefox.bubblewrap.tmpfs;
+  firefoxRunsNightlyPackage =
+    "${firefox.app.package}/${firefox.app.binPath}"
+    == lib.getExe inputs.firefox.packages.x86_64-linux.firefox-nightly-bin;
 }

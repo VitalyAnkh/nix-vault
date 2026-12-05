@@ -7,4 +7,5 @@
   qqX11 = true;
   telegramWaylandOnly = true;
   firefoxWaylandOnly = true;
+  firefoxRunsNightlyPackage = true;
 }

@@ -27,10 +27,7 @@ let
         ...
       }:
       {
-        app = {
-          package = firefox;
-          binPath = "bin/firefox";
-        };
+        app.package = firefox;
         flatpak.appId = appId;
 
         imports = [
@@ -68,7 +65,7 @@ let
           bind.ro = [
             "/sys/bus/pci"
             [
-              "${config.app.package}/lib/firefox"
+              "${firefox}/lib/firefox-bin-${firefox.version}"
               "/app/etc/firefox"
             ]
 
@@ -102,19 +99,28 @@ let
   exePath = lib.getExe wrapped.config.script;
 in
 buildEnv {
-  inherit (wrapped.config.script) name meta passthru;
+  inherit (wrapped.config.script) name passthru;
+  meta = wrapped.config.script.meta // {
+    mainProgram = "firefox";
+  };
   paths = [
-    wrapped.config.script
+    # Leave firefox-nightly on PATH to the regular Nightly package.
+    (pkgs.linkFarm "firefox-sandbox-alias" [
+      {
+        name = "bin/firefox";
+        path = exePath;
+      }
+    ])
     (makeDesktopItem {
       name = appId;
-      desktopName = "Firefox";
+      desktopName = "Firefox Nightly (Sandbox)";
       genericName = "Firefox Boxed";
       comment = "Firefox Browser";
       exec = "${exePath} %U";
       terminal = false;
-      icon = "firefox";
+      icon = "${firefox}/share/icons/hicolor/128x128/apps/firefox-nightly.png";
       startupNotify = true;
-      startupWMClass = "firefox";
+      startupWMClass = "firefox-nightly";
       type = "Application";
       categories = [
         "Network"

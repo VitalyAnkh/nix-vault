@@ -7,7 +7,7 @@
 }:
 let
   callArgs = {
-    inherit pkgs firefox;
+    inherit pkgs;
     mkNixPak = nixpak.lib.nixpak {
       inherit (pkgs) lib;
       inherit pkgs;
@@ -45,7 +45,9 @@ in
       nixpaks = {
         qq = wrapper pkgs-master ./qq.nix;
         telegram-desktop = wrapper super ./telegram-desktop.nix;
-        firefox = wrapper super ./firefox.nix;
+        firefox = super.callPackage ./firefox.nix (
+          callArgs // { firefox = firefox.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin; }
+        );
         wechat = wrapper pkgs-master ./wechat.nix;
       };
     })
