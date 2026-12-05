@@ -7,13 +7,13 @@
 let
   arch = stdenvNoCC.hostPlatform.parsed.cpu.name;
   hashes = {
-    aarch64 = "sha256-DKGk8eieOCX0mvJvoxr88Mw+UNofS6mInwc19fC+/+Q=";
-    x86_64 = "sha256-5uGjhfconWZ/cw8RyUgWHKRi/iZ5SIsNcoSBc2ONZ0k=";
+    aarch64 = "sha256-vBAfqriWo09PEPCcyzntu8zAaqS6iyIHA7YXPXKEq/A=";
+    x86_64 = "sha256-mKvOZZvZbaqhnt4YYfuZ2z5r9sIdy3mHVYN1MQ6EY1A=";
   };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "zed-editor-bin";
-  version = "1.28.1";
+  version = "1.31.0";
 
   src = fetchurl {
     url = "https://github.com/zed-industries/zed/releases/download/v${finalAttrs.version}/Zed-${arch}.dmg";

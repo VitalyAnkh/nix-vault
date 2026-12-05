@@ -14,12 +14,12 @@ let
   # Godot master bundles OpenXR 1.1.63 and uses XR_EXT_spatial_container, while
   # nixpkgs' openxr-loader is still 1.1.62. Build the loader from OpenXR-SDK-Source main.
   openxr-loader-main = openxr-loader.overrideAttrs (_old: {
-    version = "unstable-2026-10-16";
+    version = "unstable-2026-11-18";
     src = fetchFromGitHub {
       owner = "KhronosGroup";
       repo = "OpenXR-SDK-Source";
-      rev = "a9f14c416e383d05c142f5a2539a91fe3931b52a";
-      hash = "sha256-NFsbjGgraHnvOHkoDbjRJn0bssT4kjUY0srjEvvdapY=";
+      rev = "040046ba7934bf01265b6e95b8a2bd674a2f20f9";
+      hash = "sha256-RfgVJt47xf5v5tLdnOgkUcjnpSBgg7zj1ggNuE20Jjk=";
     };
   });
 in

@@ -14,7 +14,7 @@ else
       # build in https://dl.google.com/android/repository/repository2-3.xml.
       # Since cmdline-tools 22.0 the macOS archives are per architecture (the
       # unsuffixed commandlinetools-mac name stops at 15641748).
-      version = "16111833";
+      version = "17093898";
       arch =
         {
           aarch64 = "arm64";
@@ -22,8 +22,8 @@ else
         }
         .${stdenv.hostPlatform.parsed.cpu.name};
       hashes = {
-        arm64 = "sha256-+JN101vIjhAsrPKasK8xe29aBOA7hUL/QDSKe9TJnNg=";
-        x86_64 = "sha256-cRsJBCbrme55F62oVHXTdxFwGa3wz08e6awIDgz2eQQ=";
+        arm64 = "sha256-oefrLJuqS5s+Vm/STqeJRfp5VU/Zox9qxWhY2hKLaPw=";
+        x86_64 = "sha256-B44t+kTF774OFG+6W9aF8NgN4uiBCtZoov34lBOxgMM=";
       };
     in
     {
