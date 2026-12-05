@@ -1245,6 +1245,28 @@ Antigravity 的小写账号目录已声明持久化，但 EVA 的当前账号标
 构建通过，没有激活。全仓 `nix flake check --no-build --impure` 仍在 Aquamarine 安装 ISO 的
 `boot.initrd.systemd.emergencyAccess` 类型冲突处失败，见 12 月 4 日记录。未在 astra 上构建。
 
+### 2026-12-06：桌面包更新及 Firefox 频道选择
+
+重新拉取后，`ryan/main` 仍是已合入的 `b49a1dc3`，没有新的 Linux 或 Darwin 提交。
+
+- EVA、MUON 同时安装 Nightly 和 Developer Edition。HTTP/HTTPS 默认交给普通 Nightly；
+  沙箱的 `firefox` 命令和 `org.mozilla.firefox.desktop` 也使用 Nightly。之前沙箱误把整个
+  flake 的源码目录当成可执行包。macOS 保留 Homebrew 的 Stable 和 Developer Edition。
+- Firefox 输入更新至 `7ee13c35`，提供 Nightly 164.0a1、Developer Edition 162.0b5；
+  在 EVA 上分别执行了候选沙箱和开发者版的 `--version`，均返回相应版本。
+- `llm-agents` 更新至 `b424884f`：Grok CLI 1.0.104、Orca 1.4.291、Antigravity CLI 1.5.25、
+  Hub 2.38.0；Kimi Code 仍是 2.9.0。Magpie 不在该输入中，独立更新至 0.1.5760。
+  Doom Emacs 的上游 HEAD 和本地锁均为 `8f3d0d4b`，Emacs IGC 仍是 `b423114f`。
+- nvfetcher 更新了 Bambu Studio 02.09.02.62、RoxyBrowser 4.1.5、Codex Desktop
+  `2af0cb79`、Godot `5ba7e0ac`、Warp `2bc200cb`。Grok Build 桌面版仍为 3.33.23。
+  修正本地包发现路径后，EVA 使用的 cua-driver 0.73.1 和 computer-use-linux 0.7.67 均构建通过。
+- Darwin 的 Zed、JetBrains Toolbox 和 Android 工具更新至 1.31.0、3.10.0.90010 和构建号
+  17093898；未在 macOS 实机构建。
+
+最终 `just test` 通过。`just host-diff 395f52b1 eva muon` 只报告 Firefox 沙箱的包名变化及
+EVA 的 Nautilus 扩展目录随系统路径更新。全仓 flake 检查仍阻塞在此前记录的 Aquamarine ISO
+的 `boot.initrd.systemd.emergencyAccess` 类型冲突。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
