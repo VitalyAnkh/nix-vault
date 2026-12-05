@@ -60,13 +60,13 @@
   };
   source-emacs-master-igc = {
     pname = "source-emacs-master-igc";
-    version = "f45c9b5cab0c54988dfd34c52b5d9108faa365dd";
+    version = "b423114fafeac010f1cd68fbf9f8031d9fa19d8e";
     src = fetchFromGitHub {
       owner = "emacs-mirror";
       repo = "emacs";
-      rev = "f45c9b5cab0c54988dfd34c52b5d9108faa365dd";
+      rev = "b423114fafeac010f1cd68fbf9f8031d9fa19d8e";
       fetchSubmodules = false;
-      sha256 = "sha256-6vJWffSV4KgJ8tbmTjgglZkjVNwGmXzbipLpFvWohzk=";
+      sha256 = "sha256-VyTSJj2eQH42Vwr/SMRcsE8FJiiJNWaieP251UasM90=";
     };
   };
   source-feishu = {
