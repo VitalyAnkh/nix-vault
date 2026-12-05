@@ -6,17 +6,17 @@
   libxkbcommon,
 }:
 let
-  version = "0.7.27";
+  version = "0.7.67";
 
-  # Prebuilt release binaries; the crate is not packaged in nixpkgs.
+  # Use the upstream GNU release for each Linux architecture.
   assets = {
     x86_64-linux = {
       target = "x86_64-unknown-linux-gnu";
-      hash = "sha256-MlIXSPHHRo2ysaAgePaG+WH4ZoC26blaEqBKJgc9rjY=";
+      hash = "sha256-8gFL7sc5DnrRQLUM2lTPxVbToFe5PH75T5P9GyQY2qQ=";
     };
     aarch64-linux = {
       target = "aarch64-unknown-linux-gnu";
-      hash = "sha256-OVX/gtLUF4ZnJTKG8U/pCL7gplX8Dyqk38LYOFbb4BE=";
+      hash = "sha256-SMyu1kv/5FOGXCwYgwC3PlsgbUVOXUwjC9zB5xWq2Lk=";
     };
   };
 

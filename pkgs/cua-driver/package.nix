@@ -4,15 +4,16 @@
   fetchurl,
   autoPatchelfHook,
   libxkbcommon,
-  xorg,
+  libx11,
+  libxi,
 }:
 let
-  version = "0.38.0";
+  version = "0.73.1";
 
   # Prebuilt release binary; the crate is not packaged in nixpkgs.
   asset = {
     url = "https://github.com/trycua/cua/releases/download/cua-driver-rs-v${version}/cua-driver-rs-${version}-linux-x86_64-binary.tar.gz";
-    hash = "sha256-MauXCd2RznNnfkm58+dcbw0+TZYlwobJ5YJiv76mmN0=";
+    hash = "sha256-sL5SlCcZ2aBr981ire0xzvSHSoPvCAVoXhMrxW4x+SU=";
   };
 in
 stdenv.mkDerivation {
@@ -24,8 +25,8 @@ stdenv.mkDerivation {
   nativeBuildInputs = [ autoPatchelfHook ];
   buildInputs = [
     stdenv.cc.cc.lib
-    xorg.libX11
-    xorg.libXi
+    libx11
+    libxi
     libxkbcommon
   ];
 
