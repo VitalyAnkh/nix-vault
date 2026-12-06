@@ -136,7 +136,7 @@ stdenv.mkDerivation rec {
     substituteInPlace gnome-config/menu/nutstore-menu.desktop \
       --replace-fail '~/.nutstore/dist/bin/nutstore-pydaemon.py' $out/bin/nutstore
     substituteInPlace gnome-config/autostart/nutstore-daemon.desktop \
-      --replace-fail '~/.nutstore/dist' $out/share/nutstore
+      --replace-fail '~/.nutstore/dist/bin/nutstore-pydaemon.py' $out/bin/nutstore
     substituteInPlace bin/nutstore-pydaemon.py \
       --replace-fail "/usr/bin/python3" "${python3}/bin/python3"
     substituteInPlace bin/nutstore-pydaemon.py \
@@ -150,7 +150,9 @@ stdenv.mkDerivation rec {
   installPhase = ''
             mkdir -p $out/{bin,share}
             cp -aR . $out/share/nutstore
+            # WebKitGTK can fail to allocate GBM buffers under NVIDIA/XWayland and paint a blank panel.
             makeWrapper $out/share/nutstore/bin/nutstore-pydaemon.py $out/bin/.nutstore-wrapped \
+              --set-default WEBKIT_DISABLE_DMABUF_RENDERER 1 \
               --prefix LD_LIBRARY_PATH : ${ldLibraryPath}
             cat > $out/bin/nutstore <<EOF
     #!${pkgs.bash}/bin/bash
