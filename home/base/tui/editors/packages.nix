@@ -5,11 +5,14 @@
   pkgs-master,
   ...
 }:
-{
+let
   # clangd takes the headers of the compiler in compile_commands.json, if it is installed in one
   # of these places. Otherwise nixpkgs' clangd wrapper adds its own clang's headers, which clash
   # with Xcode's SDK and differ from those of a devShell's compiler.
-  home.sessionVariables.CLANGD_FLAGS =
+  # Scope CLANGD_FLAGS to the clangd launcher instead of home.sessionVariables: nixpkgs'
+  # clang-tools wrapper inspects $CLANGD_FLAGS for every binary in the package, so a global
+  # --query-driver suppresses C_INCLUDE_PATH/CPLUS_INCLUDE_PATH in clang-scan-deps as well.
+  clangdQueryDriver =
     "--query-driver="
     + lib.concatStringsSep "," [
       "/nix/store/*/bin/*"
@@ -17,7 +20,14 @@
       "/run/current-system/sw/bin/*"
       "/usr/bin/*" # Xcode's compilers on Darwin
     ];
-
+  clangdWrapped = lib.hiPrio (
+    pkgs.writeShellScriptBin "clangd" ''
+      export CLANGD_FLAGS=${lib.escapeShellArg clangdQueryDriver}''${CLANGD_FLAGS:+" $CLANGD_FLAGS"}
+      exec ${pkgs.clang-tools}/bin/clangd "$@"
+    ''
+  );
+in
+{
   home.packages = with pkgs; [
     #-- nix
     nil
@@ -75,8 +85,11 @@
     (if stdenv.hostPlatform.isLinux then clang else emptyDirectory)
     mold
     sccache
+    clangdWrapped
     clang-tools
     lldb
+    (if stdenv.hostPlatform.isLinux then fmt else emptyDirectory)
+    (if stdenv.hostPlatform.isLinux then fmt.dev else emptyDirectory)
 
     deno
 

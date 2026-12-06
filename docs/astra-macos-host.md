@@ -201,9 +201,10 @@ pnpm 生成的命令优先使用同目录的 `node`：`pnpm env use --global <�
   包装器只在 Linux 上安装：在 Nix 构建之外它使用 nixpkgs 的 apple-sdk，其中去掉了 libiconv、zlib 等库，依赖
   `libc`
   crate 的 Rust 程序、构建脚本和过程宏因此链接失败（`library not found for -liconv`），rust-analyzer 也就无法展开后两者。
-- clangd、clang-format 等来自 Nix 的 `clang-tools`。所有主机都设置 `CLANGD_FLAGS`（见
-  `home/base/tui/editors/packages.nix`）：clangd 向 `compile_commands.json`
-  中的编译器查询头文件路径，只查询 Nix store、Nix profile 和 `/usr/bin`
+- clangd、clang-format 等来自 Nix 的 `clang-tools`。所有主机都通过 `clangd` 包装器设置
+  `CLANGD_FLAGS`（见 `home/base/tui/editors/packages.nix`，不放入全局会话环境以免干扰
+  `clang-scan-deps`）：clangd 向 `compile_commands.json` 中的编译器查询头文件路径，只查询 Nix
+  store、Nix profile 和 `/usr/bin`
   中的编译器；否则 nixpkgs 的 clangd 包装器会加入自己的 libc++ 头文件，与 Xcode 的 SDK 混用，C++ 文件出现误报。
 - Rust 只用 HM 的 rustup，工具链在 `~/.rustup`。不要运行 rustup-init：它会在 `~/.cargo/bin`
   再装一份 rustup 并改写 shell 配置。`~/.cargo/bin` 只放 `cargo install`

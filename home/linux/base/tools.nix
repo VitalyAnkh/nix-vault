@@ -32,6 +32,28 @@
       ))
     ];
 
+  # Expose the merged CUDA toolkit and host driver paths outside devShells on
+  # CUDA-enabled Linux hosts: nixpkgs splits CUDA headers across outputs and removes
+  # $(TOP)/include from nvcc.profile, while libcudart dlopens libcuda.so.1 from
+  # /run/opengl-driver/lib at runtime.
+  home.sessionVariables =
+    lib.mkIf ((pkgs.config.allowUnfree or false) && (pkgs.config.cudaSupport or false))
+      (
+        let
+          cudaToolkit = "${pkgs.cudaPackages.cudatoolkit}";
+        in
+        {
+          CUDA_PATH = cudaToolkit;
+          CUDA_HOME = cudaToolkit;
+          CUDAToolkit_ROOT = cudaToolkit;
+          CUDAARCHS = "native";
+          CPATH = "${cudaToolkit}/include";
+          LIBRARY_PATH = "${cudaToolkit}/lib";
+          NVCC_PREPEND_FLAGS = "-I${cudaToolkit}/include -L${cudaToolkit}/lib -Xlinker -rpath,/run/opengl-driver/lib";
+          LDFLAGS = "-Wl,-rpath,/run/opengl-driver/lib";
+        }
+      );
+
   # auto mount usb drives
   services = {
     udiskie.enable = true;
