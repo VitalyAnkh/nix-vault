@@ -60,21 +60,21 @@
   };
   source-emacs-master-igc = {
     pname = "source-emacs-master-igc";
-    version = "b423114fafeac010f1cd68fbf9f8031d9fa19d8e";
+    version = "b7f6bac159619693a608130f6b92eae1f8e2bbf7";
     src = fetchFromGitHub {
       owner = "emacs-mirror";
       repo = "emacs";
-      rev = "b423114fafeac010f1cd68fbf9f8031d9fa19d8e";
+      rev = "b7f6bac159619693a608130f6b92eae1f8e2bbf7";
       fetchSubmodules = false;
-      sha256 = "sha256-VyTSJj2eQH42Vwr/SMRcsE8FJiiJNWaieP251UasM90=";
+      sha256 = "sha256-z50XBuUMuqBkCRKUu20pj+MSmlNNYTrKt32+R3ESmp8=";
     };
   };
   source-feishu = {
     pname = "source-feishu";
-    version = "fc38d53a/Feishu-linux_x64-7.72.23";
+    version = "87b01489/Feishu-linux_x64-8.4.13";
     src = fetchurl {
-      url = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/fc38d53a/Feishu-linux_x64-7.72.23.deb";
-      sha256 = "sha256-fHRM4QHin1DY0PwJl4i2TLOJ3eMXgXin/On/zb8pbhM=";
+      url = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/87b01489/Feishu-linux_x64-8.4.13.deb";
+      sha256 = "sha256-zuUN7cn0j97VTuQV/fWJbniMqaJqS2tcOs+3C9evuI8=";
     };
   };
   source-godot-master = {
@@ -114,13 +114,13 @@
   };
   source-warp-terminal = {
     pname = "source-warp-terminal";
-    version = "2bc200cbec3370e6941d671ff2a0a485d3328167";
+    version = "46ce2b203bfefa4fb11b05abffcca2dc1d22f07f";
     src = fetchFromGitHub {
       owner = "warpdotdev";
       repo = "Warp";
-      rev = "2bc200cbec3370e6941d671ff2a0a485d3328167";
+      rev = "46ce2b203bfefa4fb11b05abffcca2dc1d22f07f";
       fetchSubmodules = false;
-      sha256 = "sha256-DLCQog2MtbeNNEm5/pD2cvTKu2mi9ctMAzRkjAlK8+Y=";
+      sha256 = "sha256-+gEDItEhSQL4hvKI0k5lDNHj3gnZnRZYjnfju6RLePc=";
     };
   };
 }
