@@ -1272,6 +1272,22 @@ ISO 的 `boot.initrd.systemd.emergencyAccess` 类型冲突。
 EVA（`ff8cqlyq`）和 MUON（`k93pkmmy`）均以 `--max-jobs 8 --cores 8`
 构建通过，未激活。EVA 首次构建查询二进制缓存超时；重试时仅在命令行指定中科大、清华和 Numtide 缓存。
 
+### 2026-12-07：上游未变，刷新包及 Rust 工具链
+
+重新拉取的 `ryan/main` 仍是 `b49a1dc3`，已包含在 `vr` 中，本轮无新的合并提交或主机配置差异。
+
+- `llm-agents` 更新至 `3d1aa295`，Orca 为 1.4.293，MiniMax Code 为 0.8.4。该修订提供的
+  Kimi Code 2.9.0、Grok CLI 1.0.104、Grok Bot 1.7.0、Antigravity CLI 1.5.25 和 Hub 2.38.0
+  沿用现有安装方式。Grok Build 桌面版继续使用官方稳定版 AppImage（3.33.23）；Magpie 的独立输入更新至 0.1.5870。
+- Firefox 输入更新至 `bf111821`，Linux 继续使用 Nightly 164.0a1 和 Developer Edition 162.0b5；
+  macOS 频道不变。Bambu Studio 的最新正式版仍是 02.09.02.62，Doom core 的 HEAD 仍是 `8f3d0d4b`。
+- 本地包更新了飞书（8.4.13）、Emacs IGC（`b7f6bac1`）、Warp（`46ce2b20`）和
+  cua-driver（0.73.3）。Warp 的 `rust-toolchain.toml` 指定 Rust 1.100.1，因此同步更新
+  `rust-overlay` 至 `3634862b`，不更改全局 nixpkgs。
+
+更新前后的 `just test` 均通过。EVA 上修复了 straight 的 Dirvish 工作仓库后，实际运行
+`doom sync` 成功更新 6 个包并生成 Emacs 32 的 profile；未修改 Doom 的 pin。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
