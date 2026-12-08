@@ -1295,6 +1295,19 @@ EVA 在 `a745b3a5` 上以 `--max-jobs 8 --cores 8`
 `nix flake check --no-build --impure` 仍在 `aquamarine` 安装 ISO 的
 `boot.initrd.systemd.emergencyAccess` 类型冲突处失败。
 
+### 2026-12-08：合并 9bd0c57e，刷新桌面包
+
+合入上游两个提交：稳定输入迁移到 26.11，hadolint 改由 stable 提供，保留本地编辑器工具；AI 主机的 nvtop 包名迁移也应用到 EVA、MUON。保留本地 secrets、Doom、输入法和 Firefox 双频道。Darwin 路径没有待迁移的改动。
+
+UPS exporter 参数修复仅用于 youko。分别求值 EVA、MUON：`power.ups.enable` 和
+`services.prometheus.exporters.nut.enable`
+均为 false，无 UPS 服务单元。主机对比中磁盘、swap、持久化和网络配置未变；内核从 7.3.4 升到 7.3.6，systemd 从 262 升到 262.2。
+
+刷新 Firefox、llm-agents 和 Magpie。Bambu Studio 02.09.02.65 改用新的 Ubuntu 24
+AppImage 文件名，已核对官方 SHA-256。更新了 Emacs IGC、Godot、Warp、Codex
+Desktop 和 cua-driver；Doom core 的 HEAD 未变，飞书接口返回旧版，保留 8.4.13。更新前后的 `just test`
+均通过。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
