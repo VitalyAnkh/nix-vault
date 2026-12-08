@@ -46,9 +46,9 @@ fetch.github = "warpdotdev/Warp"
 
 [source-bambu-studio]
 # The release assets add a build timestamp to the tag, so take the asset path
-# ("v<tag>/BambuStudio_ubu24-v<tag>-<build>") from the latest release.
+# from the latest release; Ubuntu 24 assets have used both prefixes.
 src.webpage = "https://api.github.com/repos/bambulab/BambuStudio/releases/latest"
-src.regex = "releases/download/(v[0-9.]+/BambuStudio_ubu24-v[0-9.]+-[0-9]+)\\.AppImage"
+src.regex = "releases/download/(v[0-9.]+/BambuStudio_(?:ubu24|ubuntu24\\.04)-v[0-9.]+-[0-9]+)\\.AppImage"
 fetch.url = "https://github.com/bambulab/BambuStudio/releases/download/$ver.AppImage"
 
 [source-cursor-x86_64-linux]

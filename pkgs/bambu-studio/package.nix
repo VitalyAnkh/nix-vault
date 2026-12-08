@@ -6,7 +6,7 @@
 let
   pname = "bambu-studio";
   # nvfetcher's version is the release asset path,
-  # "v<version>/BambuStudio_ubu24-v<version>-<build>".
+  # "v<version>/<Ubuntu 24 AppImage basename>".
   version = lib.removePrefix "v" (builtins.head (lib.splitString "/" source-bambu-studio.version));
   inherit (source-bambu-studio) src;
   appimageContents = appimageTools.extract { inherit pname version src; };

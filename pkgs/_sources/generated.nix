@@ -8,21 +8,21 @@
 {
   source-bambu-studio = {
     pname = "source-bambu-studio";
-    version = "v02.09.02.62/BambuStudio_ubu24-v02.09.02.62-20261124164959";
+    version = "v02.09.02.65/BambuStudio_ubuntu24.04-v02.09.02.65-20261208142859";
     src = fetchurl {
-      url = "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/BambuStudio_ubu24-v02.09.02.62-20261124164959.AppImage";
-      sha256 = "sha256-AanSUXnfZJXss9QCYoIysxoQz/H4mR8FKYg4Ot9oDuo=";
+      url = "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/BambuStudio_ubuntu24.04-v02.09.02.65-20261208142859.AppImage";
+      sha256 = "sha256-epT+1ehRFX3W7BiHenZX3W1kByhMWSc20xRFVe1bwEw=";
     };
   };
   source-codex-desktop-linux = {
     pname = "source-codex-desktop-linux";
-    version = "2af0cb7995a80304814c9cfade6e48540ae9271a";
+    version = "656cd55e7dc8481952cbdeeea92cea91f7f8b8cb";
     src = fetchFromGitHub {
       owner = "ilysenko";
       repo = "codex-desktop-linux";
-      rev = "2af0cb7995a80304814c9cfade6e48540ae9271a";
+      rev = "656cd55e7dc8481952cbdeeea92cea91f7f8b8cb";
       fetchSubmodules = false;
-      sha256 = "sha256-3l3+OAcygEFqChSqeT8C6rN+3Z8nzibSzko7wRMP+jA=";
+      sha256 = "sha256-0YJQ+GYsjlK6Ubfk+1/cpYpx5C7uApnBrUtNogxlSGk=";
     };
   };
   source-cursor-aarch64-linux = {
@@ -60,13 +60,13 @@
   };
   source-emacs-master-igc = {
     pname = "source-emacs-master-igc";
-    version = "b7f6bac159619693a608130f6b92eae1f8e2bbf7";
+    version = "4cb4b9b0d2cde75bf6c8c45b9b5af8b36119c668";
     src = fetchFromGitHub {
       owner = "emacs-mirror";
       repo = "emacs";
-      rev = "b7f6bac159619693a608130f6b92eae1f8e2bbf7";
+      rev = "4cb4b9b0d2cde75bf6c8c45b9b5af8b36119c668";
       fetchSubmodules = false;
-      sha256 = "sha256-z50XBuUMuqBkCRKUu20pj+MSmlNNYTrKt32+R3ESmp8=";
+      sha256 = "sha256-j/tU1dwTOdGgnpJMaUqWP9nFlaV+rv//WX3fcmeJEFo=";
     };
   };
   source-feishu = {
@@ -79,13 +79,13 @@
   };
   source-godot-master = {
     pname = "source-godot-master";
-    version = "5ba7e0ac415f3c73859c42241a0c4c174f7d29a1";
+    version = "3977c58c202fc13f62a41b0899656714d87844d7";
     src = fetchFromGitHub {
       owner = "godotengine";
       repo = "godot";
-      rev = "5ba7e0ac415f3c73859c42241a0c4c174f7d29a1";
+      rev = "3977c58c202fc13f62a41b0899656714d87844d7";
       fetchSubmodules = false;
-      sha256 = "sha256-cgFiCxUKSLpa+sMcsPwPGAgL/9lFULR1IK0kxpzfla8=";
+      sha256 = "sha256-JZ5/ye6KUfWetG/kimAL0d2TsxXBtogApkng2xtm330=";
     };
   };
   source-nutstore-client = {
@@ -114,13 +114,13 @@
   };
   source-warp-terminal = {
     pname = "source-warp-terminal";
-    version = "46ce2b203bfefa4fb11b05abffcca2dc1d22f07f";
+    version = "fe7a4ccb453e5aa0d0d9d71921c34ed27a70f7db";
     src = fetchFromGitHub {
       owner = "warpdotdev";
       repo = "Warp";
-      rev = "46ce2b203bfefa4fb11b05abffcca2dc1d22f07f";
+      rev = "fe7a4ccb453e5aa0d0d9d71921c34ed27a70f7db";
       fetchSubmodules = false;
-      sha256 = "sha256-+gEDItEhSQL4hvKI0k5lDNHj3gnZnRZYjnfju6RLePc=";
+      sha256 = "sha256-kjBGuuSmeHmC9kHIRCXsujvY6sLLYNGnDblt5/Q6B2c=";
     };
   };
 }

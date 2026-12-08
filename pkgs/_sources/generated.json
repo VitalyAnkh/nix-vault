@@ -8,11 +8,11 @@
     "pinned": false,
     "src": {
       "name": null,
-      "sha256": "sha256-AanSUXnfZJXss9QCYoIysxoQz/H4mR8FKYg4Ot9oDuo=",
+      "sha256": "sha256-epT+1ehRFX3W7BiHenZX3W1kByhMWSc20xRFVe1bwEw=",
       "type": "url",
-      "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.62/BambuStudio_ubu24-v02.09.02.62-20261124164959.AppImage"
+      "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/BambuStudio_ubuntu24.04-v02.09.02.65-20261208142859.AppImage"
     },
-    "version": "v02.09.02.62/BambuStudio_ubu24-v02.09.02.62-20261124164959"
+    "version": "v02.09.02.65/BambuStudio_ubuntu24.04-v02.09.02.65-20261208142859"
   },
   "source-codex-desktop-linux": {
     "cargoLock": null,
@@ -28,12 +28,12 @@
       "name": null,
       "owner": "ilysenko",
       "repo": "codex-desktop-linux",
-      "rev": "2af0cb7995a80304814c9cfade6e48540ae9271a",
-      "sha256": "sha256-3l3+OAcygEFqChSqeT8C6rN+3Z8nzibSzko7wRMP+jA=",
+      "rev": "656cd55e7dc8481952cbdeeea92cea91f7f8b8cb",
+      "sha256": "sha256-0YJQ+GYsjlK6Ubfk+1/cpYpx5C7uApnBrUtNogxlSGk=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "2af0cb7995a80304814c9cfade6e48540ae9271a"
+    "version": "656cd55e7dc8481952cbdeeea92cea91f7f8b8cb"
   },
   "source-cursor-aarch64-linux": {
     "cargoLock": null,
@@ -102,12 +102,12 @@
       "name": null,
       "owner": "emacs-mirror",
       "repo": "emacs",
-      "rev": "b7f6bac159619693a608130f6b92eae1f8e2bbf7",
-      "sha256": "sha256-z50XBuUMuqBkCRKUu20pj+MSmlNNYTrKt32+R3ESmp8=",
+      "rev": "4cb4b9b0d2cde75bf6c8c45b9b5af8b36119c668",
+      "sha256": "sha256-j/tU1dwTOdGgnpJMaUqWP9nFlaV+rv//WX3fcmeJEFo=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "b7f6bac159619693a608130f6b92eae1f8e2bbf7"
+    "version": "4cb4b9b0d2cde75bf6c8c45b9b5af8b36119c668"
   },
   "source-feishu": {
     "cargoLock": null,
@@ -138,12 +138,12 @@
       "name": null,
       "owner": "godotengine",
       "repo": "godot",
-      "rev": "5ba7e0ac415f3c73859c42241a0c4c174f7d29a1",
-      "sha256": "sha256-cgFiCxUKSLpa+sMcsPwPGAgL/9lFULR1IK0kxpzfla8=",
+      "rev": "3977c58c202fc13f62a41b0899656714d87844d7",
+      "sha256": "sha256-JZ5/ye6KUfWetG/kimAL0d2TsxXBtogApkng2xtm330=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "5ba7e0ac415f3c73859c42241a0c4c174f7d29a1"
+    "version": "3977c58c202fc13f62a41b0899656714d87844d7"
   },
   "source-nutstore-client": {
     "cargoLock": null,
@@ -204,11 +204,11 @@
       "name": null,
       "owner": "warpdotdev",
       "repo": "Warp",
-      "rev": "46ce2b203bfefa4fb11b05abffcca2dc1d22f07f",
-      "sha256": "sha256-+gEDItEhSQL4hvKI0k5lDNHj3gnZnRZYjnfju6RLePc=",
+      "rev": "fe7a4ccb453e5aa0d0d9d71921c34ed27a70f7db",
+      "sha256": "sha256-kjBGuuSmeHmC9kHIRCXsujvY6sLLYNGnDblt5/Q6B2c=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "46ce2b203bfefa4fb11b05abffcca2dc1d22f07f"
+    "version": "fe7a4ccb453e5aa0d0d9d71921c34ed27a70f7db"
   }
 }
