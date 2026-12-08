@@ -54,7 +54,7 @@
     package = pkgs.btop-cuda;
     perfmon = true;
   };
-  environment.systemPackages = [ pkgs.nvtopPackages.full ];
+  environment.systemPackages = [ pkgs.nvtop ];
 
   nixpkgs.config.cudaSupport = true;
 

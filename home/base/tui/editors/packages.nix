@@ -3,6 +3,7 @@
   lib,
   pkgs,
   pkgs-master,
+  pkgs-stable,
   ...
 }:
 let
@@ -55,7 +56,7 @@ in
     actionlint # GitHub Actions linter
 
     #-- dockerfile
-    hadolint # Dockerfile linter
+    pkgs-stable.hadolint # WA-054: unstable spdx fails to build with GHC 9.12
     dockerfile-language-server
 
     #-- markdown
