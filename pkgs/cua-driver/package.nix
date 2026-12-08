@@ -8,12 +8,12 @@
   libxi,
 }:
 let
-  version = "0.73.6";
+  version = "0.73.7";
 
   # Prebuilt release binary; the crate is not packaged in nixpkgs.
   asset = {
     url = "https://github.com/trycua/cua/releases/download/cua-driver-rs-v${version}/cua-driver-rs-${version}-linux-x86_64-binary.tar.gz";
-    hash = "sha256-loWlEsTHXLxHAQF8lIEi6fiPVA9ZxbkCQGgJ5pdh4VE=";
+    hash = "sha256-3R/nZghJYbexMRe4cyHX/FAazocOstUDMO+UkhuhCB4=";
   };
 in
 stdenv.mkDerivation {
