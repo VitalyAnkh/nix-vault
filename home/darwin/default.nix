@@ -7,6 +7,7 @@
 }:
 {
   home.homeDirectory = "/Users/${myvars.username}";
+  home.packages = [ pkgs.wpsoffice-cn ];
 
   # home-manager's darwin module only forwards the system-level nix.package
   # when `nix.enable` is on, so provide a low-priority fallback here.

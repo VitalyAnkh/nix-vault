@@ -56,9 +56,8 @@ in
       stellarium # See what you can see with your eyes, binoculars or a small telescope.
       celestia # Real-time 3D simulation of space, travel throughout the solar system.
 
-      # office
-      libreoffice-qt-still
-      hunspell # spell check for libreoffice
+      # Spelling and hyphenation
+      hunspell
       hunspellDicts.en_US # USA English
       hyphenDicts.en_GB # British English
     ]

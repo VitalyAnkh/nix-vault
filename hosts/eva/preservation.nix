@@ -360,6 +360,15 @@ in
         # Vault-local `.obsidian` stays with the preserved vault directory itself.
         ".config/obsidian"
 
+        # WPS stores its user data under the already preserved .local/share/Kingsoft.
+        {
+          directory = ".config/Kingsoft";
+          how = "symlink";
+          createLinkTarget = true;
+          configureParent = false;
+          mode = "0700";
+        }
+
         ".local/share/jupyter"
         ".ipython"
 
