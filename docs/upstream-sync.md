@@ -1308,6 +1308,24 @@ AppImage 文件名，已核对官方 SHA-256。更新了 Emacs IGC、Godot、War
 Desktop 和 cua-driver；Doom core 的 HEAD 未变，飞书接口返回旧版，保留 8.4.13。更新前后的 `just test`
 均通过。
 
+### 2026-12-09：上游未变，刷新桌面包
+
+`ryan/main` 仍为已合入的
+`9bd0c57e`，Darwin 没有新增改动。EVA、MUON 保留各自的持久分区、WPS 配置及禁用的 UPS 服务。
+
+- Firefox Nightly 更新到 12 月 8 日的 164.0a1 构建，Developer
+  Edition 仍是 163.0b1。Magpie 的独立输入更新到 0.1.5954。
+- `llm-agents` 更新至 `658b3c0a`。本轮上游新增 Claude
+  History、修正 Ovis，已有工具的版本未随这个提交变化：Kimi 2.9.1、Grok CLI 1.0.106、Grok Bot
+  1.9.0、Orca 1.4.297、Antigravity CLI 1.5.26、Hub 2.38.0。Grok Build 桌面版仍用官方 3.33.23
+  AppImage。
+- 检查了 nvfetcher 的 12 个来源及单独固定的包。Emacs IGC 更新至
+  `b6ed91fa`（32.0.50），cua-driver 更新至 0.73.7。飞书接口仍返回 7.72.23，保留 8.4.13。Bambu Studio
+  02.09.02.65 和 Doom core `8f3d0d4b` 已是各自来源的最新版本。
+
+更新前后的 `just test` 以及 cua-driver 的构建均通过。全仓 `nix flake check --no-build --impure`
+仍受 Aquamarine 安装 ISO 的 `boot.initrd.systemd.emergencyAccess` 类型冲突阻塞。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
