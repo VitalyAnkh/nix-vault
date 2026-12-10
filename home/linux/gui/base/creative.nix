@@ -20,9 +20,14 @@ let
       # Work around wxWidgets HiDPI text clipping under fractional scaling.
       # https://github.com/bambulab/BambuStudio/issues/4959
       # Avoid WebKit DMA-BUF rendering failures on NVIDIA (blank embedded pages).
+      # Use Mesa's Zink OpenGL-on-Vulkan renderer for the 3D viewport (WA-057).
       wrapProgram $out/bin/bambu-studio \
         --set GDK_DPI_SCALE 0.8 \
-        --set WEBKIT_DISABLE_DMABUF_RENDERER 1
+        --set WEBKIT_DISABLE_DMABUF_RENDERER 1 \
+        --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json \
+        --set __GLX_VENDOR_LIBRARY_NAME mesa \
+        --set MESA_LOADER_DRIVER_OVERRIDE zink \
+        --set GALLIUM_DRIVER zink
     '';
   };
 in
