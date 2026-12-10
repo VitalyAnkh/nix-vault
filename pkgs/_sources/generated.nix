@@ -16,29 +16,29 @@
   };
   source-codex-desktop-linux = {
     pname = "source-codex-desktop-linux";
-    version = "656cd55e7dc8481952cbdeeea92cea91f7f8b8cb";
+    version = "1f58c5754ccfbba4f765b0951c84d6f81b0d1163";
     src = fetchFromGitHub {
       owner = "ilysenko";
       repo = "codex-desktop-linux";
-      rev = "656cd55e7dc8481952cbdeeea92cea91f7f8b8cb";
+      rev = "1f58c5754ccfbba4f765b0951c84d6f81b0d1163";
       fetchSubmodules = false;
-      sha256 = "sha256-0YJQ+GYsjlK6Ubfk+1/cpYpx5C7uApnBrUtNogxlSGk=";
+      sha256 = "sha256-NrE72hqff9lh5qk7WISMZgSxTTUG+pDNjliALU8DseM=";
     };
   };
   source-cursor-aarch64-linux = {
     pname = "source-cursor-aarch64-linux";
-    version = "2e11a4762cfadb754c867325465bb36973a214ed/linux/arm64/Cursor-3.33.23-aarch64";
+    version = "a8bfc87b85413db79ee7568771c0de26b85f5150/linux/arm64/Cursor-3.33.38-aarch64";
     src = fetchurl {
-      url = "https://downloads.cursor.com/production/2e11a4762cfadb754c867325465bb36973a214ed/linux/arm64/Cursor-3.33.23-aarch64.AppImage";
-      sha256 = "sha256-wgMC+FUVfIr1CAcm7XaJjqy/sfLQVEyIS12yFrkL1C0=";
+      url = "https://downloads.cursor.com/production/a8bfc87b85413db79ee7568771c0de26b85f5150/linux/arm64/Cursor-3.33.38-aarch64.AppImage";
+      sha256 = "sha256-NPbJd7Dk2cs8sFArJhqy5dTRuNaSNq+cyRkCSJUcrTU=";
     };
   };
   source-cursor-x86_64-linux = {
     pname = "source-cursor-x86_64-linux";
-    version = "2e11a4762cfadb754c867325465bb36973a214ed/linux/x64/Cursor-3.33.23-x86_64";
+    version = "a8bfc87b85413db79ee7568771c0de26b85f5150/linux/x64/Cursor-3.33.38-x86_64";
     src = fetchurl {
-      url = "https://downloads.cursor.com/production/2e11a4762cfadb754c867325465bb36973a214ed/linux/x64/Cursor-3.33.23-x86_64.AppImage";
-      sha256 = "sha256-OUxFphI3ihFnW5zZQ0wxkWMbFzQhNcIPOaEMjmSuBDw=";
+      url = "https://downloads.cursor.com/production/a8bfc87b85413db79ee7568771c0de26b85f5150/linux/x64/Cursor-3.33.38-x86_64.AppImage";
+      sha256 = "sha256-mipKhW/vOxfTy8Nthg4YRwVVoHcONJbw0HL2eiTlgZw=";
     };
   };
   source-emacs-lsp-booster = {
@@ -60,13 +60,13 @@
   };
   source-emacs-master-igc = {
     pname = "source-emacs-master-igc";
-    version = "b6ed91fa6642b4dad625bfa0e3ac3f8d24b5ee1b";
+    version = "f0fa0ca0eae2082b56f1fab5b613ef9fba03e8cb";
     src = fetchFromGitHub {
       owner = "emacs-mirror";
       repo = "emacs";
-      rev = "b6ed91fa6642b4dad625bfa0e3ac3f8d24b5ee1b";
+      rev = "f0fa0ca0eae2082b56f1fab5b613ef9fba03e8cb";
       fetchSubmodules = false;
-      sha256 = "sha256-8K/9dKVqCIfrRXK/z1P+9RQRsOXLmcGBbHTv46ahJSA=";
+      sha256 = "sha256-cCSU0t9RftxF/CIVQYRPL0hn3KhL5vVz0ndxLze72Tg=";
     };
   };
   source-feishu = {
@@ -79,13 +79,13 @@
   };
   source-godot-master = {
     pname = "source-godot-master";
-    version = "3977c58c202fc13f62a41b0899656714d87844d7";
+    version = "b05456ca643b6c2cff572a2e25b95a94de5a6b51";
     src = fetchFromGitHub {
       owner = "godotengine";
       repo = "godot";
-      rev = "3977c58c202fc13f62a41b0899656714d87844d7";
+      rev = "b05456ca643b6c2cff572a2e25b95a94de5a6b51";
       fetchSubmodules = false;
-      sha256 = "sha256-JZ5/ye6KUfWetG/kimAL0d2TsxXBtogApkng2xtm330=";
+      sha256 = "sha256-nekzQk/NtnyJeongGrYWSWWfxltyT/gWFe8YtfeXI0w=";
     };
   };
   source-nutstore-client = {
@@ -114,13 +114,13 @@
   };
   source-warp-terminal = {
     pname = "source-warp-terminal";
-    version = "fe7a4ccb453e5aa0d0d9d71921c34ed27a70f7db";
+    version = "e66785261e56db054a56bdc265eb51831ff1ef0e";
     src = fetchFromGitHub {
       owner = "warpdotdev";
       repo = "Warp";
-      rev = "fe7a4ccb453e5aa0d0d9d71921c34ed27a70f7db";
+      rev = "e66785261e56db054a56bdc265eb51831ff1ef0e";
       fetchSubmodules = false;
-      sha256 = "sha256-kjBGuuSmeHmC9kHIRCXsujvY6sLLYNGnDblt5/Q6B2c=";
+      sha256 = "sha256-3annF+B8af38yG9AWkomEvOIn4NHgWAgcjyX+xeHSiI=";
     };
   };
 }
