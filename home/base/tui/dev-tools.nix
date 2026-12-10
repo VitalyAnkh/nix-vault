@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  pkgs-patched,
   ...
 }:
 {
@@ -13,7 +14,8 @@
     tokei
 
     # Databases
-    mycli
+    # This package set satisfies mycli's upstream pycryptodomex constraint.
+    pkgs-patched.mycli
     pgcli
     sqlite
 
