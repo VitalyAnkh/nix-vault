@@ -8,10 +8,12 @@
   ...
 }:
 let
-  # x86_64 uses the official AppImage (pkgs/bambu-studio), which includes the
-  # device_page web bundle that nixpkgs' source build omits.
+  # The official Linux AppImage is x86_64 only. Other architectures build from source.
   bambu-studio-base =
     if pkgs.stdenv.hostPlatform.isx86_64 then pkgs.bambu-studio else pkgs-master.bambu-studio;
+  # GLVND accepts multiple manifests. Prefer the active NixOS driver; standalone
+  # Home Manager also has a Mesa manifest inside the Bambu environment.
+  mesaManifest = "share/glvnd/egl_vendor.d/50_mesa.json";
   bambu-studio = pkgs.symlinkJoin {
     name = "bambu-studio-${bambu-studio-base.version}";
     paths = [ bambu-studio-base ];
@@ -24,7 +26,7 @@ let
       wrapProgram $out/bin/bambu-studio \
         --set GDK_DPI_SCALE 0.8 \
         --set WEBKIT_DISABLE_DMABUF_RENDERER 1 \
-        --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json \
+        --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/${mesaManifest}:${pkgs.mesa}/${mesaManifest} \
         --set __GLX_VENDOR_LIBRARY_NAME mesa \
         --set MESA_LOADER_DRIVER_OVERRIDE zink \
         --set GALLIUM_DRIVER zink

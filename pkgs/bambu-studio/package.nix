@@ -11,8 +11,7 @@ let
   inherit (source-bambu-studio) src;
   appimageContents = appimageTools.extract { inherit pname version src; };
 in
-# The official AppImage, unlike nixpkgs' source build, ships the device_page
-# web bundle that filament management loads.
+# The official AppImage includes the matching web UI used for filament management.
 appimageTools.wrapType2 {
   inherit pname version src;
 
