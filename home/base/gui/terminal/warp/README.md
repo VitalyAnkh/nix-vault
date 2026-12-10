@@ -21,14 +21,18 @@ overrides the path, for example for stable Warp on Linux, which uses `warp-termi
 
 ## Owned settings
 
-| Key                                                     | Value                                           | Reason                                                                                                                                                                                                   |
-| ------------------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `appearance.text.font_name`                             | `"Maple Mono NF CN"`                            | tuios and the Starship prompt draw Nerd Font icons. Warp uses one font without fallback, so a font without the icons shows `?` boxes. Ghostty and Zed use the same font, which gives CJK text two cells. |
-| `global_hotkey.toggle_all_windows`                      | `enabled = true`, `keybinding = "ctrl-shift-E"` | Shows and hides all Warp windows. On macOS the Karabiner rules make it physical Caps Lock+Shift+E, see [Karabiner](../../../../darwin/karabiner/README.md).                                              |
-| `session.new_session_shell_override.executable` (astra) | `"/opt/homebrew/bin/fish"`                      | Set in `home/hosts/darwin/darwin-astra.nix`, see [docs/astra-macos-host.md](../../../../../docs/astra-macos-host.md).                                                                                    |
+| Key                                                            | Value                                           |
+| -------------------------------------------------------------- | ----------------------------------------------- |
+| `appearance.text.font_name` and `appearance.text.ai_font_name` | `"BlexMono Nerd Font Mono"`                     |
+| `global_hotkey.toggle_all_windows`                             | `enabled = true`, `keybinding = "ctrl-shift-E"` |
+| `session.new_session_shell_override.executable` (astra)        | `"/opt/homebrew/bin/fish"`                      |
 
-The first two are module defaults (`lib.mkDefault`). A host can override them or own more keys,
-using the names from Warp's settings schema
+BlexMono is IBM Plex Mono with single-cell Nerd Font icons for tuios and Starship. On macOS,
+[Karabiner](../../../../darwin/karabiner/README.md) maps physical Caps Lock+Shift+E to the global
+hotkey; the [astra configuration](../../../../../docs/astra-macos-host.md) sets the shell.
+
+The fonts and hotkey are module defaults (`lib.mkDefault`). A host can override them or own more
+keys, using the names from Warp's settings schema
 (`/Applications/Warp.app/Contents/Resources/settings_schema.json` on macOS):
 
 ```nix

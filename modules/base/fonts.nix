@@ -17,7 +17,8 @@ in
   # installing their own fonts.
   config.fonts.packages =
     with pkgs;
-    lib.mkIf cfg.fonts.enable [
+    [ nerd-fonts.blex-mono ]
+    ++ lib.optionals cfg.fonts.enable [
       # icon fonts
       material-design-icons
       font-awesome

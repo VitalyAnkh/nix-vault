@@ -278,10 +278,7 @@ in
       home.modules.desktop.warp.settings.session.new_session_shell_override.executable
       == "${system.homebrew.prefix}/bin/fish"
       && builtins.elem "fish" brewNames;
-    # Warp has no fallback font, so the Nerd Font it names must be installed.
-    fontInstalled = builtins.any (
-      font: lib.hasPrefix "MapleMono-NF-CN" (lib.getName font)
-    ) system.fonts.packages;
+    fontInstalled = builtins.elem "nerd-fonts-blex-mono" (map lib.getName system.fonts.packages);
   };
   personalConfig = {
     gitIdentity = home.modules.git.personalIdentity.enable;

@@ -167,7 +167,10 @@ in
   warp = {
     enable = true;
     settings = {
-      appearance.text.font_name = "Maple Mono NF CN";
+      appearance.text = {
+        font_name = "BlexMono Nerd Font Mono";
+        ai_font_name = "BlexMono Nerd Font Mono";
+      };
       global_hotkey.toggle_all_windows = {
         enabled = true;
         keybinding = "ctrl-shift-E";

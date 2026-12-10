@@ -38,10 +38,7 @@ let
       warpInstalled = builtins.any (
         package: (package.meta.mainProgram or "") == "warp-oss"
       ) cfg.environment.systemPackages;
-      # Warp has no fallback font, so the Nerd Font it names must be installed.
-      fontInstalled = builtins.any (
-        font: lib.hasPrefix "MapleMono-NF-CN" (lib.getName font)
-      ) cfg.fonts.packages;
+      fontInstalled = builtins.elem "nerd-fonts-blex-mono" (map lib.getName cfg.fonts.packages);
     };
 in
 {

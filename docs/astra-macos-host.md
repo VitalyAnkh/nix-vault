@@ -45,10 +45,9 @@ astra 只在 `outputs/aarch64-darwin/src/astra.nix` 中覆盖 `myvars`
   Vault profile 都生效，随激活时的 Karabiner 同步生效；限制与验证方法见
   [Karabiner 模块](../home/darwin/karabiner/README.md#emacs-hotkey)。
 - Warp 的设置文件 `~/.warp/settings.toml`
-  仍归 Warp 所有。[Warp 模块](../home/base/gui/terminal/warp/README.md)在激活时只把字体、全局热键和会话 shell 合并进去，Warp 运行中会立即读取。字体必须是 Nerd
-  Font（Maple Mono NF
-  CN）：tuios 和 Starship 提示符用到这些图标，而 Warp 只能设一个字体、没有后备字体，否则图标显示为
-  `?`。
+  仍归 Warp 所有。[Warp 模块](../home/base/gui/terminal/warp/README.md)在激活时将终端和 AI 文本字体设为
+  `BlexMono Nerd Font Mono`（带单格 Nerd Font 图标的 IBM Plex
+  Mono），同时同步全局热键和会话 shell。Warp 运行中会读取这些变更。
 - 用户的 `~/.ssh/config`
   和客户端身份保持用户管理，包括 Colima 的 Include。工作开发机的条目只在私有仓库（`mysecrets`
   输入）的 `ssh/work.conf` 中维护：astra 的 `~/.ssh/config.d/work`

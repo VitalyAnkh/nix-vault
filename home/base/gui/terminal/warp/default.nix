@@ -6,6 +6,7 @@
 }:
 let
   cfg = config.modules.desktop.warp;
+  textFont = lib.mkDefault "BlexMono Nerd Font Mono";
   python = pkgs.callPackage ./python.nix { };
   settings = pkgs.writeText "nix-vault-warp-settings.json" (builtins.toJSON cfg.settings);
   # Building the sync runs its tests on the build platform, so a macOS or Linux host
@@ -59,9 +60,10 @@ in
 
   config = lib.mkIf cfg.enable {
     modules.desktop.warp.settings = {
-      # tuios and the Starship prompt draw Nerd Font icons, and Warp uses a single font
-      # without fallback. Ghostty and Zed use the same font, which gives CJK text two cells.
-      appearance.text.font_name = lib.mkDefault "Maple Mono NF CN";
+      appearance.text = {
+        font_name = textFont;
+        ai_font_name = textFont;
+      };
       # On macOS, Karabiner turns physical Caps Lock+Shift+E into this shortcut
       # (home/darwin/karabiner/README.md).
       global_hotkey.toggle_all_windows = {
