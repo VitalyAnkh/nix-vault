@@ -1326,6 +1326,35 @@ Desktop 和 cua-driver；Doom core 的 HEAD 未变，飞书接口返回旧版，
 更新前后的 `just test` 以及 cua-driver 的构建均通过。全仓 `nix flake check --no-build --impure`
 仍受 Aquamarine 安装 ISO 的 `boot.initrd.systemd.emergencyAccess` 类型冲突阻塞。
 
+### 2026-12-10：合并 7159e0b1，统一 Linux 桌面的 Bambu Studio 渲染器
+
+从本地 `7a476aaf` 合入两个上游提交，Darwin 路径没有变化：
+
+- [Bambu Studio 视口修复](https://github.com/ryan4yin/nix-config/pull/542)原来写在上游的 Nixpak 中。本地把它移到所有 Linux 桌面共用的启动器（WA-057）：EVA、MUON、Shoukei 和独立 Home
+  Manager 都用 Mesa
+  Zink，不按主机或显卡区分。保留 WebKit 白屏修复和缩放设置。GLVND 可从系统驱动目录或 Nix 包读取 Mesa，即使没有
+  `/run/opengl-driver` 也能找到它。Astra 的原生 macOS 应用不使用 Linux GLVND。
+- [mihomo 站点选择组](https://github.com/ryan4yin/nix-config/pull/543)跟随上游：规则引用的站点组首次默认选
+  `PROXY`，已有选择继续生效。用隔离的订阅样例验证了被引用的组、未被引用的组和显式的 `REJECT`
+  规则。EVA 和 MUON 的代理后端没有变化。
+
+四个输入分别更新到 Doom `412f6a9d`、Firefox `5db5d619`、llm-agents `e641f80b` 和 Magpie
+`bd58d3c4`。Linux 保留 Firefox Nightly（12 月 10 日的 164.0a1）和 Developer
+Edition（163.0b2），Magpie 为 0.1.6120。直接取 llm-agents 的 Kimi 2.9.1、Grok CLI 1.0.106、Grok Bot
+1.10.2、Orca 1.4.304、Antigravity CLI 1.5.27 / Hub 2.39.0、MiniMax 0.8.7。Grok
+Build 桌面版未由 llm-agents 提供，继续用官方 3.33.38 AppImage。
+
+检查了 nvfetcher 的 12 个来源和手动固定的包。除 Grok Build 外，更新了 Emacs
+IGC（`f0fa0ca0`）、Godot、Warp、Codex Desktop、Zed 1.32.0 和 computer-use-linux
+0.7.68。飞书的两个官方 Linux 查询仍返回 7.72.23，保留 8.4.13。Bambu Studio 的 x86_64
+AppImage 已与[最新稳定发行](https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65)及其 SHA-256 一致；官方没有 Linux
+ARM64
+AppImage。ARM64 继续使用 nixpkgs 的 02.08.00.50：对新版源码试用其现有补丁时，CMake 和设备页的离线构建补丁均无法直接应用。
+
+合并前后的 `just test` 均通过；EVA、MUON 均以 `--max-jobs 8 --cores 8`
+完成整机构建。两台主机的启动、磁盘、持久化和网络没有变化。新的 Emacs 可实际启动（32.0.50），computer-use-linux 的 Linux 包也已单独构建。两个架构的 Bambu 启动器均已构建，桌面菜单都调用它；在 EVA 的 AMD 核显上，模拟系统 Mesa 路径不存在时仍能创建 Zink
+OpenGL 上下文。EVA 当时的 NVIDIA 内核模块为 615.78.08、用户态为 620.73.04，未据此认定 NVIDIA 视口正常。Astra 离线，未在实机上构建；全仓 flake 检查仍受上述 Aquamarine 安装 ISO 的既有类型冲突阻塞。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
