@@ -33,6 +33,7 @@ in
     ./openrgb
     ./proxy.nix
     ./watchdog.nix
+    ./wlan-power.nix
     #./boot.nix
     #./secureboot.nix
     ./gnome.nix

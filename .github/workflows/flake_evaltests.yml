@@ -44,6 +44,9 @@ jobs:
           # compare the JSON boolean explicitly to fail the job.
           test "$(nix eval .#evalTests --json --show-trace)" = "true"
 
+      - name: Test EVA WLAN recovery against simulated PCI devices
+        run: nix build --no-link --print-build-logs .#checks.x86_64-linux.eva-wlan-rescan
+
   runtime-security:
     name: Runtime security VM tests
     runs-on: ubuntu-latest

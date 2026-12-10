@@ -6,9 +6,32 @@ workflow and verification commands are in [Wake-on-LAN](./wake-on-lan.md).
 
 Enter firmware setup with `Del` unless a host section says otherwise.
 
-Last reviewed: 2026-11-02.
+## EVA (X870E AORUS PRO ICE)
+
+On 2026-12-09, four boots lacked the WCN7850 PCI endpoint even though its downstream bridge and USB
+Bluetooth function were present. Two power-off requests were followed by a new boot about half a
+minute later; the logs do not identify a wake source. The following are settings to check in Setup,
+not values read from the firmware:
+
+- Enable **ErP** for S5 (soft off), if offered. This can disable USB charging and remote wake while
+  off. Disable **Fast Boot** to test full POST.
+- Set **AC BACK / Restore after AC loss** to **Stay Off**. Disable RTC alarm and network/PCIe
+  power-on from S5 if enabled and not needed.
+- After saving, do a normal power-off with AC connected. Leave the system untouched for two minutes;
+  power it up manually and check `lspci -nn -d 17cb:1107`. Repeat across warm restarts and
+  power-offs. If the adapter is missing, check `journalctl -b -u eva-wlan-rescan.service`.
+- If it still requires removing AC, check the PCB revision printed on the board before choosing a
+  Gigabyte BIOS. Firmware F13a was observed; the board revision reported by DMI was only `x.x`.
+
+EVA checks the PCI endpoint about once a minute, including after boot. If it stays missing for a
+full check interval and the identified bridge is empty, EVA rescans only that bus. It tries at most
+twice per disappearance. Seeing the adapter again rearms recovery; rebooting clears the counter. A
+different bridge or a populated port is left alone, and the journal records why. A Wi-Fi disconnect
+while the PCI device is still present does not trigger a rescan.
 
 ## `12kingdoms` mini PCs
+
+Last reviewed: 2026-11-02.
 
 Hosts: `shoryu` (MoreFine S500+), `shushou` (MinisForum UM560), `youko` (Beelink GTR5).
 

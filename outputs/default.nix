@@ -271,6 +271,10 @@ in
       };
     }
     // lib.optionalAttrs (system == "x86_64-linux") {
+      eva-wlan-rescan = pkgs.runCommandLocal "eva-wlan-rescan-test" { } ''
+        ${pkgs.python3}/bin/python ${../tests/eva-wlan-rescan.py} ${../hosts/eva/wlan-rescan.sh}
+        touch "$out"
+      '';
       # Test the shared firewall in disposable VMs, without real-host imports,
       # Home Manager or agenix identities. Linux eval tests remain cross-arch.
       security-exporters = import ../tests/security-exporters.nix {
