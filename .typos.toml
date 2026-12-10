@@ -89,3 +89,5 @@ AER = "AER"
 UE = "UE"
 ue = "ue"
 localed = "localed"
+# Mesa's OpenGL-on-Vulkan driver and its runtime selector.
+zink = "zink"
