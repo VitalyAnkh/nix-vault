@@ -89,8 +89,6 @@ in
     clangdWrapped
     clang-tools
     lldb
-    (if stdenv.hostPlatform.isLinux then fmt else emptyDirectory)
-    (if stdenv.hostPlatform.isLinux then fmt.dev else emptyDirectory)
 
     deno
 

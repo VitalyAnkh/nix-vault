@@ -3,6 +3,7 @@
   imports = [
     ./ipython
     ./packages.nix
+    ./linux-native-sdk.nix
     ./emacs
   ];
 

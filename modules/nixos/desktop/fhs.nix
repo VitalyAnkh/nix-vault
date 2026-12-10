@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   # FHS environment, flatpak, etc.
   environment.systemPackages = [
@@ -43,6 +43,41 @@
     enable = true;
     libraries = with pkgs; [
       stdenv.cc.cc
+      zlib
+      zstd
+      bzip2
+      xz
+      lz4
+      openssl
+      curl
+      libssh2
+      sqlite
+      libffi
+      libxml2
+      oniguruma
+      pcre2
+      glib
+      systemdLibs
+      dbus
+      alsa-lib
+      numactl
+      libdrm
+      libGL
+      vulkan-loader
+      wayland
+      libxkbcommon
+      fontconfig
+      freetype
+      libx11
+      libxcursor
+      libxi
+      libxrandr
+      libxcb
     ];
   };
+
+  # Let prebuilt Python/Rust wheels running under nix-ld (e.g. uv-managed CPython
+  # with PyTorch / SGLang / Triton / FlashInfer) load host GPU driver libraries
+  # such as libcuda.so.1 and libnvidia-ml.so.1 without setting global LD_LIBRARY_PATH.
+  environment.sessionVariables.NIX_LD_LIBRARY_PATH = lib.mkForce "/run/current-system/sw/share/nix-ld/lib:/run/opengl-driver/lib";
 }
