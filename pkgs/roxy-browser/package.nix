@@ -78,7 +78,22 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "roxy-browser";
-  inherit (source-roxy-browser) src version;
+  inherit (source-roxy-browser) version;
+  # The vendor's object store supports ranges but drops long transfers.
+  # Keep fetchurl's resume support and allow enough retries to finish the DEB.
+  src = source-roxy-browser.src.overrideAttrs (old: {
+    curlOptsList = (old.curlOptsList or [ ]) ++ [
+      "--http1.1"
+      "--retry"
+      "20"
+      "--retry-delay"
+      "2"
+      "--speed-limit"
+      "1000"
+      "--speed-time"
+      "30"
+    ];
+  });
 
   nativeBuildInputs = [
     autoPatchelfHook
