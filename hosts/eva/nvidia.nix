@@ -148,6 +148,13 @@ in
 
     nixpkgs.config.cudaSupport = true;
 
+    # Hydra does not publish these CUDA builds; prefer existing general caches
+    # and use the CUDA community cache for matching GPU-enabled store paths.
+    nix.settings = {
+      substituters = [ "https://cache.nixos-cuda.org?priority=55" ];
+      trusted-public-keys = [ "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=" ];
+    };
+
     nixpkgs.overlays = [
       (_: super: {
         ffmpeg-full = super.ffmpeg-full.override {
