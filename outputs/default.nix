@@ -208,7 +208,12 @@ in
 
       archPkgs = allSystems.${system}.packages or { };
     in
-    archPkgs // repoPkgs
+    archPkgs
+    // repoPkgs
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+      # Backport the recorder fix only for the stable Linux desktop package.
+      celestia = (genSpecialArgs system).pkgs-stable.callPackage ../pkgs/celestia/lib.nix { };
+    }
   );
 
   # Eval Tests for all NixOS & darwin systems. Each system's `evalTests` lists its
