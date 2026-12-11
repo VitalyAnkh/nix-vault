@@ -16,29 +16,29 @@
   };
   source-codex-desktop-linux = {
     pname = "source-codex-desktop-linux";
-    version = "1f58c5754ccfbba4f765b0951c84d6f81b0d1163";
+    version = "57bc183cdba8b66d78157b239c9ebee40766ba8b";
     src = fetchFromGitHub {
       owner = "ilysenko";
       repo = "codex-desktop-linux";
-      rev = "1f58c5754ccfbba4f765b0951c84d6f81b0d1163";
+      rev = "57bc183cdba8b66d78157b239c9ebee40766ba8b";
       fetchSubmodules = false;
-      sha256 = "sha256-NrE72hqff9lh5qk7WISMZgSxTTUG+pDNjliALU8DseM=";
+      sha256 = "sha256-ti6dCNXPCNpwXWJreE7+YzHrRhCW3GkxxRFUzGGjb/0=";
     };
   };
   source-cursor-aarch64-linux = {
     pname = "source-cursor-aarch64-linux";
-    version = "a8bfc87b85413db79ee7568771c0de26b85f5150/linux/arm64/Cursor-3.33.38-aarch64";
+    version = "c46d33c724e6701d300a14fedf90b9b3af416377/linux/arm64/Cursor-3.34.8-aarch64";
     src = fetchurl {
-      url = "https://downloads.cursor.com/production/a8bfc87b85413db79ee7568771c0de26b85f5150/linux/arm64/Cursor-3.33.38-aarch64.AppImage";
-      sha256 = "sha256-NPbJd7Dk2cs8sFArJhqy5dTRuNaSNq+cyRkCSJUcrTU=";
+      url = "https://downloads.cursor.com/production/c46d33c724e6701d300a14fedf90b9b3af416377/linux/arm64/Cursor-3.34.8-aarch64.AppImage";
+      sha256 = "sha256-yhIathSblAAtCs100eZkXpRsqMMqdOa0rnxFvcvwLu0=";
     };
   };
   source-cursor-x86_64-linux = {
     pname = "source-cursor-x86_64-linux";
-    version = "a8bfc87b85413db79ee7568771c0de26b85f5150/linux/x64/Cursor-3.33.38-x86_64";
+    version = "c46d33c724e6701d300a14fedf90b9b3af416377/linux/x64/Cursor-3.34.8-x86_64";
     src = fetchurl {
-      url = "https://downloads.cursor.com/production/a8bfc87b85413db79ee7568771c0de26b85f5150/linux/x64/Cursor-3.33.38-x86_64.AppImage";
-      sha256 = "sha256-mipKhW/vOxfTy8Nthg4YRwVVoHcONJbw0HL2eiTlgZw=";
+      url = "https://downloads.cursor.com/production/c46d33c724e6701d300a14fedf90b9b3af416377/linux/x64/Cursor-3.34.8-x86_64.AppImage";
+      sha256 = "sha256-WaGcZ/6DcXJPlCLOMzCH86TIqYRxcH7dmToC6+JZmKM=";
     };
   };
   source-emacs-lsp-booster = {
@@ -60,32 +60,32 @@
   };
   source-emacs-master-igc = {
     pname = "source-emacs-master-igc";
-    version = "f0fa0ca0eae2082b56f1fab5b613ef9fba03e8cb";
+    version = "2d5c1ad0e0d806d3136544599ee982abd1e50bad";
     src = fetchFromGitHub {
       owner = "emacs-mirror";
       repo = "emacs";
-      rev = "f0fa0ca0eae2082b56f1fab5b613ef9fba03e8cb";
+      rev = "2d5c1ad0e0d806d3136544599ee982abd1e50bad";
       fetchSubmodules = false;
-      sha256 = "sha256-cCSU0t9RftxF/CIVQYRPL0hn3KhL5vVz0ndxLze72Tg=";
+      sha256 = "sha256-2w78omJHxKAYlzCQwELbNUQlRfOhKK+izPIc2/xc16Q=";
     };
   };
   source-feishu = {
     pname = "source-feishu";
-    version = "87b01489/Feishu-linux_x64-8.4.13";
+    version = "3f2411ec/Feishu-linux_x64-8.4.23";
     src = fetchurl {
-      url = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/87b01489/Feishu-linux_x64-8.4.13.deb";
-      sha256 = "sha256-zuUN7cn0j97VTuQV/fWJbniMqaJqS2tcOs+3C9evuI8=";
+      url = "https://sf3-cn.feishucdn.com/obj/ee-appcenter/3f2411ec/Feishu-linux_x64-8.4.23.deb";
+      sha256 = "sha256-UhKocG0kw0/fRyhQKVqODVovaEO0YnSQX72JZHS8vUY=";
     };
   };
   source-godot-master = {
     pname = "source-godot-master";
-    version = "b05456ca643b6c2cff572a2e25b95a94de5a6b51";
+    version = "ce36686baa0de703ba87e24be3ab5d6cd6ee0a27";
     src = fetchFromGitHub {
       owner = "godotengine";
       repo = "godot";
-      rev = "b05456ca643b6c2cff572a2e25b95a94de5a6b51";
+      rev = "ce36686baa0de703ba87e24be3ab5d6cd6ee0a27";
       fetchSubmodules = false;
-      sha256 = "sha256-nekzQk/NtnyJeongGrYWSWWfxltyT/gWFe8YtfeXI0w=";
+      sha256 = "sha256-FnOk9SNobUIIt276FYQZM2wNtPKKFWuxSSLRbjImDYM=";
     };
   };
   source-nutstore-client = {
@@ -114,13 +114,13 @@
   };
   source-warp-terminal = {
     pname = "source-warp-terminal";
-    version = "e66785261e56db054a56bdc265eb51831ff1ef0e";
+    version = "efb589213e4d6460d021e4cc4265737a9ef23fb2";
     src = fetchFromGitHub {
       owner = "warpdotdev";
       repo = "Warp";
-      rev = "e66785261e56db054a56bdc265eb51831ff1ef0e";
+      rev = "efb589213e4d6460d021e4cc4265737a9ef23fb2";
       fetchSubmodules = false;
-      sha256 = "sha256-3annF+B8af38yG9AWkomEvOIn4NHgWAgcjyX+xeHSiI=";
+      sha256 = "sha256-Jt60TkA+Zw8zKSl0O1LIuzB0Uylp8VqrU8mEYISTMb8=";
     };
   };
 }
