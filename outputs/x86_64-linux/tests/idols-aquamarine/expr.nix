@@ -13,6 +13,11 @@ in
   # A server configuration is named after the bare hostname (no `-niri`).
   hostNameIsBare = cfg.networking.hostName == "aquamarine";
 
+  hostInitrdRequiresPassword =
+    cfg.boot.initrd.systemd.emergencyAccess == myvars.initialHashedPassword;
+  isoInitrdAllowsRescue =
+    cfg.system.build.images.iso.passthru.config.boot.initrd.systemd.emergencyAccess == true;
+
   # The two Radeon AI PRO R9700 cards: driver and the IOMMU mode ROCm needs for multi-GPU.
   amdgpuDriverLoaded = builtins.elem "amdgpu" cfg.boot.kernelModules;
   iommuPassthrough = builtins.elem "iommu=pt" cfg.boot.kernelParams;

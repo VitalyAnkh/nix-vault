@@ -1,5 +1,7 @@
 {
   hostNameIsBare = true;
+  hostInitrdRequiresPassword = true;
+  isoInitrdAllowsRescue = true;
   amdgpuDriverLoaded = true;
   iommuPassthrough = true;
   runtimePmDisabled = true;

@@ -12,7 +12,6 @@ in
 {
   config,
   lib,
-  myvars,
   ...
 }:
 {
@@ -39,9 +38,6 @@ in
 
   # Retries need no console: root LUKS unlocks through TPM2 alone (hosts/README.md).
   boot.loader.systemd-boot.bootCounting.enable = true;
-
-  # A failed initrd drops to a root shell behind the root password (docs/SECURITY.md).
-  boot.initrd.systemd.emergencyAccess = myvars.initialHashedPassword;
 
   # KVM for the microVMs and the libvirt domains. AMD-specific: an Intel VM host
   # would need kvm-intel instead (see hosts/idols-ai/hardware-intel.nix).
