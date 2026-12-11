@@ -1355,6 +1355,31 @@ AppImage。ARM64 继续使用 nixpkgs 的 02.08.00.50：对新版源码试用其
 完成整机构建。两台主机的启动、磁盘、持久化和网络没有变化。新的 Emacs 可实际启动（32.0.50），computer-use-linux 的 Linux 包也已单独构建。两个架构的 Bambu 启动器均已构建，桌面菜单都调用它；在 EVA 的 AMD 核显上，模拟系统 Mesa 路径不存在时仍能创建 Zink
 OpenGL 上下文。EVA 当时的 NVIDIA 内核模块为 615.78.08、用户态为 620.73.04，未据此认定 NVIDIA 视口正常。Astra 离线，未在实机上构建；全仓 flake 检查仍受上述 Aquamarine 安装 ISO 的既有类型冲突阻塞。
 
+### 2026-12-11：上游未变，更新 Firefox、代理工具和桌面包
+
+本地基线为 `a6ccca9e`。重新拉取后，`ryan/main` 仍是已合入的
+`7159e0b1`，没有新的 Linux 或 Darwin 改动，也没有创建空合并。
+
+- Firefox 输入更新到 `280ee8c7`。Linux 的 Nightly 164.0a1 取 12 月 10 日 21:33 UTC 的构建，Developer
+  Edition 仍为 163.0b2；只有 Firefox 自己的 nixpkgs 随之更新。Doom core 的远端 HEAD 仍为
+  `412f6a9d`，保留其模块子仓库。
+- `llm-agents` 更新到 `2bc8d3a1`：Kimi 2.10.0、Grok Bot 1.11.0、Antigravity CLI 1.5.29、MiniMax
+  0.8.8、Pi 1.9.1 和 cursor-agent `2026.12.10-bbb5732`。Grok CLI 1.0.106、Orca 1.4.304、Antigravity
+  Hub 2.39.0 在该修订中没有新版。Grok
+  Build 桌面版仍由本地包取官方 AppImage，两个架构均升至 3.34.8；`grok-build agent --version`
+  实测返回 llm-agents 的 Grok 1.0.106。Magpie 从独立发行源升至 0.1.6227（`f08e9baf`）。
+- 核对了 12 个 nvfetcher 来源及手动固定的包。除两个 Grok Build 安装包外，更新了飞书 8.4.23、Emacs
+  IGC `2d5c1ad0`、Godot `ce36686b`、Warp `efb58921`、Codex Desktop
+  `57bc183c`。飞书 DEB 与官网的校验值一致。Bambu Studio 的 x86_64
+  AppImage 与[官方最新稳定版 02.09.02.65](https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65)及其 SHA-256 一致；Linux
+  ARM64 的 nixpkgs 仍为 02.08.00.50，两者沿用同一 Zink 启动器。
+
+更新前后的 `just test` 均通过。最终的 EVA 和 MUON 配置均以 `--max-jobs 8 --cores 8`
+构建成功；主机对比只有 EVA 的 Nautilus 扩展目录随系统路径换了哈希，启动、存储、持久化和网络配置未变。实际运行了新 Emacs（32.0.50，PGTK）、Kimi、Antigravity
+CLI、Firefox Nightly 和 Magpie 的版本检查。Astra 当时离线，仅通过求值测试。更新前后全仓
+`nix flake check --no-build --impure` 均在 Aquamarine 安装 ISO 的
+`boot.initrd.systemd.emergencyAccess` 类型冲突处失败。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
