@@ -209,7 +209,7 @@ in
       archPkgs = allSystems.${system}.packages or { };
     in
     archPkgs
-    // repoPkgs
+    // lib.filterAttrs (_: lib.meta.availableOn pkgs.stdenv.hostPlatform) repoPkgs
     // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       # Backport the recorder fix only for the stable Linux desktop package.
       celestia = (genSpecialArgs system).pkgs-stable.callPackage ../pkgs/celestia/lib.nix { };
