@@ -1407,6 +1407,28 @@ store 路径、救援策略、root 登录密码哈希和 LUKS 设备映射均相
 通过；Astra 离线，仅验证了 Darwin 求值。实际运行了新 Firefox 两个频道、Emacs
 PGTK、Godot、Magpie、Pi 和 Grok Build 的 CLI 转发。
 
+### 2026-12-13：更新 Firefox、AI 工具和编辑器
+
+从 `64d034bb` 复核 `ryan/main`：仍为 `7159e0b1`，已在 `vr`
+历史中。没有新的主机改动或待审 Darwin 提交，不创建空合并，`darwin.reviewed` 保持不变。
+
+- Firefox Nightly 164.0a1 更新至 12 月 12 日 09:16 UTC 构建（`61208e0b`），Developer
+  Edition 保持 163.0b3。只跟进 Firefox 自带的 nixpkgs，不改系统 nixpkgs，也不改 Linux 和 macOS 各自的频道。
+- `llm-agents` 更新到 `58a16a31`。对比已安装的 12 个包，版本变化的是 Grok Bot 1.11.1、Antigravity
+  CLI 1.5.30 和 Hub 2.40.0。Kimi 2.10.0、Grok CLI 1.0.106、Orca 1.4.304 均已是该输入提供的版本。Grok
+  Build 桌面版仍来自官方 AppImage，两个架构均为 3.34.14；Magpie 使用独立输入，升至 0.1.6343（`d43dc901`）。
+- 核对 12 个 nvfetcher 来源，更新 Emacs IGC（`a6a94504`）和 Codex
+  Desktop（`fbe4d205`，26.1209.32027）。Doom core 仍在 `c5b45bdc`，保留本地 straight 补丁。Bambu
+  Studio
+  [官方稳定版](https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65)仍为 02.09.02.65，Ubuntu
+  24 AppImage 摘要与锁定值一致，保留通用 Zink 设置。
+
+更新前后的 `just test`、x86_64-linux 的 `nix flake check --no-build --impure`
+均通过。EVA 和 MUON 均以 `--max-jobs 8 --cores 8` 构建成功，未激活。两台主机的 initrd、`/persistent`
+挂载、保留路径和对应的 tmpfiles 规则均未变；`just host-diff`
+仅报告 EVA 的 Nautilus 扩展目录随系统路径变化。实测两个 Firefox 频道、Emacs
+PGTK、Magpie、Antigravity CLI、Kimi 和 Grok Build 的 CLI 转发。Astra 离线，仅验证 Darwin 求值。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
