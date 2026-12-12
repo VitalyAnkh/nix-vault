@@ -1380,6 +1380,33 @@ CLI、Firefox Nightly 和 Magpie 的版本检查。Astra 当时离线，仅通�
 `nix flake check --no-build --impure` 均在 Aquamarine 安装 ISO 的
 `boot.initrd.systemd.emergencyAccess` 类型冲突处失败。
 
+### 2026-12-12：复核 Aquamarine 救援设置，刷新桌面包
+
+从本地 `909c18cd` 核对了 `ryan/main` 和 Darwin 审查标记：两者仍在
+`7159e0b1`，没有新的上游提交。Aquamarine 已安装系统的 initrd 救援终端继续要求原密码；仅安装 ISO 采用 NixOS 的免密本地救援策略，LUKS 解锁独立于这项设置。EVA 和 MUON 不导入该模块。
+
+- Doom 更新到 `c5b45bdc`，保留模块子仓库和本地 straight 补丁。Linux Firefox Nightly
+  164.0a1 更新至 12 月 11 日 21:46 UTC 构建，Developer
+  Edition 升至 163.0b3；macOS 仍用 Stable 和 Developer Edition，系统 nixpkgs 未变。
+- `llm-agents` 更新到 `a56d4f6e`，这次只有 Pi 从 1.9.1 升至 1.10.0。Kimi 2.10.0、Grok CLI
+  1.0.106、Grok Bot 1.11.0、Orca 1.4.304、Antigravity CLI 1.5.29 和 Hub
+  2.39.0 已是该输入所提供的版本。Grok
+  Build 桌面版仍来自官方 AppImage，两个架构均升到 3.34.14；Magpie 的独立输入升到 0.1.6293（`a2d172c4`）。
+- 核对 12 个 nvfetcher 来源，除两个 Grok Build 安装包外，更新了 Emacs IGC `a1b8fc58`、Godot
+  `f2547cfe`、Warp `36f2de55` 和 Codex Desktop `ced5b577`。Bambu Studio
+  x86_64 的[官方稳定版](https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65)仍为 02.09.02.65，安装包 SHA-256 与仓库一致；ARM64 的 nixpkgs 包仍为 02.08.00.50，统一保留 Zink。
+- 修复了基线上 `nix flake check` 将仅支持 macOS 的 Zed
+  DMG 当作 Linux 包求值的问题。flake 现在按本地包声明的平台导出；Linux 主机仍用原来的 Zed，Astra 仍用 DMG。
+
+分别对比 `fa40cd71` 和 `909c18cd`：EVA、MUON 和已安装的 Aquamarine 的 initrd
+store 路径、救援策略、root 登录密码哈希和 LUKS 设备映射均相同。安装 ISO 已构建，测试也单独验证了它采用自己的救援策略；没有在物理机上从 ISO 启动。
+
+更新前后 `just test` 均通过。最终的 EVA、MUON 都以 `--max-jobs 8 --cores 8` 实际构建成功，未激活。
+`just host-diff` 仅报告 EVA 的 Nautilus 扩展目录随系统路径变化。x86_64-linux 的
+`nix flake check --no-build --impure`
+通过；Astra 离线，仅验证了 Darwin 求值。实际运行了新 Firefox 两个频道、Emacs
+PGTK、Godot、Magpie、Pi 和 Grok Build 的 CLI 转发。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
