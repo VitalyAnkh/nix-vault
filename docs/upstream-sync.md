@@ -1429,6 +1429,32 @@ PGTK、Godot、Magpie、Pi 和 Grok Build 的 CLI 转发。
 仅报告 EVA 的 Nautilus 扩展目录随系统路径变化。实测两个 Firefox 频道、Emacs
 PGTK、Magpie、Antigravity CLI、Kimi 和 Grok Build 的 CLI 转发。Astra 离线，仅验证 Darwin 求值。
 
+### 2026-12-13 晚：更新 UU Remote、Doom 和桌面工具
+
+从 `af56b074` 复核，`ryan/main` 仍是已合入的
+`7159e0b1`，没有新提交或待审 Darwin 改动。不创建空合并，`darwin.reviewed`
+不变。此前的本地修复单独提交为 `e6b7143b`：Codex Window
+Control 改由 GNOME 登录后的用户服务启用，超时 5 秒，避免阻塞 Home Manager 激活。
+
+- [UU Remote Linux](https://github.com/VallierDev/uu-remote-linux/releases/tag/v0.2.83)
+  从 0.2.72 升至 0.2.83（`c8b04996`）。上游打包补入 x264，服务模块未变。EVA 启用用户服务，MUON 仍只安装。
+- Doom core 更新至 `49213b43`，改动集中在 CLI，保留 straight 补丁。Firefox Nightly
+  164.0a1 更新至 12 月 12 日 21:48 UTC 构建（`d03aba4b`），Developer
+  Edition 仍为 163.0b3。只有 Firefox 自带的 nixpkgs 跟进，系统 nixpkgs 和各主机的频道不变。
+- `llm-agents` 更新至 `74eb5047`，12 个已安装包中 Grok
+  CLI 升至 1.0.112、Orca 升至 1.4.308、dsh 升至 0.3.0-rc.1。Kimi、Grok
+  Bot 和 Antigravity 版本未变。Grok Build 桌面版仍用官方 3.34.14 AppImage，`grok-build agent`
+  转发至 Grok CLI。独立输入 Magpie 升至 0.1.6357（`b48ef72f`）。
+- 复核 12 个 nvfetcher 来源，更新 Emacs IGC（`0ce5e0db`）、Codex
+  Desktop（`27f764cc`，26.1209.41427）和 Warp（`8bf2b554`，上游改动已撤回，源码摘要不变）。Bambu
+  Studio 稳定版仍为 02.09.02.65，官方 AppImage 摘要未变，保留通用 Zink 设置。
+
+`just test` 和 x86_64-linux 的 `nix flake check --no-build --impure` 通过。EVA 和 MUON 均以
+`--max-jobs 8 --cores 8`
+构建成功，未激活。两边的 initrd、`/persistent`、保留路径和 tmpfiles 规则均未变。`just host-diff`
+只显示上述 Codex 用户服务及其文件和 EVA 的 Nautilus 扩展目录变化。核对两个系统的构建产物，均包含上述 UU
+Remote、Magpie 和全部 12 个 AI 工具。Astra 离线，仅验证 Darwin 求值。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
