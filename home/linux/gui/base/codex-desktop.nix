@@ -48,33 +48,20 @@ in
             run ${pkgs.coreutils}/bin/install -m 0644 -T "${extensionSource}/$file" "$target/$file"
           done
         '';
-        home.activation.enableCodexWindowControlExtension =
-          lib.hm.dag.entryAfter [ "installCodexWindowControlExtension" ]
-            ''
-              dconf_run() {
-                if [ -n "''${DBUS_SESSION_BUS_ADDRESS-}" ]; then
-                  "$@" && return 0
-                fi
-                ${pkgs.dbus}/bin/dbus-run-session \
-                  --dbus-daemon=${pkgs.dbus}/bin/dbus-daemon \
-                  -- "$@"
-              }
-
-              next=""
-              current="$(
-                dconf_run ${pkgs.dconf}/bin/dconf read /org/gnome/shell/enabled-extensions 2>/dev/null || true
-              )"
-
-              if [ -z "$current" ] || [ "$current" = "[]" ] || [ "$current" = "@as []" ]; then
-                next="['${extensionUuid}']"
-              elif ! printf '%s' "$current" | ${pkgs.gnugrep}/bin/grep -Fq "'${extensionUuid}'"; then
-                next="$(printf '%s' "$current" | ${pkgs.gnused}/bin/sed "s/]$/, '${extensionUuid}']/")"
-              fi
-
-              if [ -n "''${next-}" ]; then
-                run dconf_run ${pkgs.dconf}/bin/dconf write /org/gnome/shell/enabled-extensions "$next"
-              fi
-            '';
+        # Home Manager runs before logins are allowed. Use the real GNOME session bus.
+        systemd.user.services.codex-window-control = {
+          Unit = {
+            Description = "Enable the Codex Window Control GNOME extension";
+            After = [ "gnome-session.target" ];
+            PartOf = [ "gnome-session.target" ];
+          };
+          Service = {
+            Type = "oneshot";
+            ExecStart = "${pkgs.gnome-shell}/bin/gnome-extensions enable ${extensionUuid}";
+            TimeoutStartSec = "5s";
+          };
+          Install.WantedBy = [ "gnome-session.target" ];
+        };
         home.activation.mergeCodexDesktopSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
           run mkdir -p "${settingsDir}"
           if [ -e "${settingsFile}" ]; then
