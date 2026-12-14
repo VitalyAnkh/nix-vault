@@ -1455,6 +1455,29 @@ Control 改由 GNOME 登录后的用户服务启用，超时 5 秒，避免阻�
 只显示上述 Codex 用户服务及其文件和 EVA 的 Nautilus 扩展目录变化。核对两个系统的构建产物，均包含上述 UU
 Remote、Magpie 和全部 12 个 AI 工具。Astra 离线，仅验证 Darwin 求值。
 
+### 2026-12-15：更新 UU Remote、Firefox 和开发工具
+
+从 `9f6b230e` 复核，`ryan/main` 仍为已合入的
+`7159e0b1`。没有新增 AI 主机、Darwin 或 Justfile 改动，不创建空合并，`darwin.reviewed`
+不变。软件版本以北京时间 12 月 15 日 01:45 的复核为准。
+
+- [UU Remote Linux](https://github.com/VallierDev/uu-remote-linux/releases/tag/v0.2.85)
+  从 0.2.83 升至 0.2.85（`cea37f4b`），包括 Wayland 显示器热插拔和可选的会话、锁屏命令。上游 NixOS 服务模块未变，本地不配置这些命令。EVA 启用用户服务，MUON 仍只安装。
+- Firefox Nightly 164.0a1 更新至 12 月 13 日 21:44:48 UTC 构建（`c31ad4fd`），Developer
+  Edition 保持 163.0b3。只更新 Firefox 自带的依赖，不改系统 nixpkgs 和各主机的浏览器频道。
+- `llm-agents` 更新至 `92ed3c3f`，12 个已安装包中仅 Orca 从 1.4.308 升至 1.4.309。Kimi、Grok
+  Bot、Grok CLI 和 Antigravity 均已与该输入一致。Grok
+  Build 桌面版两个架构的官方 AppImage 仍为 3.34.14。独立输入 Magpie 从 0.1.6357 升至 0.1.6465（`fd5e4460`）。
+- 复核 12 个 nvfetcher 来源和 6 个手动固定的包。更新 Emacs
+  IGC（`69796ee1`）、Godot（`1c0ed854`）和 Warp（`517d1146`），用官方归档核对解包摘要。Doom
+  core 仍在 `49213b43`，保留 straight 补丁。Bambu
+  Studio 官方稳定版仍为 02.09.02.65，保留通用 Zink 设置。
+
+`just test` 和 x86_64-linux 的 `nix flake check --no-build --impure --offline` 通过。EVA、MUON 均以
+`--max-jobs 8 --cores 8`
+构建成功，未激活。两边均核对全部 12 个 AI 工具的实际 store 路径。启动参数、initrd、文件系统、持久化路径及 tmpfiles、网络和用户列表未变；
+`just host-diff` 只报告 EVA 的 Nautilus 扩展目录随系统路径变化。Astra 离线，仅验证 Darwin 求值。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
