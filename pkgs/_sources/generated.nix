@@ -60,13 +60,13 @@
   };
   source-emacs-master-igc = {
     pname = "source-emacs-master-igc";
-    version = "0ce5e0dbec2244d9c499e969a9ba0c5b3c2cabcd";
+    version = "69796ee14281918b4d0371a0d420714578538da8";
     src = fetchFromGitHub {
       owner = "emacs-mirror";
       repo = "emacs";
-      rev = "0ce5e0dbec2244d9c499e969a9ba0c5b3c2cabcd";
+      rev = "69796ee14281918b4d0371a0d420714578538da8";
       fetchSubmodules = false;
-      sha256 = "sha256-vysnkaObCKxvUd156d4LbUtEo8ma3SReHZ5KsX3Dfds=";
+      sha256 = "sha256-8IuniPC51+eDWeZ83S79szgG8CwJ1A6lcdFLJhniXJk=";
     };
   };
   source-feishu = {
@@ -79,13 +79,13 @@
   };
   source-godot-master = {
     pname = "source-godot-master";
-    version = "f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7";
+    version = "1c0ed854a9a9ecf52891d1bba3b2f1eea2eea886";
     src = fetchFromGitHub {
       owner = "godotengine";
       repo = "godot";
-      rev = "f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7";
+      rev = "1c0ed854a9a9ecf52891d1bba3b2f1eea2eea886";
       fetchSubmodules = false;
-      sha256 = "sha256-Hoh+MB7uGcu/93lMV/LjKaIYBvbXjgVVTShqnIJDgzI=";
+      sha256 = "sha256-cEtcmPBx1KqQ8FYie+N5kJv27C/Gu8SohYiTgE4SBEA=";
     };
   };
   source-nutstore-client = {
@@ -114,13 +114,13 @@
   };
   source-warp-terminal = {
     pname = "source-warp-terminal";
-    version = "8bf2b55477e2449fe34adbfa03e774706fa45a86";
+    version = "517d1146e80c4e60b28fa9c920c2320ec0e92c5d";
     src = fetchFromGitHub {
       owner = "warpdotdev";
       repo = "Warp";
-      rev = "8bf2b55477e2449fe34adbfa03e774706fa45a86";
+      rev = "517d1146e80c4e60b28fa9c920c2320ec0e92c5d";
       fetchSubmodules = false;
-      sha256 = "sha256-rGfpZG7mG0SSVfpaRfvxhDpGF7PGVuN/QtDW3Jxvpi8=";
+      sha256 = "sha256-65oq019EuRxokF2wgn7/kte870AzfPNOYnVJ/wz3068=";
     };
   };
 }
