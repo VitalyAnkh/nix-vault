@@ -6,14 +6,15 @@
   libxkbcommon,
   libx11,
   libxi,
+  libxtst,
 }:
 let
-  version = "0.73.7";
+  version = "0.76.3";
 
   # Prebuilt release binary; the crate is not packaged in nixpkgs.
   asset = {
     url = "https://github.com/trycua/cua/releases/download/cua-driver-rs-v${version}/cua-driver-rs-${version}-linux-x86_64-binary.tar.gz";
-    hash = "sha256-3R/nZghJYbexMRe4cyHX/FAazocOstUDMO+UkhuhCB4=";
+    hash = "sha256-UZYQEuh4niUEkIXgwhkMbS69pe7yuCFeQmDLepnAIPw=";
   };
 in
 stdenv.mkDerivation {
@@ -27,6 +28,7 @@ stdenv.mkDerivation {
     stdenv.cc.cc.lib
     libx11
     libxi
+    libxtst
     libxkbcommon
   ];
 
