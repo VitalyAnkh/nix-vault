@@ -21,6 +21,12 @@ let
   };
 in
 {
-  eva = host;
+  eva = host // {
+    settings = host.settings // {
+      global_hotkey.toggle_all_windows = host.settings.global_hotkey.toggle_all_windows // {
+        enabled = false;
+      };
+    };
+  };
   muon = host;
 }

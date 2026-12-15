@@ -31,7 +31,11 @@ in
 
   modules.editors.emacs.enable = true;
   # Warp OSS comes from hosts/eva/gnome.nix; ~/.config/warp-oss is preserved.
-  modules.desktop.warp.enable = true;
+  modules.desktop.warp = {
+    enable = true;
+    # GNOME's Quake Apps profile owns Ctrl+Shift+E on eva.
+    settings.global_hotkey.toggle_all_windows.enabled = false;
+  };
 
   programs.fish.enable = true;
 
