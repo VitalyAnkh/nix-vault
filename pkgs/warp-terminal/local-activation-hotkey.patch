@@ -1,0 +1,12 @@
+diff --git a/app/src/terminal/keys_settings.rs b/app/src/terminal/keys_settings.rs
+--- a/app/src/terminal/keys_settings.rs
++++ b/app/src/terminal/keys_settings.rs
+@@ -36,7 +36,7 @@ define_settings_group!(KeysSettings, settings: [
+         type: bool,
+         default: false,
+         supported_platforms: SupportedPlatforms::DESKTOP,
+-        sync_to_cloud: SyncToCloud::Globally(RespectUserSyncSetting::Yes),
++        sync_to_cloud: SyncToCloud::Never,
+         surface: settings::SettingSurfaces::GUI,
+         private: false,
+         toml_path: "global_hotkey.toggle_all_windows.enabled",

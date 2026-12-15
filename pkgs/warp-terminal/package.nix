@@ -59,6 +59,8 @@ if upstreamPackage == null then
 else
   upstreamPackage.overrideAttrs (old: {
     pname = "warp-terminal";
+    # A global cloud preference cannot represent opposite Linux and macOS values.
+    patches = (old.patches or [ ]) ++ [ ./local-activation-hotkey.patch ];
     # Since nixpkgs 26.11, cargoSetupHook links aws-lc, OpenSSL, zstd and other C
     # libraries from Nixpkgs. aws-lc-sys then needs a system AWS-LC, which Warp's
     # flake does not provide, and the build fails. Keep the vendored copies.
