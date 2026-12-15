@@ -275,11 +275,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797244035,
-        "narHash": "sha256-cOcTbuxUWieVpsqn6JqUaDYbZ/JNgbGzuv8v7CA7Ls8=",
+        "lastModified": 1797322528,
+        "narHash": "sha256-zLMq7sVEUinQTHG8Pm5DC4Af2tFis07+5Qkgid2M7cM=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "c31ad4fd2ceb2f9ca2dc0bc7c86f3baed5ad795a",
+        "rev": "f3297c48e1fbb7bd61f5a2b95454e3dfb283dd4e",
         "type": "github"
       },
       "original": {
@@ -743,11 +743,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797266242,
-        "narHash": "sha256-owgYCKSuL43Khy75iB/DlcNJlTfqtsKe1yKOQDrSZZc=",
+        "lastModified": 1797338873,
+        "narHash": "sha256-b0vKtRVwyuzMcTRtj2/mfpsRp6jkhXbo+QtX9Fm3HKk=",
         "owner": "yetone",
         "repo": "magpie-releases",
-        "rev": "fd5e44602f42b0774a902c9d855b15175ea54654",
+        "rev": "d16ffeb876dfff93946140ecefb3fbf89d50552a",
         "type": "github"
       },
       "original": {
@@ -1192,11 +1192,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797223575,
-        "narHash": "sha256-kXjBohkbcz6aBCk43wU2CrCVwp7RJqLMkkSb2QxD/cQ=",
+        "lastModified": 1797314405,
+        "narHash": "sha256-2VVwU8LVi3pCaTKz7EF8w75z/H5ATOS0bn8xeiRgv70=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "f56b7191d809249788d7f197f635b2526b860bca",
+        "rev": "082643466abda56ec087bdb1279e1e1777d9c5ca",
         "type": "github"
       },
       "original": {
