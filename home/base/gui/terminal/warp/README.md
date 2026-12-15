@@ -21,20 +21,26 @@ overrides the path, for example for stable Warp on Linux, which uses `warp-termi
 
 ## Owned settings
 
-| Key                                                            | Value                                           |
-| -------------------------------------------------------------- | ----------------------------------------------- |
-| `appearance.text.font_name` and `appearance.text.ai_font_name` | `"BlexMono Nerd Font Mono"`                     |
-| `global_hotkey.toggle_all_windows`                             | `enabled = true`, `keybinding = "ctrl-shift-E"` |
-| `session.new_session_shell_override.executable` (astra)        | `"/opt/homebrew/bin/fish"`                      |
+| Key                                                            | Value                             |
+| -------------------------------------------------------------- | --------------------------------- |
+| `appearance.text.font_name` and `appearance.text.ai_font_name` | `"BlexMono Nerd Font Mono"`       |
+| `global_hotkey.toggle_all_windows.enabled`                     | `false` on Linux, `true` on macOS |
+| `global_hotkey.toggle_all_windows.keybinding`                  | `"ctrl-shift-E"`                  |
+| `session.new_session_shell_override.executable` (astra)        | `"/opt/homebrew/bin/fish"`        |
 
 BlexMono is IBM Plex Mono with single-cell Nerd Font icons for tuios and Starship. On macOS,
 [Karabiner](../../../../darwin/karabiner/README.md) maps physical Caps Lock+Shift+E to the global
-hotkey; the [astra configuration](../../../../../docs/astra-macos-host.md) sets the shell. On eva,
-Quake Apps owns Ctrl+Shift+E. Warp's own show/hide-all shortcut is disabled there so it cannot
-withdraw other terminal windows.
+hotkey; the [astra configuration](../../../../../docs/astra-macos-host.md) sets the shell. Linux
+leaves the shortcut to the desktop so that Warp cannot hide every terminal window when Quake Apps is
+toggled.
 
-The fonts and hotkey are module defaults (`lib.mkDefault`). A host can override them or own more
-keys, using the names from Warp's settings schema
+Upstream Warp syncs `ActivationHotkeyEnabled` across platforms. The Linux package treats just this
+switch as local: it neither uploads `false` nor imports a Mac's `true`. The key combination and the
+rest of settings sync are unchanged. This takes effect when Warp next starts from the updated
+package; applying the settings file alone does not change the running client's sync policy.
+
+The fonts and key combination are module defaults (`lib.mkDefault`). A host can override them or own
+more keys, using the names from Warp's settings schema
 (`/Applications/Warp.app/Contents/Resources/settings_schema.json` on macOS):
 
 ```nix

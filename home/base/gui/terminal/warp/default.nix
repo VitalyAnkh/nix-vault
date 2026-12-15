@@ -64,10 +64,10 @@ in
         font_name = textFont;
         ai_font_name = textFont;
       };
-      # On macOS, Karabiner turns physical Caps Lock+Shift+E into this shortcut
-      # (home/darwin/karabiner/README.md).
+      # Karabiner forwards this shortcut to Warp on macOS. On Linux the
+      # desktop owns it; Warp must not withdraw all its terminal windows.
       global_hotkey.toggle_all_windows = {
-        enabled = lib.mkDefault true;
+        enabled = pkgs.stdenv.hostPlatform.isDarwin;
         keybinding = lib.mkDefault "ctrl-shift-E";
       };
     };

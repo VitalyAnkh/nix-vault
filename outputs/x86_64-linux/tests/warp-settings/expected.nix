@@ -7,7 +7,7 @@ let
         ai_font_name = "BlexMono Nerd Font Mono";
       };
       global_hotkey.toggle_all_windows = {
-        enabled = true;
+        enabled = false;
         keybinding = "ctrl-shift-E";
       };
     };
@@ -21,12 +21,6 @@ let
   };
 in
 {
-  eva = host // {
-    settings = host.settings // {
-      global_hotkey.toggle_all_windows = host.settings.global_hotkey.toggle_all_windows // {
-        enabled = false;
-      };
-    };
-  };
+  eva = host;
   muon = host;
 }
