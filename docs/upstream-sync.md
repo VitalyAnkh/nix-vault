@@ -1478,6 +1478,30 @@ Remote、Magpie 和全部 12 个 AI 工具。Astra 离线，仅验证 Darwin 求
 构建成功，未激活。两边均核对全部 12 个 AI 工具的实际 store 路径。启动参数、initrd、文件系统、持久化路径及 tmpfiles、网络和用户列表未变；
 `just host-diff` 只报告 EVA 的 Nautilus 扩展目录随系统路径变化。Astra 离线，仅验证 Darwin 求值。
 
+### 2026-12-15 晚：合并 243438c4，更新 Firefox、Magpie 和桌面工具
+
+从 `94029580` 合入 `ryan/main`
+的一个提交。上游记录的 tuios 守护进程在 macOS 上的本地网络权限问题改记为 WA-058，避免占用 EVA 无线网卡的 WA-056。本地拼写词典已覆盖
+`zink` 和 `Zink`，不重复添加正则。没有 AI 主机、Darwin 模块或 Justfile 改动，`darwin.reviewed`
+推进至 `243438c4`。
+
+- Firefox Nightly 164.0a1 更新至 12 月 14 日 21:56:36 UTC 构建，Developer
+  Edition 从 163.0b3 升至 163.0b4。只更新 Firefox 自带的 nixpkgs，不改系统 nixpkgs 或各主机的浏览器频道。
+- 北京时间 20:45 复核、20:50 刷新锁文件：Magpie 从 0.1.6465 升至 0.1.6562（`d16ffeb8`）。UU Remote
+  0.2.85、Doom core（`49213b43`）、Bambu Studio 02.09.02.65 和
+  `llm-agents`（`92ed3c3f`）均已是上游版本。保留所有 Linux 桌面的 Bambu Zink 启动设置。
+- 复核 12 个 nvfetcher 来源和 6 个手动固定的包。Grok
+  Build 桌面版两个架构的官方 AppImage 升至 3.34.23，Codex
+  Desktop 升至 26.1212.32238。Warp（`0a086655`）和 Godot（`2940f795`）的归档下载中断，用上游差异重建源码，完整 Git 树哈希均与目标提交一致。
+- 更新 computer-use-linux 0.7.71、cua-driver 0.76.3 和 macOS 的 JetBrains Toolbox
+  3.10.1.90348。为 cua-driver 主程序和 SDK 补上新增的 libXtst 依赖。两个独立 Linux 包均在 x86_64 上构建通过。
+
+`just test` 和 `nix flake check --no-build --impure --offline` 通过。EVA、MUON 均以
+`--max-jobs 8 --cores 8`
+构建成功，未激活。两边均按实际 store 路径核对 12 个 AI 工具、Firefox 双频道和 Magpie。EVA 启用 UU 用户服务，MUON 只安装。内核、initrd、文件系统、持久化、网络和用户列表未变；
+`just host-diff`
+只报告 EVA 的 Nautilus 扩展目录随系统路径变化。Astra 离线，三个 Darwin 配置仅验证求值。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
