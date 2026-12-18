@@ -104,6 +104,10 @@ git fetch ryan main
    - `just test`（`evalTests`
      也包含 Darwin 主机的测试）。合并中的每次修改之后都要重跑，包括为修复构建失败而改的 pin 和补丁列表。`evalTests`
      遇到第一个失败的系统就报错退出，Linux 的测试失败时看不到 Darwin 的测试结果。
+   - 先给下方构建命令加
+     `--dry-run`，**联网**核对下载和本地构建清单。未定制的包优先用已信任的二进制缓存。如果 DSH、Grok
+     Bot、Orca 等被列为本地构建，先核对输出路径和 Numtide 缓存。下载中断按下文续传，用
+     `nix store verify --sigs-needed 1 <输出路径>...` 验签后重查计划，不用 `--fallback` 绕过。
    - 构建 eva 和 muon：`nix build --max-jobs 8 --cores 8 --no-link .#nixosConfigurations.<主机>.config.system.build.toplevel`。
    - 构建 astra：
      `nix build --no-write-lock-file --max-jobs 8 --cores 8 --out-link result-astra .#darwinConfigurations.astra.system`。
@@ -1525,6 +1529,22 @@ Remote、Magpie 和全部 12 个 AI 工具。Astra 离线，仅验证 Darwin 求
 通过。EVA、MUON 均以 `--max-jobs 8 --cores 8`
 构建成功，未激活。两边均按实际 store 路径核对 12 个 AI 工具、Firefox 双频道和 Magpie。启动、持久化、网络和用户列表未变；`just host-diff`
 只报告 EVA 的 Nautilus 扩展目录随系统路径变化。Astra 离线，三个 Darwin 配置仅验证求值。
+
+### 2026-12-18 晚：更新 Emacs、AI 工具和 Magpie
+
+从 `8d699a5c` 开始，`ryan/main` 仍为已合入的 `eff961d6`，没有新的 AI 主机、Darwin 或 Justfile 改动。
+
+- 北京时间 20:20 复核，`llm-agents` 更新至 `4a0d67e0`：DSH 0.3.0-rc.4、Grok Bot 1.12.1、Orca
+  1.4.313、Antigravity Hub 2.41.3、CLI 1.6.0、MiniMax Code 0.8.9 和 OpenCode 2.6.3。Kimi Code
+  2.10.1、Grok Build CLI 1.0.112 不变。独立输入 Magpie 升至 0.1.6653。
+- 复核 12 个 nvfetcher 来源和 6 个手动固定的包。Emacs IGC 更新至
+  `2aca6433`，PGTK 原生编译和加载测试通过；cua-driver 升至 0.76.8。Doom core、Bambu
+  Studio 稳定版、Firefox Nightly 和 Developer Edition 均无新版。
+
+EVA、MUON 实际引用的 12 个 `llm-agents` 包均通过 Numtide 签名校验，没有在本机编译。两台主机均以
+`--max-jobs 8 --cores 8` 构建成功，未激活。`just test` 和 x86_64-linux 的
+`nix flake check --no-build --impure --offline` 通过；`just host-diff`
+无差异，内核、initrd、内核参数和 fstab 与上一轮一致。Astra 离线，三个 Darwin 配置仅验证求值。
 
 ## 常见问题
 
