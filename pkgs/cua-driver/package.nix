@@ -9,12 +9,12 @@
   libxtst,
 }:
 let
-  version = "0.76.3";
+  version = "0.76.7";
 
   # Prebuilt release binary; the crate is not packaged in nixpkgs.
   asset = {
     url = "https://github.com/trycua/cua/releases/download/cua-driver-rs-v${version}/cua-driver-rs-${version}-linux-x86_64-binary.tar.gz";
-    hash = "sha256-UZYQEuh4niUEkIXgwhkMbS69pe7yuCFeQmDLepnAIPw=";
+    hash = "sha256-ampKQiezao4+aPHKe6o/7Dg1NiLsDYuGlPv3Sp75Ivg=";
   };
 in
 stdenv.mkDerivation {
