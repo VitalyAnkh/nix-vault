@@ -28,12 +28,12 @@
       "name": null,
       "owner": "ilysenko",
       "repo": "codex-desktop-linux",
-      "rev": "93d0eba3f0d212af44c0f7334d092b4125a2d870",
-      "sha256": "sha256-SQeNInEhQ0iM+bzHwGRGxistmPKhdYmpGNdCR1DMaRs=",
+      "rev": "d39f7b22353799fb0631f4ead52c3e87f44ab89f",
+      "sha256": "sha256-FO7B9+9SkzRv/tT1tbsBa2zk5147TWks6GxHTJLKdX0=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "93d0eba3f0d212af44c0f7334d092b4125a2d870"
+    "version": "d39f7b22353799fb0631f4ead52c3e87f44ab89f"
   },
   "source-cursor-aarch64-linux": {
     "cargoLock": null,
@@ -44,11 +44,11 @@
     "pinned": false,
     "src": {
       "name": null,
-      "sha256": "sha256-LLyDy/ROHe4XbvGYTRg/MMq28w+SWCimZz7/P4N2VlE=",
+      "sha256": "sha256-X3XdgqJcgvQgEov7zLVNaaMXxJKAzHNwdV9WBIw2mdE=",
       "type": "url",
-      "url": "https://downloads.cursor.com/production/33714e40ca193af7d35bce37ea8f21bc8f26ec32/linux/arm64/Cursor-3.34.23-aarch64.AppImage"
+      "url": "https://downloads.cursor.com/production/212f328bc5d0111a7380463c78912885b648b440/linux/arm64/Cursor-3.35.4-aarch64.AppImage"
     },
-    "version": "33714e40ca193af7d35bce37ea8f21bc8f26ec32/linux/arm64/Cursor-3.34.23-aarch64"
+    "version": "212f328bc5d0111a7380463c78912885b648b440/linux/arm64/Cursor-3.35.4-aarch64"
   },
   "source-cursor-x86_64-linux": {
     "cargoLock": null,
@@ -59,11 +59,11 @@
     "pinned": false,
     "src": {
       "name": null,
-      "sha256": "sha256-yN/cSQeFMYKtQ3zZ5MCxpHAuHikQBa799w+rdtHIlMU=",
+      "sha256": "sha256-smbGHO9vVAFxR9K6Rw3Wp9Xt7XEewiyhoJJILLWj/Gk=",
       "type": "url",
-      "url": "https://downloads.cursor.com/production/33714e40ca193af7d35bce37ea8f21bc8f26ec32/linux/x64/Cursor-3.34.23-x86_64.AppImage"
+      "url": "https://downloads.cursor.com/production/212f328bc5d0111a7380463c78912885b648b440/linux/x64/Cursor-3.35.4-x86_64.AppImage"
     },
-    "version": "33714e40ca193af7d35bce37ea8f21bc8f26ec32/linux/x64/Cursor-3.34.23-x86_64"
+    "version": "212f328bc5d0111a7380463c78912885b648b440/linux/x64/Cursor-3.35.4-x86_64"
   },
   "source-emacs-lsp-booster": {
     "cargoLock": {
@@ -138,12 +138,12 @@
       "name": null,
       "owner": "godotengine",
       "repo": "godot",
-      "rev": "2940f7956aa0a23e7486bacfb6182b2b65f6825a",
-      "sha256": "sha256-LjsR5m/d6zxdkqEKG5yt9NhNdulao9GcYnzREwLOSoY=",
+      "rev": "a7f39f70ebe0a8a03018e136473c2d10f0d344a7",
+      "sha256": "sha256-ud0gf+N6GDCSACwEZR25/UO6i9XCVj7gg/SidSLEqqY=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "2940f7956aa0a23e7486bacfb6182b2b65f6825a"
+    "version": "a7f39f70ebe0a8a03018e136473c2d10f0d344a7"
   },
   "source-nutstore-client": {
     "cargoLock": null,
@@ -204,11 +204,11 @@
       "name": null,
       "owner": "warpdotdev",
       "repo": "Warp",
-      "rev": "0a0866550ac800d17b8ee4bce3e9ad6e241c8d88",
-      "sha256": "sha256-WTWz/xc/UpD3ZKgtmozeVnSy3X/A67Arfg2Qc7qs83g=",
+      "rev": "6d363ca25408de4fd165809ec2acb0e23fea8960",
+      "sha256": "sha256-IjMPCm8aeXfj8Of8kSmOYJrI00ih0dMzVS0VqNcOxfQ=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "0a0866550ac800d17b8ee4bce3e9ad6e241c8d88"
+    "version": "6d363ca25408de4fd165809ec2acb0e23fea8960"
   }
 }
