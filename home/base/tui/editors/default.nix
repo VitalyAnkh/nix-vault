@@ -4,6 +4,7 @@
     ./ipython
     ./packages.nix
     ./linux-native-sdk.nix
+    ./cpp-dev.nix
     ./emacs
   ];
 

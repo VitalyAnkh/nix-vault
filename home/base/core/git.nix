@@ -52,6 +52,16 @@ in
     lfs.enable = true;
     signing.format = null;
 
+    ignores = [
+      ".envrc"
+      ".direnv/"
+      ".clangd"
+      ".cache/clangd/"
+      "compile_commands.json"
+      ".venv/"
+      "agent_space/"
+    ];
+
     # signing = {
     #   key = "xxx";
     #   signByDefault = true;

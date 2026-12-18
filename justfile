@@ -106,6 +106,7 @@ build-microvm guest:
 [group('nix')]
 up:
   nix flake update --commit-lock-file
+  just sync-cpp-template
 
 # Update specific input
 # Usage: just upp nixpkgs
@@ -193,6 +194,17 @@ up-nix:
 [group('nix')]
 override-pkgs hash:
   nix flake update --commit-lock-file nixpkgs --override-input nixpkgs github:NixOS/nixpkgs/{{hash}}
+  just sync-cpp-template
+
+# Sync templates/cpp/flake.lock to match root flake.lock's nixpkgs revision
+[group('nix')]
+sync-cpp-template:
+  #!/usr/bin/env nu
+  let lock = (open --raw flake.lock | from json)
+  let node = ($lock.nodes | get $lock.root | get inputs.nixpkgs)
+  let locked = ($lock.nodes | get $node | get locked)
+  let url = $"github:($locked.owner)/($locked.repo)/($locked.rev)?narHash=($locked.narHash | url encode)"
+  nix flake lock path:./templates/cpp --override-input nixpkgs $url
 
 ############################################################################
 #

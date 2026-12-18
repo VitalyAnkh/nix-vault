@@ -21,8 +21,34 @@ let
       "/run/current-system/sw/bin/*"
       "/usr/bin/*" # Xcode's compilers on Darwin
     ];
+  # Strip login-session CPATH / C*_INCLUDE_PATH (from linux-native-sdk.nix) when
+  # clangd operates inside a project with .clangd or compile_commands.json, so
+  # GUI Emacs never injects host -I headers ahead of project/devShell headers,
+  # while ad-hoc scratch files in /tmp keep linux-native-sdk.nix discovery.
   clangdWrapped = lib.hiPrio (
     pkgs.writeShellScriptBin "clangd" ''
+      check_roots=("$PWD")
+      for arg in "$@"; do
+        case "$arg" in
+          --check=* | --compile-commands-dir=*)
+            target_path="''${arg#*=}"
+            [[ "$target_path" == /* ]] || target_path="$PWD/$target_path"
+            [[ -d "$target_path" ]] || target_path="''${target_path%/*}"
+            check_roots+=("$target_path")
+            ;;
+        esac
+      done
+      for dir in "''${check_roots[@]}"; do
+        while [[ -n "$dir" ]]; do
+          if [[ -e "$dir/.clangd" || -e "$dir/compile_commands.json" || -e "$dir/build/compile_commands.json" ]]; then
+            unset CPATH C_INCLUDE_PATH CPLUS_INCLUDE_PATH OBJC_INCLUDE_PATH OBJCPLUS_INCLUDE_PATH
+            break 2
+          fi
+          [[ "$dir" == "/" ]] && break
+          dir="''${dir%/*}"
+          [[ -n "$dir" ]] || dir="/"
+        done
+      done
       export CLANGD_FLAGS=${lib.escapeShellArg clangdQueryDriver}''${CLANGD_FLAGS:+" $CLANGD_FLAGS"}
       exec ${pkgs.clang-tools}/bin/clangd "$@"
     ''
@@ -85,6 +111,7 @@ in
     # Darwin uses Xcode's cc: outside Nix builds this wrapper's SDK lacks libiconv, zlib, etc.
     (if stdenv.hostPlatform.isLinux then clang else emptyDirectory)
     mold
+    ccache
     sccache
     clangdWrapped
     clang-tools
