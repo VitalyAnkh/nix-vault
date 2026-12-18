@@ -1502,6 +1502,30 @@ Remote、Magpie 和全部 12 个 AI 工具。Astra 离线，仅验证 Darwin 求
 `just host-diff`
 只报告 EVA 的 Nautilus 扩展目录随系统路径变化。Astra 离线，三个 Darwin 配置仅验证求值。
 
+### 2026-12-18：合并 eff961d6，更新 Firefox、AI 工具和桌面包
+
+从 `919f8221` 合入
+[上游 #545](https://github.com/ryan4yin/nix-config/pull/545)。仅 Aquamarine 的空闲挂起阈值从 60 分钟延长到 150 分钟，新增每天 08:30 从 S3 唤醒的定时器，不能从关机状态开机。EVA、MUON 都没有启用这两个单元。上游 AI 主机、Darwin 和 Justfile 无改动，`darwin.reviewed`
+推进至 `eff961d6`。
+
+- Firefox Nightly 164.0a1 更新至 12 月 17 日 09:45:30 UTC 构建，Developer
+  Edition 升至 163.0b5。只更新 Firefox 自带的 nixpkgs，不改系统 nixpkgs 或浏览器频道。
+- `llm-agents` 更新至 `9a7d0a88`。Kimi Code 2.10.1、grok-bot 1.11.3、Orca 1.4.312、Antigravity Hub
+  2.41.1、CLI 1.5.32、Cursor Agent 2026.12.15-99da7c2、dsh 0.3.0-rc.2 和 zcode
+  4.2.1 均已验证缓存签名。独立输入 Magpie 升至 0.1.6651。
+- Grok Build 桌面版两个架构的官方 AppImage 升至 3.35.4。实测 `grok-build agent` 和 `grokbuild agent`
+  仍调用 llm-agents 的 Grok 1.0.112，`cursor agent` 则调用 Cursor Agent。
+- 复核 12 个 nvfetcher 来源和 6 个手动固定的包。Codex
+  Desktop 升至 26.1215.22330。Warp（`6d363ca2`）和 Godot（`a7f39f70`）归档下载中断，用上游差异重建的源码均与目标提交的完整 Git 树哈希一致。保留 Warp 分平台快捷键策略。更新 computer-use-linux
+  0.7.72、cua-driver 0.76.7 和 macOS 的 Zed 1.33.0。
+- Bambu Studio 稳定版仍为 02.09.02.65，保留 Linux 通用 Zink 设置。Doom core 仍为
+  `49213b43`，保留本地 Emacs PGTK 和 straight 配置。
+
+`just test`、19 项 Warp 测试和 x86_64-linux 的 `nix flake check --no-build --impure --offline`
+通过。EVA、MUON 均以 `--max-jobs 8 --cores 8`
+构建成功，未激活。两边均按实际 store 路径核对 12 个 AI 工具、Firefox 双频道和 Magpie。启动、持久化、网络和用户列表未变；`just host-diff`
+只报告 EVA 的 Nautilus 扩展目录随系统路径变化。Astra 离线，三个 Darwin 配置仅验证求值。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
