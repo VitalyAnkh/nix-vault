@@ -1508,11 +1508,11 @@ Remote、Magpie 和全部 12 个 AI 工具。Astra 离线，仅验证 Darwin 求
 [上游 #545](https://github.com/ryan4yin/nix-config/pull/545)。仅 Aquamarine 的空闲挂起阈值从 60 分钟延长到 150 分钟，新增每天 08:30 从 S3 唤醒的定时器，不能从关机状态开机。EVA、MUON 都没有启用这两个单元。上游 AI 主机、Darwin 和 Justfile 无改动，`darwin.reviewed`
 推进至 `eff961d6`。
 
-- Firefox Nightly 164.0a1 更新至 12 月 17 日 09:45:30 UTC 构建，Developer
+- Firefox Nightly 164.0a1 更新至 12 月 17 日 21:51:34 UTC 构建，Developer
   Edition 升至 163.0b5。只更新 Firefox 自带的 nixpkgs，不改系统 nixpkgs 或浏览器频道。
-- `llm-agents` 更新至 `9a7d0a88`。Kimi Code 2.10.1、grok-bot 1.11.3、Orca 1.4.312、Antigravity Hub
-  2.41.1、CLI 1.5.32、Cursor Agent 2026.12.15-99da7c2、dsh 0.3.0-rc.2 和 zcode
-  4.2.1 均已验证缓存签名。独立输入 Magpie 升至 0.1.6651。
+- 北京时间 15:00 复核，`llm-agents` 更新至 `3d6255d7`。Kimi Code 2.10.1、grok-bot 1.11.3、Orca
+  1.4.312、Antigravity Hub 2.41.1、CLI 1.5.32、Cursor Agent 2026.12.15-99da7c2、dsh
+  0.3.0-rc.2 和 zcode 4.2.1 均已验证缓存签名。独立输入 Magpie 升至 0.1.6651。
 - Grok Build 桌面版两个架构的官方 AppImage 升至 3.35.4。实测 `grok-build agent` 和 `grokbuild agent`
   仍调用 llm-agents 的 Grok 1.0.112，`cursor agent` 则调用 Cursor Agent。
 - 复核 12 个 nvfetcher 来源和 6 个手动固定的包。Codex
