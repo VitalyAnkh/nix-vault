@@ -1546,6 +1546,31 @@ EVA、MUON 实际引用的 12 个 `llm-agents` 包均通过 Numtide 签名校验
 `nix flake check --no-build --impure --offline` 通过；`just host-diff`
 无差异，内核、initrd、内核参数和 fstab 与上一轮一致。Astra 离线，三个 Darwin 配置仅验证求值。
 
+### 2026-12-20：合并 01b6016c，更新桌面包和 AI 工具
+
+从 `8aaa08a4` 合入 `ryan/main` 的唯一新提交
+[`01b6016c`](https://github.com/ryan4yin/nix-config/pull/546)。Youko 的四条 nginx 缓存路由改用 16
+MiB 分片，缓存键包含分片范围。完整保留上游代理实现和新增断言；本地没有导出 Youko 时仍跳过这组测试。另用四个测试地址求值代理模块，核对分片、Range 和缓存键。EVA、MUON 不使用这台代理，未改缓存源或信任密钥。上游没有 AI 主机、Darwin 或 Justfile 改动。
+
+- 北京时间 03:22 复核上游，随后锁定 `llm-agents` 的 `bd39e83a` 和 Magpie 的 `fddb1575`
+  （0.1.6821）。Grok Build CLI 升至 1.0.116，Grok Bot 1.13.1、Orca 1.4.314、Antigravity Hub
+  2.42.0、CLI 1.6.1、OpenCode 2.6.4。ZCode 4.2.1、Kimi Code 2.10.1 等已是该输入提供的版本。
+  `llm-agents`
+  的私有 nixpkgs 更新后，12 个包的输出路径全部改变；按最终路径重新从 Numtide 取回并验签，未在本机编译。
+- Linux 保持 Firefox Nightly（164.0a1，构建号 `20261219085230`）和 Developer
+  Edition（163.0b6）。未改 macOS 频道。系统和 C++ 模板仍共用 `c5553051`。
+- 复核 12 个 nvfetcher 来源和 6 个手动固定的包。升级两个架构的 Grok Build 桌面版至 3.35.11、Codex
+  Desktop 至 26.1215.41732、Roxy 至 4.1.6、cua-driver 至 0.78.0；更新 Emacs
+  IGC（`272b1daf`）、Godot（`1c20993e`）和 Warp（`ba966749`）。Bambu
+  Studio 稳定版仍为 02.09.02.65，保留共享 Zink 设置；Doom core 仍为 `49213b43`。
+- Roxy 的预编译 DEB 只取运行库，不再为缺失的 `zlib.dev`
+  编译 zlib。为坚果云和 Nautilus 扩展补上 Linux 平台声明，避免 Darwin 求值不支持的 GTK 依赖。两种 Linux 架构的坚果云输出及 Shoukei 安装镜像路径均未变。
+
+`just test`、`nix flake check --all-systems --no-build --impure --offline`、19 项 Warp 测试、Emacs 原生编译和加载测试、7 项 LSP
+Booster 测试通过。EVA、MUON 均以 `--max-jobs 8 --cores 8`
+构建成功，未激活。两台主机的内核、initrd、内核参数、fstab 和持久化设置与合并前一致；`just host-diff`
+只报告 EVA 的 Nautilus 扩展目录随系统路径变化。Astra 离线，Darwin 仅验证求值。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
