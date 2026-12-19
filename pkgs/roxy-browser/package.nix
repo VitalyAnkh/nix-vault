@@ -102,7 +102,8 @@ stdenv.mkDerivation rec {
     wrapGAppsHook3
   ];
 
-  buildInputs = runtimeLibs;
+  # The prebuilt DEB needs shared libraries for autoPatchelf, not development outputs.
+  buildInputs = map lib.getLib runtimeLibs;
 
   dontConfigure = true;
   dontBuild = true;
