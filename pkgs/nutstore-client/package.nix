@@ -165,4 +165,6 @@ stdenv.mkDerivation rec {
             install -D -m644 gnome-config/menu/nutstore-menu.desktop $out/share/applications/nutstore.desktop
             install -D -m644 app-icon/nutstore.png $out/share/icons/hicolor/512x512/apps/nutstore.png
   '';
+
+  meta.platforms = lib.platforms.linux;
 }

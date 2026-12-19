@@ -1,4 +1,5 @@
 {
+  lib,
   stdenv,
   source-nutstore-nautilus,
   autoconf,
@@ -32,4 +33,6 @@ stdenv.mkDerivation {
   '';
   preConfigure = "source ./update-toolchain.sh; set +u";
   configureFlags = [ "--with-nautilus-extension-dir=$(out)/lib/nautilus/extension-4" ];
+
+  meta.platforms = lib.platforms.linux;
 }
