@@ -11,6 +11,8 @@ if outputs.nixosConfigurations ? youko then
     cachixProxyConfigured = true;
     directFallbacks = true;
     cacheLivesOnDataVolume = true;
+    sliceModuleBuilt = true;
+    nixosFetchSliced = true;
     nixosUpstream = "https://cache_nixos_org/";
     numtideUpstream = "https://cache_numtide_com/";
     cachixUpstream = "https://ryan4yin_cachix_org/";

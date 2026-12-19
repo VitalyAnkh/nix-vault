@@ -2,7 +2,7 @@
 
 [darwin]
 # Newest ryan/main commit whose Darwin changes have been reviewed, and ported where needed, on astra.
-reviewed = "eff961d651f54dea31e0a615701fe2215b6a0253"
+reviewed = "01b6016ca8746eceb730d6863c985f283de72c0d"
 # Git pathspecs whose upstream changes only affect Darwin hosts.
 paths = [
   "modules/darwin",
