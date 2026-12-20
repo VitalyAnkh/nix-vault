@@ -1571,6 +1571,26 @@ Booster 测试通过。EVA、MUON 均以 `--max-jobs 8 --cores 8`
 构建成功，未激活。两台主机的内核、initrd、内核参数、fstab 和持久化设置与合并前一致；`just host-diff`
 只报告 EVA 的 Nautilus 扩展目录随系统路径变化。Astra 离线，Darwin 仅验证求值。
 
+### 2026-12-21：更新 AI 工具、Firefox Nightly 和 Emacs IGC
+
+从 `9ebe5133` 复核 `ryan/main`，远端仍是已合入的
+`01b6016c`。没有新的 AI 主机、Darwin 或 Justfile 改动，不重复合并。以下是本地包更新，不改变主机策略。
+
+- `llm-agents` 锁到 `d00da780`：Grok Bot 1.14.0、Orca 1.4.316、OpenCode
+  2.6.6。其余 9 个已安装包的输出路径不变，包括 ZCode 4.2.1、Kimi Code 2.10.1、Grok Build CLI
+  1.0.116 和 Antigravity Hub 2.42.0、CLI
+  1.6.1。两台主机均引用这 12 个 Numtide 签名缓存包，无本地覆盖或编译。Magpie 单独更新到 0.1.6973。
+- Firefox Nightly 的 Build ID 更新到 `20261220094423`，Developer
+  Edition 仍为 163.0b6。只更新 Firefox 自带的 nixpkgs，不动系统 nixpkgs。Bambu
+  Studio 稳定版仍为 02.09.02.65，保留共享 Zink 设置。Doom core 仍为 `49213b43`。
+- 更新 Emacs IGC 到 `f58a9eea`、cua-driver 到 0.81.1、独立的 computer-use-linux 到 0.7.73。Codex
+  Desktop 内置后端仍跟随其源码的 0.7.72，不替换成独立包。
+
+`just test`、全平台 flake 求值检查、19 项 Warp 测试、7 项 LSP
+Booster 测试和 Emacs 原生编译加载测试通过。EVA、MUON 均以 `--max-jobs 8 --cores 8`
+离线构建成功，未激活。两台主机的内核、initrd、fstab、交换空间和持久化配置均不变。`just host-diff`
+只报告 EVA 的 Nautilus 扩展目录随系统路径变化。Astra 离线，Darwin 仅验证求值。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
