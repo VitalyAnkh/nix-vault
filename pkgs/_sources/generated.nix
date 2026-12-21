@@ -16,13 +16,13 @@
   };
   source-codex-desktop-linux = {
     pname = "source-codex-desktop-linux";
-    version = "2538651b689f45278f197689c33cf200b221b004";
+    version = "6328aa6c974e8dfe2e0a7061e96a9038ae30d583";
     src = fetchFromGitHub {
       owner = "ilysenko";
       repo = "codex-desktop-linux";
-      rev = "2538651b689f45278f197689c33cf200b221b004";
+      rev = "6328aa6c974e8dfe2e0a7061e96a9038ae30d583";
       fetchSubmodules = false;
-      sha256 = "sha256-TuJx6iNT2ZeCQSgzFSNbt0lEqn7eP1zHHkiIB3oQ4Cc=";
+      sha256 = "sha256-3Zw8L2diR05R98LlOdsrwpbU9jsNW+HejTaiTBjcLWw=";
     };
   };
   source-cursor-aarch64-linux = {
