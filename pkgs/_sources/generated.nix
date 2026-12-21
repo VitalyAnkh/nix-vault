@@ -79,13 +79,13 @@
   };
   source-godot-master = {
     pname = "source-godot-master";
-    version = "1c20993ef3873430525f437aba20de7a7996c312";
+    version = "b5853be9ab8451cbb8d726287283d58176542be5";
     src = fetchFromGitHub {
       owner = "godotengine";
       repo = "godot";
-      rev = "1c20993ef3873430525f437aba20de7a7996c312";
+      rev = "b5853be9ab8451cbb8d726287283d58176542be5";
       fetchSubmodules = false;
-      sha256 = "sha256-5Ay9ofPYaVPPvKYn6DYNVK5mCIT3rNsKwo3DH00aT4U=";
+      sha256 = "sha256-lqCJJ9wgTijt4s28mATfI80Nk2XvC4EQ9cikqn3HF2U=";
     };
   };
   source-nutstore-client = {
