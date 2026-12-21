@@ -11,6 +11,7 @@
 
 let
   system = stdenv.hostPlatform.system;
+  supportedSystems = [ "x86_64-linux" ];
   upstreamSource = source-codex-desktop-linux.src;
   upstreamFlake = import "${upstreamSource}/flake.nix";
   upstreamOutputs = upstreamFlake.outputs {
@@ -49,7 +50,7 @@ let
       homepage = "https://github.com/ilysenko/codex-desktop-linux";
       license = licenses.mit;
       mainProgram = "codex-computer-use-linux";
-      platforms = [ "x86_64-linux" ];
+      platforms = supportedSystems;
     };
   };
 
@@ -62,7 +63,7 @@ let
     dontBuild = true;
 
     installPhase = ''
-      echo "codex-desktop is only supported on x86_64-linux; no upstream package exists for ${system}" >&2
+      echo "codex-desktop is not packaged for ${system}" >&2
       exit 1
     '';
 
@@ -71,12 +72,13 @@ let
       homepage = "https://github.com/ilysenko/codex-desktop-linux";
       license = licenses.mit;
       mainProgram = "codex-desktop";
-      platforms = [ "x86_64-linux" ];
+      platforms = supportedSystems;
       broken = true;
     };
   };
 in
-if upstreamPackage == null then
+# Do not import a source flake just to filter out unsupported platforms.
+if !(builtins.elem system supportedSystems) || upstreamPackage == null then
   unsupportedPackage
 else
   stdenv.mkDerivation {
@@ -160,6 +162,6 @@ else
       homepage = "https://github.com/ilysenko/codex-desktop-linux";
       license = licenses.mit;
       mainProgram = "codex-desktop";
-      platforms = [ "x86_64-linux" ];
+      platforms = supportedSystems;
     };
   }

@@ -12,10 +12,20 @@ lib.genAttrs (builtins.attrNames outputs.darwinConfigurations) (
       overlays = [ ];
     };
     isUpstream = package: upstreamPackage: package.drvPath == upstreamPackage.drvPath;
+    # Filtering flake packages must not import the Linux apps' source flakes.
+    excludedWithoutSource =
+      package: source:
+      !lib.meta.availableOn pkgs.stdenv.hostPlatform (
+        package.override {
+          ${source} = throw "Darwin evaluated ${source} while checking package availability";
+        }
+      );
   in
   {
     # Node is nixpkgs' own build, so it and Wrangler come from the binary cache.
     nodejsUsesUpstream = isUpstream pkgs.nodejs-slim_24 upstreamPkgs.nodejs-slim_24;
+    codexDesktopExcluded = excludedWithoutSource pkgs.codex-desktop "source-codex-desktop-linux";
+    warpTerminalExcluded = excludedWithoutSource pkgs.warp-terminal "source-warp-terminal";
     # pkgs/emacs builds the IGC Emacs as the NS port on Darwin.
     emacsIsNs = pkgs.emacs-master-pgtk-with-igc.pname == "emacs-master-ns-with-igc";
     # Only the native-comp patch is inherited from nixpkgs.

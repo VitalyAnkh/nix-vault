@@ -10,6 +10,10 @@
 
 let
   system = stdenv.hostPlatform.system;
+  supportedSystems = [
+    "x86_64-linux"
+    "aarch64-linux"
+  ];
   upstreamSource = source-warp-terminal.src;
   upstreamFlake = import "${upstreamSource}/flake.nix";
   upstreamOutputs = upstreamFlake.outputs {
@@ -45,16 +49,14 @@ let
       homepage = "https://github.com/warpdotdev/Warp";
       license = licenses.agpl3Only;
       mainProgram = "warp-terminal";
-      platforms = [
-        "x86_64-linux"
-        "aarch64-linux"
-      ];
+      platforms = supportedSystems;
       broken = true;
       sourceProvenance = with sourceTypes; [ fromSource ];
     };
   };
 in
-if upstreamPackage == null then
+# Do not import a source flake just to filter out unsupported platforms.
+if !(builtins.elem system supportedSystems) || upstreamPackage == null then
   unsupportedPackage
 else
   upstreamPackage.overrideAttrs (old: {

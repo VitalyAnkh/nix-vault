@@ -4,6 +4,8 @@
 }:
 lib.genAttrs (builtins.attrNames outputs.darwinConfigurations) (_: {
   nodejsUsesUpstream = true;
+  codexDesktopExcluded = true;
+  warpTerminalExcluded = true;
   emacsIsNs = true;
   emacsPatches = [ "native-comp-driver-options-30.patch" ];
   androidToolsUseMacArchive = true;
