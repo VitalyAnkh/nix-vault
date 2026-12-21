@@ -114,13 +114,13 @@
   };
   source-warp-terminal = {
     pname = "source-warp-terminal";
-    version = "ba9667492417de0636f11299876a61b4303bc3f3";
+    version = "44784ab29ae8a3a77b198539978c788b60f6afe4";
     src = fetchFromGitHub {
       owner = "warpdotdev";
       repo = "Warp";
-      rev = "ba9667492417de0636f11299876a61b4303bc3f3";
+      rev = "44784ab29ae8a3a77b198539978c788b60f6afe4";
       fetchSubmodules = false;
-      sha256 = "sha256-iAlbLHBKn+0ACB57KoC+rVg3d/ou8GMI93jFzjx40cA=";
+      sha256 = "sha256-4sLG0zujR7zOFFfNp/umfyWW+Btt5nltA3nkaqCy8mY=";
     };
   };
 }
