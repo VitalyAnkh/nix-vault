@@ -1591,6 +1591,29 @@ Booster 测试和 Emacs 原生编译加载测试通过。EVA、MUON 均以 `--ma
 离线构建成功，未激活。两台主机的内核、initrd、fstab、交换空间和持久化配置均不变。`just host-diff`
 只报告 EVA 的 Nautilus 扩展目录随系统路径变化。Astra 离线，Darwin 仅验证求值。
 
+### 2026-12-22：合并 43ff25c7，更新桌面包并修复 Emacs IGC
+
+从 `fe738028` 合入
+[上游 #547](https://github.com/ryan4yin/nix-config/pull/547)。Aquamarine 仍以 suzi 为默认网关。只有 tailscaled 标记的 UDP 先查主表的非默认路由，再走表 100 的双栈主路由，让 STUN 和 WireGuard 不再经过代理；TCP 和 DERP 不变。networkd 重新配置时保留外部策略规则。已核对规则、主机 initrd 和安装 ISO 的救援设置，未实机测试直连。EVA 和 MUON 用 NetworkManager，不移植这套双网关规则。上游没有 AI 主机、Darwin 或 Justfile 改动。
+
+- `llm-agents` 更新到
+  `0514d242`，12 个在用包的输出路径均未变，全部通过 Numtide 签名验证，两台主机都复用缓存。包括 ZCode
+  4.2.1、Kimi Code 2.10.1、Grok Bot 1.14.0、Grok Build CLI 1.0.116、Orca 1.4.316、Antigravity Hub
+  2.42.0 和 CLI 1.6.1。Magpie 独立更新到 0.1.7041。
+- Firefox Nightly 更新到 `20261221095020`，Developer
+  Edition 更新到 163.0b7。只变更 Firefox 自带的 nixpkgs，不换系统 nixpkgs。Bambu
+  Studio 稳定版仍为 02.09.02.65，保留共享 Zink 设置。Doom core 仍为 `49213b43`。
+- Emacs IGC 更新到 `77ee8c67`。上游 `86cbce1f`
+  漏改了两个图形事件队列的重分配调用，为 PGTK 和 NS 补上必选的根标签。Linux 验证了原生编译、队列扩容后 96 次按键的顺序和 7 项 LSP
+  Booster 测试。
+- 更新 Godot 到 `b5853be9`、Warp 到 `44784ab2`、Codex
+  Desktop 到 26.1215.61830、cua-driver 到 0.82.1。Warp 和 Codex
+  Desktop 在不支持的平台先判断可用性，不再为枚举包而读取 Linux 源码。新增 Darwin 回归测试，支持平台上的构建路径与该修复前相同。
+
+`just test`、全平台 flake 求值检查和 19 项 Warp 测试通过。EVA、MUON 均以 `--max-jobs 8 --cores 8`
+离线构建成功，未激活。内核、initrd、fstab、交换空间和持久化配置均不变。 `just host-diff`
+仅报告 EVA 的 Nautilus 扩展目录随系统路径变化。Astra 离线，Darwin 仅验证求值。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
