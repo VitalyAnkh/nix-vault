@@ -10,7 +10,7 @@ lib.genAttrs [ "eva" "muon" ] (
   {
     # Linux keeps the PGTK build of the IGC Emacs.
     inherit (emacs) pname;
-    # No local patches; of nixpkgs' patches only native-comp.
+    # Only the native-comp patch is inherited from nixpkgs.
     patches = map (patch: patch.name or (baseNameOf (toString patch))) emacs.patches;
   }
 )

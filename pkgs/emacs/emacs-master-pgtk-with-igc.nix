@@ -11,8 +11,7 @@ let
   source-emacs = source-emacs-master-igc;
   isDarwin = stdenv.hostPlatform.isDarwin;
   baseEmacs = if isDarwin then emacs31 else emacs31-pgtk;
-  # No local patches except the Darwin-only ffap fix in postPatch. Of nixpkgs'
-  # Emacs patches only native-comp is applied: it adds the store paths of
+  # Of nixpkgs' Emacs patches only native-comp is applied: it adds the store paths of
   # libgccjit, binutils and (on Darwin) the SDK to native-comp-driver-options,
   # without which native compilation fails.
   # The IGC source already has the fixes nixpkgs backports to Emacs 31 as
@@ -82,6 +81,16 @@ in
           grep -F 'AC_INIT(' configure.ac >&2
           exit 1
         }
+      ''
+      # igc3 86cbce1f made the root label mandatory but missed both GUI
+      # event queues. Check both ports on every build until upstream fixes them.
+      + ''
+        substituteInPlace src/pgtkterm.c \
+          --replace-fail 'igc_realloc_ambig (evq->q, sizeof *evq->q * evq->cap)' \
+                         'igc_realloc_ambig (evq->q, sizeof *evq->q * evq->cap, "buffered_input_event")'
+        substituteInPlace src/nsterm.m \
+          --replace-fail 'igc_realloc_ambig (hold_event_q.q, nbytes)' \
+                         'igc_realloc_ambig (hold_event_q.q, nbytes, "hold_event_q")'
       ''
       # Upstream bug since master feab5fe2 (also in igc3): without xcode-select
       # on exec-path, as in the build sandbox, ffap--darwin-bypass-xcode-p calls
