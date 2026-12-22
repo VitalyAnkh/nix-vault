@@ -412,6 +412,13 @@ in
           mode = "0700";
         }
         {
+          # google-colab-cli: settings.json, active runtime tokens in
+          # sessions.json, history/*.jsonl, and colab.log (OAuth2 token is in
+          # GNOME Keyring under .local/share/keyrings).
+          directory = ".config/colab-cli";
+          mode = "0700";
+        }
+        {
           directory = ".config/gh";
           mode = "0700";
         }
@@ -421,6 +428,10 @@ in
         }
         {
           directory = ".kube";
+          mode = "0700";
+        }
+        {
+          directory = ".config/modal";
           mode = "0700";
         }
         ".terraform.d/plugin-cache" # terraform's plugin cache
