@@ -73,34 +73,15 @@ in
         unknown == [ ]
       ) "emacs: decide whether the IGC source needs nixpkgs' new patches: ${toString unknown}";
       builtins.filter (patch: builtins.elem (patchName patch) appliedPatches) old.patches;
-    postPatch =
-      old.postPatch
-      + ''
-        grep -qF 'AC_INIT([GNU Emacs], [${version}],' configure.ac || {
-          echo "emacs: version ${version} does not match AC_INIT in configure.ac:" >&2
-          grep -F 'AC_INIT(' configure.ac >&2
-          exit 1
-        }
-      ''
-      # igc3 86cbce1f made the root label mandatory but missed both GUI
-      # event queues. Check both ports on every build until upstream fixes them.
-      + ''
-        substituteInPlace src/pgtkterm.c \
-          --replace-fail 'igc_realloc_ambig (evq->q, sizeof *evq->q * evq->cap)' \
-                         'igc_realloc_ambig (evq->q, sizeof *evq->q * evq->cap, "buffered_input_event")'
-        substituteInPlace src/nsterm.m \
-          --replace-fail 'igc_realloc_ambig (hold_event_q.q, nbytes)' \
-                         'igc_realloc_ambig (hold_event_q.q, nbytes, "hold_event_q")'
-      ''
-      # Upstream bug since master feab5fe2 (also in igc3): without xcode-select
-      # on exec-path, as in the build sandbox, ffap--darwin-bypass-xcode-p calls
-      # zerop on nil, so loading ffap fails and the org manual export aborts the
-      # build. The function returns nil at once off Darwin. --replace-fail stops
-      # the build once upstream changes the line; drop this then.
-      + lib.optionalString isDarwin ''
-        substituteInPlace lisp/ffap.el \
-          --replace-fail '(not (zerop (ignore-errors' '(not (eql 0 (ignore-errors'
-      '';
+    postPatch = old.postPatch + ''
+      grep -qF 'AC_INIT([GNU Emacs], [${version}],' configure.ac || {
+        echo "emacs: version ${version} does not match AC_INIT in configure.ac:" >&2
+        grep -F 'AC_INIT(' configure.ac >&2
+        exit 1
+      }
+    '';
+    # The IGC source now carries the GUI root labels and the Darwin ffap fix.
+    # Keep the source/version assertion above so a future regression fails loudly.
     # IGC builds the MPS copy bundled in its source tree (mps/); no system libmps is linked.
     configureFlags =
       old.configureFlags

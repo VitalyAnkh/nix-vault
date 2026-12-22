@@ -1614,6 +1614,32 @@ Booster 测试和 Emacs 原生编译加载测试通过。EVA、MUON 均以 `--ma
 离线构建成功，未激活。内核、initrd、fstab、交换空间和持久化配置均不变。`just host-diff`
 仅报告 EVA 的 Nautilus 扩展目录随系统路径变化。Astra 离线，Darwin 仅验证求值。
 
+### 2026-12-23：更新桌面包、AI 工具和 Computer Use 依赖
+
+复核 `ryan/main` 时，`vr` 的 HEAD 已包含上游最新提交 `43ff25c7`，没有新的上游提交，
+因此不创建空 merge commit。`justfile`、Darwin 路径、EVA/MUON 的启动、磁盘、网络和持久化配置
+均不变。本轮只更新本地依赖，不改变 ChatGPT 的社区版方案。
+
+- `llm-agents` 更新到 `a3226428`，实际变更的已安装包为 Antigravity CLI 1.6.2、MiniMax Code
+  0.9.2、OpenCode 2.6.7、Orca 1.4.319 和 Pi 1.11.0。其余已安装包保持为 ZCode 4.2.1、
+  Kimi Code 2.10.2、Grok Bot 1.14.0、Grok Build CLI 1.0.116、Antigravity Hub 2.42.0、
+  DSH 0.3.0-rc.4 和 Cursor Agent 2026.12.15。12 个包均从 Numtide binary cache 取回并通过
+  `niks3.numtide.com-1` 签名验证，没有本地编译。
+- Magpie 更新到 0.1.7113。Firefox Nightly 保持 Nightly + Developer Edition 双频道，分别为
+  164.0a1 和 163.0b7；只更新 Firefox 专用 flake 及其 nixpkgs，不更新系统 nixpkgs。
+- Bambu Studio 稳定版仍为 02.09.02.65，Doom core 仍为 `49213b43`，Feishu 仍为 8.4.23，
+  Grok Build 桌面版仍为 3.35.11，Roxy 仍为 4.1.6，Nutstore 仍为 6.4.3；这些来源已复核，
+  没有强行制造无意义变更。
+- 更新 Godot master 到 `1d0a6fe9`、Warp 到 `576c20c7`、Emacs IGC 到 `6bcc6a15`，并将
+  `cua-driver` 更新到 0.84.1。IGC 源码已经包含 PGTK/NS 事件队列根标签和 Darwin `ffap`
+  修复，删除本地已过期的 `--replace-fail` 补丁，保留版本断言。
+- 社区 ChatGPT/Codex Desktop 的源码 pin 更新到 `e66af8d9`；保留社区包注入的 Linux Computer
+  Use UI、GNOME Window Control 扩展、`ydotoold`/uinput 和持久化配置，不切换到官方客户端 +
+  独立 MCP。
+
+基线 `just test` 通过。完成本轮变更后重新运行 `just test`、`just merge-audit`、`just host-diff`
+和 EVA 的受限构建；不执行 `switch`、`boot` 或重启。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git

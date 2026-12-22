@@ -76,10 +76,8 @@ nixfmt _sources/generated.nix
 ```
 
 更新 `source-emacs-master-igc` 后，`emacs/emacs-master-pgtk-with-igc.nix` 的 `version` 必须与新源码
-`configure.ac` 中 `AC_INIT` 的版本一致，否则 `postPatch` 会让构建失败。`postPatch`
-还为 PGTK 和 NS 事件队列补上 igc3 的 `86cbce1f` 新增的必选参数，并修复 macOS 上 ffap 在找不到
-`xcode-select` 时加载失败的问题（上游 `feab5fe2`）。上游修复后 `--replace-fail`
-会报错，届时删除相应替换。nixpkgs 的 Emacs 补丁中只应用原生编译所需的
+`configure.ac` 中 `AC_INIT` 的版本一致，否则 `postPatch` 会让构建失败。IGC 源码已包含 PGTK、NS
+事件队列根标签和 macOS `ffap` 修复。nixpkgs 的 Emacs 补丁中只应用原生编译所需的
 `native-comp-driver-options-30.patch`。其余列在 `skippedPatches`
 中：IGC 源码已经包含 nixpkgs 以 CVE 补丁回移的修复，以及 `.dir-locals.el`
 任意代码执行的修复和它的回归修复（bug#82213，emacs-31 分支的 205ae0b0、5bf385da；igc3 的 0673a078 已包含，再应用会使 patchPhase 失败），early-default 是本仓库不用的 nixpkgs 扩展。nixpkgs 新增 Emacs 补丁时求值会失败，确认 IGC 源码是否需要它，再把它加入
