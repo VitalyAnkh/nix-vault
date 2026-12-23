@@ -7,7 +7,7 @@
 {
   home.packages = [
     pkgs.zed-editor
-    pkgs.cursor
+    pkgs.grok-build
     (pkgs-master.antigravity-ide-fhs or pkgs-master.antigravity-fhs)
   ];
 }

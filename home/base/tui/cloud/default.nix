@@ -8,8 +8,7 @@
   # https://developer.hashicorp.com/terraform/cli/config/config-file
   home.file.".terraformrc".source = ./terraformrc;
 
-  # Keep Modal credentials under XDG_CONFIG_HOME (~/.config/modal/modal.toml)
-  # instead of ~/.modal.toml so stateless hosts persist the directory cleanly.
+  # Modal uses only its XDG config file; the legacy ~/.modal.toml path is not supported.
   home.sessionVariables.MODAL_CONFIG_PATH = "${config.xdg.configHome}/modal/modal.toml";
 
   home.packages = with pkgs; [

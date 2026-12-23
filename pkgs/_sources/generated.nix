@@ -25,20 +25,20 @@
       sha256 = "sha256-FTCMoP9Ukn7VlpnkqNS2NQgJ0R78H0KvZSAMutPCU2I=";
     };
   };
-  source-cursor-aarch64-linux = {
-    pname = "source-cursor-aarch64-linux";
-    version = "5f33098fd15d430a926ed47b4670d4ee2d1ee805/linux/arm64/Cursor-3.35.11-aarch64";
+  source-grok-build-aarch64-linux = {
+    pname = "source-grok-build-aarch64-linux";
+    version = "ce2cef4f36f84f4b6763c85bedfaa51fca51ce9c/linux/arm64/Cursor-3.35.19-aarch64";
     src = fetchurl {
-      url = "https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/linux/arm64/Cursor-3.35.11-aarch64.AppImage";
-      sha256 = "sha256-jquYHJ33wC8WzhDWozyvFrsJjwIzlh4Hx5bhdD6S0fg=";
+      url = "https://downloads.cursor.com/production/ce2cef4f36f84f4b6763c85bedfaa51fca51ce9c/linux/arm64/Cursor-3.35.19-aarch64.AppImage";
+      sha256 = "sha256-bnVh/J0nTr/Jf91dvGuwEX4SxHqcZO23V90KX7QoUM8=";
     };
   };
-  source-cursor-x86_64-linux = {
-    pname = "source-cursor-x86_64-linux";
-    version = "5f33098fd15d430a926ed47b4670d4ee2d1ee805/linux/x64/Cursor-3.35.11-x86_64";
+  source-grok-build-x86_64-linux = {
+    pname = "source-grok-build-x86_64-linux";
+    version = "ce2cef4f36f84f4b6763c85bedfaa51fca51ce9c/linux/x64/Cursor-3.35.19-x86_64";
     src = fetchurl {
-      url = "https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/linux/x64/Cursor-3.35.11-x86_64.AppImage";
-      sha256 = "sha256-zKnn2BIQuyx3zu7au9t8DWJePcneM/tT6bqZhacgB+s=";
+      url = "https://downloads.cursor.com/production/ce2cef4f36f84f4b6763c85bedfaa51fca51ce9c/linux/x64/Cursor-3.35.19-x86_64.AppImage";
+      sha256 = "sha256-rMXedIBH/RonbF09kT51qOrMfDgczv5S6p4NyTn9o0s=";
     };
   };
   source-emacs-lsp-booster = {

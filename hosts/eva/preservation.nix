@@ -260,10 +260,9 @@ in
         ".nsightsystems"
         ".nsightcompute"
 
-        # cursor ai editor
-        ".cursor"
-        ".config/cursor"
-        ".config/Cursor"
+        # Grok Build editor state and projects. The CLI uses ~/.grok as well.
+        ".grok"
+        ".config/Grok Build"
 
         # zed editor
         ".config/zed"
@@ -290,8 +289,7 @@ in
         ".agents"
         ".config/agents"
         ".claude"
-        # `grok` CLI. The Grok Bot desktop app below is a different program.
-        ".grok"
+        # `grok` CLI and Grok Build editor state.
         # Grok Bot desktop app (llm-agents `grok-bot`). It keeps two trees, both
         # of which it creates 0700: the Electron user data directory, named
         # after the app's productName, holds the login session, and ~/.grokbot

@@ -1618,24 +1618,27 @@ Booster 测试和 Emacs 原生编译加载测试通过。EVA、MUON 均以 `--ma
 
 复核 `ryan/main` 时，`vr` 的 HEAD 已包含上游最新提交 `43ff25c7`，没有新的上游提交，
 因此不创建空 merge commit。`justfile`、Darwin 路径、EVA/MUON 的启动、磁盘、网络和持久化配置
-均不变。本轮只更新本地依赖，不改变 ChatGPT 的社区版方案。
+均不变。本轮只更新本地依赖，不改变 ChatGPT 的社区版方案。当前 `llm-agents` 上游已将
+Cursor Agent 移除并统一为 Grok；本地也只保留 Grok Build，不提供旧命令或旧包名兼容层。
 
-- `llm-agents` 更新到 `a3226428`，实际变更的已安装包为 Antigravity CLI 1.6.2、MiniMax Code
-  0.9.2、OpenCode 2.6.7、Orca 1.4.319 和 Pi 1.11.0。其余已安装包保持为 ZCode 4.2.1、
-  Kimi Code 2.10.2、Grok Bot 1.14.0、Grok Build CLI 1.0.116、Antigravity Hub 2.42.0、
-  DSH 0.3.0-rc.4 和 Cursor Agent 2026.12.15。12 个包均从 Numtide binary cache 取回并通过
+- `llm-agents` 更新到 `e5e483bb`，实际已安装包为 Antigravity CLI 1.6.2、Antigravity Hub 2.43.0、
+  DSH 0.3.0-rc.4、Grok 2.0.15、Grok Bot 1.15.0、Kimi Code 2.10.2、MiniMax Code 0.9.2、
+  OpenCode 2.6.7、Orca 1.4.320、Pi 1.11.0 和 ZCode 4.2.1。旧的独立 Cursor Agent 不再安装。
+  已验证的包从 Numtide binary cache 取回并通过
   `niks3.numtide.com-1` 签名验证，没有本地编译。
-- Magpie 更新到 0.1.7113。Firefox Nightly 保持 Nightly + Developer Edition 双频道，分别为
+- Magpie 更新到 0.1.7194。Firefox Nightly 保持 Nightly + Developer Edition 双频道，分别为
   164.0a1 和 163.0b7；只更新 Firefox 专用 flake 及其 nixpkgs，不更新系统 nixpkgs。
 - Bambu Studio 稳定版仍为 02.09.02.65，Doom core 仍为 `49213b43`，Feishu 仍为 8.4.23，
-  Grok Build 桌面版仍为 3.35.11，Roxy 仍为 4.1.6，Nutstore 仍为 6.4.3；这些来源已复核，
-  没有强行制造无意义变更。
+  Grok Build 桌面版从 3.35.11 更新到 3.35.19，Roxy 仍为 4.1.6，Nutstore 仍为 6.4.3；
+  这些来源已复核，没有强行制造无意义变更。
 - 更新 Godot master 到 `1d0a6fe9`、Warp 到 `576c20c7`、Emacs IGC 到 `6bcc6a15`，并将
   `cua-driver` 更新到 0.84.1。IGC 源码已经包含 PGTK/NS 事件队列根标签和 Darwin `ffap`
   修复，删除本地已过期的 `--replace-fail` 补丁，保留版本断言。
 - 社区 ChatGPT/Codex Desktop 的源码 pin 更新到 `e66af8d9`；保留社区包注入的 Linux Computer
   Use UI、GNOME Window Control 扩展、`ydotoold`/uinput 和持久化配置，不切换到官方客户端 +
   独立 MCP。
+- Modal 只使用 `${XDG_CONFIG_HOME}/modal/modal.toml`，持久化 `.config/modal`；不再声明或迁移
+  旧的 `~/.modal.toml` 路径。
 
 基线 `just test` 通过。完成本轮变更后重新运行 `just test`、`just merge-audit`、`just host-diff`
 和 EVA 的受限构建；不执行 `switch`、`boot` 或重启。
