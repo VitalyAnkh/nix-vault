@@ -1643,6 +1643,26 @@ Cursor Agent 移除并统一为 Grok；本地也只保留 Grok Build，不提供
 基线 `just test` 通过。完成本轮变更后重新运行 `just test`、`just merge-audit`、`just host-diff`
 和 EVA 的受限构建；不执行 `switch`、`boot` 或重启。
 
+### 2026-12-24：刷新 pkgs、Firefox、llm-agents 和 Magpie
+
+复核 `ryan/main` 时，`vr` 的基线 `de90799f` 已包含上游最新提交 `43ff25c7`，本轮仍没有新的
+上游提交，因此不创建空 merge commit。`justfile`、Darwin 路径以及 EVA/MUON 的启动、磁盘、网络和
+持久化配置没有变化；不执行 `switch`、`boot` 或重启。
+
+- `llm-agents` 更新到 `5f15717c`。实际安装的版本为 Antigravity CLI 1.6.3、Antigravity Hub 2.43.0、
+  DSH 0.3.0-rc.5、Grok 2.0.25、Grok Bot 1.15.0、Kimi Code 2.11.0、MiniMax Code 0.9.2、
+  OpenCode 2.6.7、Orca 1.4.321、Pi 1.11.0 和 ZCode 4.2.1。点名的 6 个包均从 Numtide binary
+  cache 获取，并通过 `niks3.numtide.com-1` 签名验证，没有本地编译。
+- Firefox Nightly flake 更新到 `15936cf0`，Nightly + Developer Edition 双频道仍为 164.0a1 和
+  163.0b7；其专用 nixpkgs 随 flake 更新，系统 nixpkgs 未更新。Doom core 没有新 revision，仍为
+  `49213b43`。
+- Magpie 更新到 `0.1.7257`。Bambu Studio 没有新上游 release，仍为 `02.09.02.65`。
+- `pkgs/` 的 nvfetcher 来源更新了 Grok Build 3.36.4、Emacs IGC `0b0cbeac` 和社区
+  Codex Desktop `c5f581ef`；Bambu、Godot、Warp、Feishu、Roxy 和 Nutstore 的当前来源没有新版本。
+
+基线 `just test` 已通过；完成本轮变更后重新运行 `just test`、`just merge-audit`、`just host-diff`
+和 EVA 的受限构建。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git

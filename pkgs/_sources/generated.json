@@ -28,42 +28,12 @@
       "name": null,
       "owner": "ilysenko",
       "repo": "codex-desktop-linux",
-      "rev": "e66af8d95502317540c15b5e2cbf879428facb9f",
-      "sha256": "sha256-FTCMoP9Ukn7VlpnkqNS2NQgJ0R78H0KvZSAMutPCU2I=",
+      "rev": "c5f581ef6efcf090f68316aeab46fddf14c4709e",
+      "sha256": "sha256-bLC9Pm24pJXHqulJ14pW69+OeOQzb/NcY9Ap07QSzUg=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "e66af8d95502317540c15b5e2cbf879428facb9f"
-  },
-  "source-grok-build-aarch64-linux": {
-    "cargoLock": null,
-    "date": null,
-    "extract": null,
-    "name": "source-grok-build-aarch64-linux",
-    "passthru": null,
-    "pinned": false,
-    "src": {
-      "name": null,
-      "sha256": "sha256-bnVh/J0nTr/Jf91dvGuwEX4SxHqcZO23V90KX7QoUM8=",
-      "type": "url",
-      "url": "https://downloads.cursor.com/production/ce2cef4f36f84f4b6763c85bedfaa51fca51ce9c/linux/arm64/Cursor-3.35.19-aarch64.AppImage"
-    },
-    "version": "ce2cef4f36f84f4b6763c85bedfaa51fca51ce9c/linux/arm64/Cursor-3.35.19-aarch64"
-  },
-  "source-grok-build-x86_64-linux": {
-    "cargoLock": null,
-    "date": null,
-    "extract": null,
-    "name": "source-grok-build-x86_64-linux",
-    "passthru": null,
-    "pinned": false,
-    "src": {
-      "name": null,
-      "sha256": "sha256-rMXedIBH/RonbF09kT51qOrMfDgczv5S6p4NyTn9o0s=",
-      "type": "url",
-      "url": "https://downloads.cursor.com/production/ce2cef4f36f84f4b6763c85bedfaa51fca51ce9c/linux/x64/Cursor-3.35.19-x86_64.AppImage"
-    },
-    "version": "ce2cef4f36f84f4b6763c85bedfaa51fca51ce9c/linux/x64/Cursor-3.35.19-x86_64"
+    "version": "c5f581ef6efcf090f68316aeab46fddf14c4709e"
   },
   "source-emacs-lsp-booster": {
     "cargoLock": {
@@ -102,12 +72,12 @@
       "name": null,
       "owner": "emacs-mirror",
       "repo": "emacs",
-      "rev": "6bcc6a15d93fc66e7120d8c6b18d883f7c928791",
-      "sha256": "sha256-2PsJmRGtKtzIGezH0/eXTyR7J1Mrc2+IEvB9RKQPmfk=",
+      "rev": "0b0cbeac7622624b3fb81bf23fd3c15889b3495e",
+      "sha256": "sha256-JIDbZ0+9Qb4D6fAi73NO5mRY5mFRupfSm4xyOAjGP5g=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "6bcc6a15d93fc66e7120d8c6b18d883f7c928791"
+    "version": "0b0cbeac7622624b3fb81bf23fd3c15889b3495e"
   },
   "source-feishu": {
     "cargoLock": null,
@@ -144,6 +114,36 @@
       "type": "github"
     },
     "version": "1d0a6fe97e8e19781f4915dafa6f745f795ce73e"
+  },
+  "source-grok-build-aarch64-linux": {
+    "cargoLock": null,
+    "date": null,
+    "extract": null,
+    "name": "source-grok-build-aarch64-linux",
+    "passthru": null,
+    "pinned": false,
+    "src": {
+      "name": null,
+      "sha256": "sha256-PqF1SstGjJ3r+ZtyFYsS2IFzJqwKC34u32mEujn+rkI=",
+      "type": "url",
+      "url": "https://downloads.cursor.com/production/5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/arm64/Cursor-3.36.4-aarch64.AppImage"
+    },
+    "version": "5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/arm64/Cursor-3.36.4-aarch64"
+  },
+  "source-grok-build-x86_64-linux": {
+    "cargoLock": null,
+    "date": null,
+    "extract": null,
+    "name": "source-grok-build-x86_64-linux",
+    "passthru": null,
+    "pinned": false,
+    "src": {
+      "name": null,
+      "sha256": "sha256-zdMbKsaQMf1i9I07PgtzmyN8Ya2bbEgo8qkTakJa2dg=",
+      "type": "url",
+      "url": "https://downloads.cursor.com/production/5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/x64/Cursor-3.36.4-x86_64.AppImage"
+    },
+    "version": "5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/x64/Cursor-3.36.4-x86_64"
   },
   "source-nutstore-client": {
     "cargoLock": null,

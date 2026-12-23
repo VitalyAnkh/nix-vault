@@ -16,29 +16,13 @@
   };
   source-codex-desktop-linux = {
     pname = "source-codex-desktop-linux";
-    version = "e66af8d95502317540c15b5e2cbf879428facb9f";
+    version = "c5f581ef6efcf090f68316aeab46fddf14c4709e";
     src = fetchFromGitHub {
       owner = "ilysenko";
       repo = "codex-desktop-linux";
-      rev = "e66af8d95502317540c15b5e2cbf879428facb9f";
+      rev = "c5f581ef6efcf090f68316aeab46fddf14c4709e";
       fetchSubmodules = false;
-      sha256 = "sha256-FTCMoP9Ukn7VlpnkqNS2NQgJ0R78H0KvZSAMutPCU2I=";
-    };
-  };
-  source-grok-build-aarch64-linux = {
-    pname = "source-grok-build-aarch64-linux";
-    version = "ce2cef4f36f84f4b6763c85bedfaa51fca51ce9c/linux/arm64/Cursor-3.35.19-aarch64";
-    src = fetchurl {
-      url = "https://downloads.cursor.com/production/ce2cef4f36f84f4b6763c85bedfaa51fca51ce9c/linux/arm64/Cursor-3.35.19-aarch64.AppImage";
-      sha256 = "sha256-bnVh/J0nTr/Jf91dvGuwEX4SxHqcZO23V90KX7QoUM8=";
-    };
-  };
-  source-grok-build-x86_64-linux = {
-    pname = "source-grok-build-x86_64-linux";
-    version = "ce2cef4f36f84f4b6763c85bedfaa51fca51ce9c/linux/x64/Cursor-3.35.19-x86_64";
-    src = fetchurl {
-      url = "https://downloads.cursor.com/production/ce2cef4f36f84f4b6763c85bedfaa51fca51ce9c/linux/x64/Cursor-3.35.19-x86_64.AppImage";
-      sha256 = "sha256-rMXedIBH/RonbF09kT51qOrMfDgczv5S6p4NyTn9o0s=";
+      sha256 = "sha256-bLC9Pm24pJXHqulJ14pW69+OeOQzb/NcY9Ap07QSzUg=";
     };
   };
   source-emacs-lsp-booster = {
@@ -54,18 +38,19 @@
     cargoLock."Cargo.lock" = {
       lockFile = ./. + "/sha256-aOkvOyRlkG7gzMy5_x15CMm_voOFOX98QcWVbvfuVLM=/Cargo.lock";
       outputHashes = {
+
       };
     };
   };
   source-emacs-master-igc = {
     pname = "source-emacs-master-igc";
-    version = "6bcc6a15d93fc66e7120d8c6b18d883f7c928791";
+    version = "0b0cbeac7622624b3fb81bf23fd3c15889b3495e";
     src = fetchFromGitHub {
       owner = "emacs-mirror";
       repo = "emacs";
-      rev = "6bcc6a15d93fc66e7120d8c6b18d883f7c928791";
+      rev = "0b0cbeac7622624b3fb81bf23fd3c15889b3495e";
       fetchSubmodules = false;
-      sha256 = "sha256-2PsJmRGtKtzIGezH0/eXTyR7J1Mrc2+IEvB9RKQPmfk=";
+      sha256 = "sha256-JIDbZ0+9Qb4D6fAi73NO5mRY5mFRupfSm4xyOAjGP5g=";
     };
   };
   source-feishu = {
@@ -85,6 +70,22 @@
       rev = "1d0a6fe97e8e19781f4915dafa6f745f795ce73e";
       fetchSubmodules = false;
       sha256 = "sha256-hQgy0uHm4hjS3ovtbJRY+B/FLoWrbYF3p4YoNEDKWh0=";
+    };
+  };
+  source-grok-build-aarch64-linux = {
+    pname = "source-grok-build-aarch64-linux";
+    version = "5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/arm64/Cursor-3.36.4-aarch64";
+    src = fetchurl {
+      url = "https://downloads.cursor.com/production/5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/arm64/Cursor-3.36.4-aarch64.AppImage";
+      sha256 = "sha256-PqF1SstGjJ3r+ZtyFYsS2IFzJqwKC34u32mEujn+rkI=";
+    };
+  };
+  source-grok-build-x86_64-linux = {
+    pname = "source-grok-build-x86_64-linux";
+    version = "5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/x64/Cursor-3.36.4-x86_64";
+    src = fetchurl {
+      url = "https://downloads.cursor.com/production/5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/x64/Cursor-3.36.4-x86_64.AppImage";
+      sha256 = "sha256-zdMbKsaQMf1i9I07PgtzmyN8Ya2bbEgo8qkTakJa2dg=";
     };
   };
   source-nutstore-client = {
