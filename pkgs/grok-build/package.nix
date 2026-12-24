@@ -3,6 +3,7 @@
   appimageTools,
   bash,
   code-cursor,
+  hostname-debian,
   source-grok-build-aarch64-linux,
   source-grok-build-x86_64-linux,
 }:
@@ -37,19 +38,29 @@ code-cursor.overrideAttrs (old: {
       | .nameShort = "Grok Build"
       | .nameLong = "Grok Build"
       | .applicationName = "grok-build"
+      | .userDataFolderName = "Grok Build"
+      | .electronAppName = "Grok Build"
+      | .crashReporterProductName = "Grok Build"
       | .dataFolderName = ".grok"
       | .linuxIconName = "grok-build"
       | .urlProtocol = "grok-build"' resources/app/product.json > product.json
     mv product.json resources/app/product.json
-    # The vendor launcher still contains the former product's optional agent
-    # installer. Grok's terminal agent is packaged separately, so the desktop
-    # launcher must only start the Electron editor and never install a CLI.
-    cat > bin/cursor <<'EOF'
-    #!/usr/bin/env sh
+    # Electron reads this manifest before the editor chooses its profile.
+    jq '.name = "grok-build" | .productName = "Grok Build" | .desktopName = "grok-build.desktop"' \
+      resources/app/package.json > package.json
+    mv package.json resources/app/package.json
+
+    # The GTK wrapper links to bin/cursor, the editor calls bin/grok-build.
+    # Both must launch the installed CLI without the vendor's agent installer.
+    cat > bin/grok-build <<EOF
+    #!${bash}/bin/bash
     set -eu
-    exec "$(dirname "$0")/../cursor" "$@"
+    unset NODE_OPTIONS NODE_REPL_EXTERNAL_MODULE
+    export ELECTRON_RUN_AS_NODE=1
+    exec "$out/lib/cursor/cursor" "$out/lib/cursor/resources/app/out/cli.js" "\$@"
     EOF
-    chmod +x bin/cursor
+    chmod +x bin/grok-build
+    ln -sf grok-build bin/cursor
     substituteInPlace resources/app/node_modules/@vscode/sudo-prompt/index.js \
       --replace-fail "/usr/bin/pkexec" "/run/wrappers/bin/pkexec" \
       --replace-fail "/bin/bash" "${bash}/bin/bash"
@@ -92,6 +103,22 @@ code-cursor.overrideAttrs (old: {
       substituteInPlace "$out/share/mime/packages/grok-build-workspace.xml" \
         --replace-fail 'x-cursor-workspace' 'x-grok-build-workspace'
     fi
+  '';
+
+  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+  nativeInstallCheckInputs = (old.nativeInstallCheckInputs or [ ]) ++ [ hostname-debian ];
+  installCheckPhase = ''
+    runHook preInstallCheck
+    export HOME="$TMPDIR/grok-home"
+    export XDG_CONFIG_HOME="$HOME/.config"
+    mkdir -p "$XDG_CONFIG_HOME"
+    test "$out/bin/.grok-build-wrapped" -ef "$out/lib/cursor/bin/grok-build"
+    "$out/bin/grok-build" --version | grep -Fx "${version}"
+    "$out/bin/grok-build" --list-extensions
+    test -d "$XDG_CONFIG_HOME/Grok Build"
+    test -d "$HOME/.grok/extensions"
+    test ! -e "$XDG_CONFIG_HOME/Cursor"
+    runHook postInstallCheck
   '';
 
   passthru = removeAttrs (old.passthru or { }) [

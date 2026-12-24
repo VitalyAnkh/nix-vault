@@ -260,9 +260,12 @@ in
         ".nsightsystems"
         ".nsightcompute"
 
-        # Grok Build editor state and projects. The CLI uses ~/.grok as well.
+        # The editor shares ~/.grok with the CLI, but keeps a private Electron profile.
         ".grok"
-        ".config/Grok Build"
+        {
+          directory = ".config/Grok Build";
+          mode = "0700";
+        }
 
         # zed editor
         ".config/zed"
@@ -289,7 +292,6 @@ in
         ".agents"
         ".config/agents"
         ".claude"
-        # `grok` CLI and Grok Build editor state.
         # Grok Bot desktop app (llm-agents `grok-bot`). It keeps two trees, both
         # of which it creates 0700: the Electron user data directory, named
         # after the app's productName, holds the login session, and ~/.grokbot
