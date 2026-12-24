@@ -28,12 +28,12 @@
       "name": null,
       "owner": "ilysenko",
       "repo": "codex-desktop-linux",
-      "rev": "c5f581ef6efcf090f68316aeab46fddf14c4709e",
-      "sha256": "sha256-bLC9Pm24pJXHqulJ14pW69+OeOQzb/NcY9Ap07QSzUg=",
+      "rev": "afd0c389a53427ec8b283a04399915c268a932cb",
+      "sha256": "sha256-YtWofXYenA/6MLj2K0pQROAbgxejFhV2RKy+Cyg6lWE=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "c5f581ef6efcf090f68316aeab46fddf14c4709e"
+    "version": "afd0c389a53427ec8b283a04399915c268a932cb"
   },
   "source-emacs-lsp-booster": {
     "cargoLock": {
@@ -204,11 +204,11 @@
       "name": null,
       "owner": "warpdotdev",
       "repo": "Warp",
-      "rev": "576c20c7c7a9ae8d7d6c03fc97dadf9c68c03dc6",
-      "sha256": "sha256-fncN0n0rQkUAMYn9FLZQrN301yjBsgcK/aw4ma2vmv8=",
+      "rev": "8d8c6aaa2055b581cbfde79a76819257913f072a",
+      "sha256": "sha256-cdMf9+lAg/yPeR6YSnITj+zPpgq4AJ4cwT/bKATVRV0=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "576c20c7c7a9ae8d7d6c03fc97dadf9c68c03dc6"
+    "version": "8d8c6aaa2055b581cbfde79a76819257913f072a"
   }
 }

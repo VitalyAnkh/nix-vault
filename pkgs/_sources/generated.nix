@@ -16,13 +16,13 @@
   };
   source-codex-desktop-linux = {
     pname = "source-codex-desktop-linux";
-    version = "c5f581ef6efcf090f68316aeab46fddf14c4709e";
+    version = "afd0c389a53427ec8b283a04399915c268a932cb";
     src = fetchFromGitHub {
       owner = "ilysenko";
       repo = "codex-desktop-linux";
-      rev = "c5f581ef6efcf090f68316aeab46fddf14c4709e";
+      rev = "afd0c389a53427ec8b283a04399915c268a932cb";
       fetchSubmodules = false;
-      sha256 = "sha256-bLC9Pm24pJXHqulJ14pW69+OeOQzb/NcY9Ap07QSzUg=";
+      sha256 = "sha256-YtWofXYenA/6MLj2K0pQROAbgxejFhV2RKy+Cyg6lWE=";
     };
   };
   source-emacs-lsp-booster = {
@@ -114,13 +114,13 @@
   };
   source-warp-terminal = {
     pname = "source-warp-terminal";
-    version = "576c20c7c7a9ae8d7d6c03fc97dadf9c68c03dc6";
+    version = "8d8c6aaa2055b581cbfde79a76819257913f072a";
     src = fetchFromGitHub {
       owner = "warpdotdev";
       repo = "Warp";
-      rev = "576c20c7c7a9ae8d7d6c03fc97dadf9c68c03dc6";
+      rev = "8d8c6aaa2055b581cbfde79a76819257913f072a";
       fetchSubmodules = false;
-      sha256 = "sha256-fncN0n0rQkUAMYn9FLZQrN301yjBsgcK/aw4ma2vmv8=";
+      sha256 = "sha256-cdMf9+lAg/yPeR6YSnITj+zPpgq4AJ4cwT/bKATVRV0=";
     };
   };
 }
