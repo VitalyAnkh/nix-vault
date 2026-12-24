@@ -1616,52 +1616,79 @@ Booster 测试和 Emacs 原生编译加载测试通过。EVA、MUON 均以 `--ma
 
 ### 2026-12-23：更新桌面包、AI 工具和 Computer Use 依赖
 
-复核 `ryan/main` 时，`vr` 的 HEAD 已包含上游最新提交 `43ff25c7`，没有新的上游提交，
-因此不创建空 merge commit。`justfile`、Darwin 路径、EVA/MUON 的启动、磁盘、网络和持久化配置
-均不变。本轮只更新本地依赖，不改变 ChatGPT 的社区版方案。当前 `llm-agents` 上游已将
-Cursor Agent 移除并统一为 Grok；本地也只保留 Grok Build，不提供旧命令或旧包名兼容层。
+复核 `ryan/main` 时，`vr` 的 HEAD 已包含上游最新提交
+`43ff25c7`，没有新的上游提交，因此不创建空 merge
+commit。`justfile`、Darwin 路径、EVA/MUON 的启动、磁盘、网络和持久化配置均不变。本轮只更新本地依赖，不改变 ChatGPT 的社区版方案。当前
+`llm-agents` 上游已将 Cursor Agent 移除并统一为 Grok；本地也只保留 Grok
+Build，不提供旧命令或旧包名兼容层。
 
-- `llm-agents` 更新到 `e5e483bb`，实际已安装包为 Antigravity CLI 1.6.2、Antigravity Hub 2.43.0、
-  DSH 0.3.0-rc.4、Grok 2.0.15、Grok Bot 1.15.0、Kimi Code 2.10.2、MiniMax Code 0.9.2、
-  OpenCode 2.6.7、Orca 1.4.320、Pi 1.11.0 和 ZCode 4.2.1。旧的独立 Cursor Agent 不再安装。
-  已验证的包从 Numtide binary cache 取回并通过
-  `niks3.numtide.com-1` 签名验证，没有本地编译。
-- Magpie 更新到 0.1.7194。Firefox Nightly 保持 Nightly + Developer Edition 双频道，分别为
-  164.0a1 和 163.0b7；只更新 Firefox 专用 flake 及其 nixpkgs，不更新系统 nixpkgs。
-- Bambu Studio 稳定版仍为 02.09.02.65，Doom core 仍为 `49213b43`，Feishu 仍为 8.4.23，
-  Grok Build 桌面版从 3.35.11 更新到 3.35.19，Roxy 仍为 4.1.6，Nutstore 仍为 6.4.3；
-  这些来源已复核，没有强行制造无意义变更。
-- 更新 Godot master 到 `1d0a6fe9`、Warp 到 `576c20c7`、Emacs IGC 到 `6bcc6a15`，并将
-  `cua-driver` 更新到 0.84.1。IGC 源码已经包含 PGTK/NS 事件队列根标签和 Darwin `ffap`
-  修复，删除本地已过期的 `--replace-fail` 补丁，保留版本断言。
-- 社区 ChatGPT/Codex Desktop 的源码 pin 更新到 `e66af8d9`；保留社区包注入的 Linux Computer
-  Use UI、GNOME Window Control 扩展、`ydotoold`/uinput 和持久化配置，不切换到官方客户端 +
-  独立 MCP。
-- Modal 只使用 `${XDG_CONFIG_HOME}/modal/modal.toml`，持久化 `.config/modal`；不再声明或迁移
-  旧的 `~/.modal.toml` 路径。
+- `llm-agents` 更新到 `e5e483bb`，实际已安装包为 Antigravity CLI 1.6.2、Antigravity Hub 2.43.0、DSH
+  0.3.0-rc.4、Grok 2.0.15、Grok Bot 1.15.0、Kimi Code 2.10.2、MiniMax Code 0.9.2、OpenCode
+  2.6.7、Orca 1.4.320、Pi 1.11.0 和 ZCode 4.2.1。旧的独立 Cursor
+  Agent 不再安装。已验证的包从 Numtide binary cache 取回并通过 `niks3.numtide.com-1`
+  签名验证，没有本地编译。
+- Magpie 更新到 0.1.7194。Firefox Nightly 保持 Nightly + Developer
+  Edition 双频道，分别为 164.0a1 和 163.0b7；只更新 Firefox 专用 flake 及其 nixpkgs，不更新系统 nixpkgs。
+- Bambu Studio 稳定版仍为 02.09.02.65，Doom core 仍为 `49213b43`，Feishu 仍为 8.4.23，Grok
+  Build 桌面版从 3.35.11 更新到 3.35.19，Roxy 仍为 4.1.6，Nutstore 仍为 6.4.3；这些来源已复核，没有强行制造无意义变更。
+- 更新 Godot master 到 `1d0a6fe9`、Warp 到 `576c20c7`、Emacs IGC 到 `6bcc6a15`，并将 `cua-driver`
+  更新到 0.84.1。IGC 源码已经包含 PGTK/NS 事件队列根标签和 Darwin `ffap` 修复，删除本地已过期的
+  `--replace-fail` 补丁，保留版本断言。
+- 社区 ChatGPT/Codex Desktop 的源码 pin 更新到 `e66af8d9`；保留社区包注入的 Linux Computer Use
+  UI、GNOME Window Control 扩展、`ydotoold`/uinput 和持久化配置，不切换到官方客户端 + 独立 MCP。
+- Modal 只使用 `${XDG_CONFIG_HOME}/modal/modal.toml`，持久化 `.config/modal`；不再声明或迁移旧的
+  `~/.modal.toml` 路径。
 
 基线 `just test` 通过。完成本轮变更后重新运行 `just test`、`just merge-audit`、`just host-diff`
 和 EVA 的受限构建；不执行 `switch`、`boot` 或重启。
 
 ### 2026-12-24：刷新 pkgs、Firefox、llm-agents 和 Magpie
 
-复核 `ryan/main` 时，`vr` 的基线 `de90799f` 已包含上游最新提交 `43ff25c7`，本轮仍没有新的
-上游提交，因此不创建空 merge commit。`justfile`、Darwin 路径以及 EVA/MUON 的启动、磁盘、网络和
-持久化配置没有变化；不执行 `switch`、`boot` 或重启。
+复核 `ryan/main` 时，`vr` 的基线 `de90799f` 已包含上游最新提交
+`43ff25c7`，本轮仍没有新的上游提交，因此不创建空 merge
+commit。`justfile`、Darwin 路径以及 EVA/MUON 的启动、磁盘、网络和持久化配置没有变化；不执行
+`switch`、`boot` 或重启。
 
-- `llm-agents` 更新到 `5f15717c`。实际安装的版本为 Antigravity CLI 1.6.3、Antigravity Hub 2.43.0、
-  DSH 0.3.0-rc.5、Grok 2.0.25、Grok Bot 1.15.0、Kimi Code 2.11.0、MiniMax Code 0.9.2、
-  OpenCode 2.6.7、Orca 1.4.321、Pi 1.11.0 和 ZCode 4.2.1。点名的 6 个包均从 Numtide binary
+- `llm-agents` 更新到 `5f15717c`。实际安装的版本为 Antigravity CLI 1.6.3、Antigravity Hub
+  2.43.0、DSH 0.3.0-rc.5、Grok 2.0.25、Grok Bot 1.15.0、Kimi Code 2.11.0、MiniMax Code
+  0.9.2、OpenCode 2.6.7、Orca 1.4.321、Pi 1.11.0 和 ZCode 4.2.1。点名的 6 个包均从 Numtide binary
   cache 获取，并通过 `niks3.numtide.com-1` 签名验证，没有本地编译。
-- Firefox Nightly flake 更新到 `15936cf0`，Nightly + Developer Edition 双频道仍为 164.0a1 和
-  163.0b7；其专用 nixpkgs 随 flake 更新，系统 nixpkgs 未更新。Doom core 没有新 revision，仍为
-  `49213b43`。
+- Firefox Nightly flake 更新到 `15936cf0`，Nightly + Developer
+  Edition 双频道仍为 164.0a1 和 163.0b7；其专用 nixpkgs 随 flake 更新，系统 nixpkgs 未更新。Doom
+  core 没有新 revision，仍为 `49213b43`。
 - Magpie 更新到 `0.1.7257`。Bambu Studio 没有新上游 release，仍为 `02.09.02.65`。
-- `pkgs/` 的 nvfetcher 来源更新了 Grok Build 3.36.4、Emacs IGC `0b0cbeac` 和社区
-  Codex Desktop `c5f581ef`；Bambu、Godot、Warp、Feishu、Roxy 和 Nutstore 的当前来源没有新版本。
+- `pkgs/` 的 nvfetcher 来源更新了 Grok Build 3.36.4、Emacs IGC `0b0cbeac` 和社区Codex Desktop
+  `c5f581ef`；Bambu、Godot、Warp、Feishu、Roxy 和 Nutstore 的当前来源没有新版本。
 
 基线 `just test` 已通过；完成本轮变更后重新运行 `just test`、`just merge-audit`、`just host-diff`
 和 EVA 的受限构建。
+
+### 2026-12-24 晚：合并 125673ae，核对桌面包与持久化
+
+合并提交 `cb778f13` 以 `476bd1b5` 为本地基线，吸收
+`43ff25c7..125673ae`。这次快进还包含此前未推送的 Modal、Colab、Grok 替换和桌面更新。
+
+- 按用户决定跟随
+  [#548](https://github.com/ryan4yin/nix-config/pull/548)：原生 mihomo 先匹配私有域名和手写规则，再直连 ModelScope、两个 HF 镜像及精确的
+  `cas-bridge.xethub.hf.co`，最后才匹配订阅和兜底规则。不是整个 Hugging
+  Face 直连。EVA 和 MUON 继续使用 Clash Verge。
+- 合入云账号隔离、GKE 上下文账号固定脚本和 PAM/JIT 指引，不修改本机云配置。上游没有 AI 主机、Darwin 或 Justfile 改动，推进 Darwin 审查标记。
+- 接受 NUR `04d8811f`。上游名为 `nixpkgs`
+  的锁节点属于代理包，在本地同名节点属于 daeuniverse，不能照搬。保留系统 nixpkgs
+  `c5553051`，单独更新 Firefox 的 nixpkgs。Nightly 构建号 `20261223212655`，Developer Edition
+  163.0b7，Linux 默认仍为 Nightly。
+- `llm-agents` 更新到 `ba4eb6dc`。相对本轮基线，11 个输出中只有 Antigravity
+  Hub 升到 2.43.1，全部通过 Numtide 签名校验。Magpie 独立更新到 0.1.7463。Doom core 仍为
+  `49213b43`，Bambu Studio 稳定版仍为 02.09.02.65，保留共享 Zink 设置。
+- Warp OSS 更新到 `8d8c6aaa`，社区桌面包更新到 `afd0c389`。内置和独立的 Computer
+  Use 后端均为 0.7.75。cua-driver 采用有 Linux 发布包的 0.85.0；Godot 使用新版 OpenXR loader
+  `b9f4d0e4`。
+- Grok Build 桌面版 3.36.4 仍走官方 AppImage，终端版走
+  `llm-agents.grok`。修复启动器经符号链接运行时退出 127 的问题。隔离启动验证窗口类和实际配置路径，EVA 和 MUON 将
+  `.config/Grok Build` 按应用自身的 `0700` 持久化。旧 Cursor 目录不再挂载，不复制或删除旧数据。
+
+`just test`、全平台 flake 求值、GKE 和 Warp 测试、mihomo 离线规则检查通过。EVA 和 MUON 以 8 jobs、8
+cores 构建，未激活。主机对比未发现启动、磁盘、交换空间或网络变动。Astra 离线，仅验证求值。
 
 ## 常见问题
 
