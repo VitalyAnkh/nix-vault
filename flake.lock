@@ -743,11 +743,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798180060,
-        "narHash": "sha256-OtM2dXgk2tbu6qqR0m82d74/EEIS1Q3qP66Wld9l88o=",
+        "lastModified": 1798181023,
+        "narHash": "sha256-uCf8KasVr6grVr4v/b/MxUERDjJETrHzt5PYz9WF84A=",
         "owner": "yetone",
         "repo": "magpie-releases",
-        "rev": "da5f3761dfa0e7ffda0b1347d03f5ba572c02034",
+        "rev": "ad407c8fb4f8b508c875755c935e2274e6d2ac7d",
         "type": "github"
       },
       "original": {

@@ -1690,6 +1690,23 @@ commit。`justfile`、Darwin 路径以及 EVA/MUON 的启动、磁盘、网络�
 `just test`、全平台 flake 求值、GKE 和 Warp 测试、mihomo 离线规则检查通过。EVA 和 MUON 以 8 jobs、8
 cores 构建，未激活。主机对比未发现启动、磁盘、交换空间或网络变动。Astra 离线，仅验证求值。
 
+### 2026-12-25：更新 Firefox、AI 工具、UU Remote 和本地包
+
+本轮以包含 Okular 持久化修复的 `48098cfe` 为基线。`ryan/main` 仍是已合入的
+`125673ae`，没有遗漏的 AI 主机、Darwin 或 Justfile 改动，不创建空合并。
+
+- Firefox 更新到 `51b44c2b`，只推进它自己的 nixpkgs。EVA 和 MUON 默认仍为 Nightly（构建号
+  `20261224190353`），保留 Developer Edition 163.0b7。Astra 的频道不变。
+- `llm-agents` 更新到 `5e4913b7`。11 个 Linux 输出均通过 Numtide 签名验证，只有 Antigravity CLI
+  1.6.4、Grok Bot 1.15.1 和 Orca 1.4.322 有变化。Grok 终端版仍取 `llm-agents.grok`
+  2.0.25，桌面版仍取官方 AppImage 3.36.4。独立的 Magpie 更新到 0.1.7582。
+- 复核 12 项 nvfetcher 来源，Bambu Studio 稳定版仍为 02.09.02.65，保留共享 Zink 封装。Doom core 仍为
+  `49213b43`。手动固定的 Computer Use
+  Linux 更新到 0.7.76，cua-driver 更新到 0.86.0，不替换社区桌面客户端内置的后端。仅 Darwin 的 JetBrains
+  Toolbox 升到 3.10.2.90612。
+- 按用户决定将 UU
+  Remote 从 0.2.85 升到 0.2.87，包含 Wayland 快捷键和分辨率跟随修复。该版本没有二进制替代，使用签名缓存中的 FFmpeg 构建，851 项测试通过、17 项忽略。EVA 仍启用服务，MUON 仍只安装，不重启运行中的服务。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
