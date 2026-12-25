@@ -22,10 +22,10 @@ else
     finalAttrs: _: {
       # Keep this on the newest release listed by
       # https://data.services.jetbrains.com/products/releases?code=TBA&latest=true&type=release.
-      version = "3.10.1.90348";
+      version = "3.10.2.90612";
       src = fetchurl {
         url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${finalAttrs.version}-arm64.dmg";
-        hash = "sha256-0GJIeZRBCz6CKzhUpYblRhZv346CsK2yfZ7vHAzxYQA=";
+        hash = "sha256-DXKn/0+xBV2n5E4PBUC48x/V4Gx6ltk6T5Gh+83czUM=";
       };
     }
   )
