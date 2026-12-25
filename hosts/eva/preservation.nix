@@ -10,6 +10,13 @@
 }:
 let
   inherit (myvars) username;
+  # KConfig replaces files atomically. Keep the link target writable from first launch.
+  okularConfig = name: {
+    file = ".config/${name}";
+    how = "symlink";
+    createLinkTarget = true;
+    mode = "0600";
+  };
 in
 {
   imports = [
@@ -617,6 +624,8 @@ in
           file = ".config/zoom.conf";
           how = "symlink";
         }
+        (okularConfig "okularrc") # Recent Files
+        (okularConfig "okularpartrc")
         {
           file = ".claude.json";
           how = "bindmount";
