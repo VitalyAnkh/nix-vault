@@ -54,6 +54,7 @@ buildEnv {
       desktopName = "Telegram";
       comment = "New era of messaging";
       tryExec = "${exePath}";
+      # Nixpak exports no D-Bus activation service. GNOME must use Exec on cold starts.
       exec = "${exePath} -- %u";
       icon = appId;
       startupNotify = true;
@@ -88,7 +89,6 @@ buildEnv {
       };
       extraConfig = {
         X-Flatpak = appId;
-        DBusActivatable = "true";
         SingleMainWindow = "true";
         X-GNOME-UsesNotifications = "true";
         X-GNOME-SingleWindow = "true";

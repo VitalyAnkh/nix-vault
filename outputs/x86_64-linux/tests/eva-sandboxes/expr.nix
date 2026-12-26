@@ -18,6 +18,12 @@ let
   firefox = pkgs.nixpaks.firefox.config;
   qq = load "qq";
   telegram = load "telegram-desktop";
+  # Inspect the desktop item without realising the sandbox or starting a GUI.
+  telegramEntry = pkgs.callPackage ../../../../hardening/nixpaks/telegram-desktop.nix {
+    inherit mkNixPak;
+    makeDesktopItem = lib.id;
+    buildEnv = args: lib.findFirst (p: p ? desktopName) null args.paths;
+  };
   hasFido = app: lib.elem "/dev/fido-hidraw" app.bubblewrap.bind.dev;
   usesFidoWrapper = app: lib.getName app.bubblewrap.package == "bwrap";
   roStrings = app: builtins.filter builtins.isString (lib.flatten app.bubblewrap.bind.ro);
@@ -39,6 +45,10 @@ in
   # X11 socket bind is not hidden by a tmpfs. The other apps stay Wayland-only.
   qqX11 = qq.bubblewrap.sockets.x11 && !lib.elem "/tmp" qq.bubblewrap.tmpfs;
   telegramWaylandOnly = !telegram.bubblewrap.sockets.x11 && lib.elem "/tmp" telegram.bubblewrap.tmpfs;
+  telegramMenuLaunchesSandbox =
+    !(telegramEntry.dbusActivatable or false)
+    && (telegramEntry.extraConfig.DBusActivatable or "false") == "false"
+    && telegramEntry.exec == "${lib.getExe telegram.script} -- %u";
   firefoxWaylandOnly = !firefox.bubblewrap.sockets.x11 && lib.elem "/tmp" firefox.bubblewrap.tmpfs;
   firefoxRunsNightlyPackage =
     "${firefox.app.package}/${firefox.app.binPath}"
