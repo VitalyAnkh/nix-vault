@@ -1707,6 +1707,23 @@ cores 构建，未激活。主机对比未发现启动、磁盘、交换空间�
 - 按用户决定将 UU
   Remote 从 0.2.85 升到 0.2.87，包含 Wayland 快捷键和分辨率跟随修复。该版本没有二进制替代，使用签名缓存中的 FFmpeg 构建，851 项测试通过、17 项忽略。EVA 仍启用服务，MUON 仍只安装，不重启运行中的服务。
 
+### 2026-12-26：修复 Telegram 桌面启动，更新本地包和独立输入
+
+基线 `816d9fc6` 已包含 `ryan/main` 的
+`125673ae`。AI 主机、Darwin 和 Justfile 没有新的改动，不创建空合并，不移动 `darwin.reviewed`。
+
+- 本地 Nixpak 的 Telegram 启动项声明了 D-Bus 激活，却没有为沙箱导出激活服务。移除该声明，让 GNOME 执行原有的沙箱命令，保留链接处理、自动启动和退出动作。补充启动项回归测试；在独立的 D-Bus 和 Wayland 会话验证冷启动及再次启动时唤起同一实例。
+- 复核 12 项 nvfetcher 来源，更新 Warp 到 `1ee63fe1`、社区版 Codex Desktop 到
+  `55f34518`。独立 Computer Use Linux 升到 0.7.77，不替换客户端内置的 0.7.76。Bambu
+  Studio 稳定版仍为 02.09.02.65，保留共享 Zink 封装；Doom core 仍为 `49213b43`。
+- Firefox 更新到 `4fe09a23`，只推进它自己的 nixpkgs。EVA 和 MUON 默认仍为 Nightly（构建号
+  `20261225213827`），保留 Developer Edition 163.0b7。Astra 的频道不变。
+- `llm-agents` 更新到 `4c635b06`，11 个 Linux 输出均通过 Numtide 签名验证。只有 Orca 1.4.323 和 Pi
+  1.12.0 的输出发生变化。Grok CLI 仍取 `llm-agents.grok` 2.0.25，桌面版仍取官方 AppImage
+  3.36.4。独立的 Magpie 升到 0.1.7742。
+- UU
+  Remote 升到 0.2.88，包含控制端多组端口转发、Portal 和键盘连发改进。864 项测试通过、17 项忽略。EVA 仍启用服务，MUON 仍只安装，不重启现有服务。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
