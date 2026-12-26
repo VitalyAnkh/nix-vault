@@ -1718,9 +1718,9 @@ cores 构建，未激活。主机对比未发现启动、磁盘、交换空间�
   Studio 稳定版仍为 02.09.02.65，保留共享 Zink 封装；Doom core 仍为 `49213b43`。
 - Firefox 更新到 `4fe09a23`，只推进它自己的 nixpkgs。EVA 和 MUON 默认仍为 Nightly（构建号
   `20261225213827`），保留 Developer Edition 163.0b7。Astra 的频道不变。
-- `llm-agents` 更新到 `4c635b06`，11 个 Linux 输出均通过 Numtide 签名验证。只有 Orca 1.4.323 和 Pi
+- `llm-agents` 更新到 `45e671b5`，11 个 Linux 输出均通过 Numtide 签名验证。只有 Orca 1.4.323 和 Pi
   1.12.0 的输出发生变化。Grok CLI 仍取 `llm-agents.grok` 2.0.25，桌面版仍取官方 AppImage
-  3.36.4。独立的 Magpie 升到 0.1.7742。
+  3.36.4。独立的 Magpie 升到 0.1.7746。
 - UU
   Remote 升到 0.2.88，包含控制端多组端口转发、Portal 和键盘连发改进。864 项测试通过、17 项忽略。EVA 仍启用服务，MUON 仍只安装，不重启现有服务。
 
