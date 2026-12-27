@@ -1724,6 +1724,28 @@ cores 构建，未激活。主机对比未发现启动、磁盘、交换空间�
 - UU
   Remote 升到 0.2.88，包含控制端多组端口转发、Portal 和键盘连发改进。864 项测试通过、17 项忽略。EVA 仍启用服务，MUON 仍只安装，不重启现有服务。
 
+### 2026-12-27：更新 Emacs IGC、桌面工具和独立输入
+
+基线 `b94ca545` 已包含 `ryan/main` 的
+`125673ae`，没有新的 AI 主机、Darwin 或 Justfile 改动。不创建空合并，不移动 `darwin.reviewed`。
+
+- 复核 12 项 nvfetcher 来源。Emacs IGC 更新到 `b290fa8f`，仍为 32.0.50。社区版 Codex Desktop 更新到
+  `52c01e85`，内置和独立 Computer Use
+  Linux 均为 0.7.77。cua-driver 升到 0.87.0；上游 #10539 移除了独立的
+  `cua-cursor-theme`，打包时不再安装。Doom core 仍为 `49213b43`，Bambu
+  Studio 稳定版仍为 02.09.02.65，保留共享 Zink 封装。
+- Firefox 更新到 `1194b20d`。EVA 和 MUON 默认仍为 Nightly（构建号 `20261226210855`），保留 Developer
+  Edition 163.0b7。Astra 频道和系统 nixpkgs 不变。
+- `llm-agents` 更新到
+  `75f416d8`。11 个 Linux 输出均通过 Numtide 签名验证，只有 DSH 从 0.3.0-rc.5 升到 0.4.0-rc.1。Grok
+  CLI 仍用 `llm-agents.grok` 2.0.25，Grok Build 桌面版仍用官方 AppImage
+  3.36.4。独立的 Magpie 升到 0.1.7841。
+- UU
+  Remote 升到 0.2.89，控制端新增快捷键例外配置界面，支持会话中重载。871 项测试通过、17 项忽略。EVA 仍启用服务，MUON 仍只安装。
+
+Emacs 上游新增的 `igc-tests-finalization-2`
+在新旧构建上均未在首次回收时触发终结器。新版 IGC 默认测试通过 11/12。改在独立线程创建弱引用值、线程退出后再回收，旧版读取终结器时中止，新版连续 32 次正确返回已用终结器并在下一次回收时清除条目。保留上游修复，不改测试或关闭 IGC。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
