@@ -16,13 +16,13 @@
   };
   source-codex-desktop-linux = {
     pname = "source-codex-desktop-linux";
-    version = "55f3451864da421a08bccb736bee35dbe737391b";
+    version = "52c01e85ed062a1faa7a0a232a64f3baebf09263";
     src = fetchFromGitHub {
       owner = "ilysenko";
       repo = "codex-desktop-linux";
-      rev = "55f3451864da421a08bccb736bee35dbe737391b";
+      rev = "52c01e85ed062a1faa7a0a232a64f3baebf09263";
       fetchSubmodules = false;
-      sha256 = "sha256-t8yncktZTK5d8H2t/wm5r/8CjfcLxYBpnFonwky4NVc=";
+      sha256 = "sha256-HTv3qlC14KZzIP5OMMg2aeO2p/RlO6wMlR9X4DaCDRE=";
     };
   };
   source-emacs-lsp-booster = {
@@ -44,13 +44,13 @@
   };
   source-emacs-master-igc = {
     pname = "source-emacs-master-igc";
-    version = "0b0cbeac7622624b3fb81bf23fd3c15889b3495e";
+    version = "b290fa8fcb828c520b2d7dd4b963e4b00131b416";
     src = fetchFromGitHub {
       owner = "emacs-mirror";
       repo = "emacs";
-      rev = "0b0cbeac7622624b3fb81bf23fd3c15889b3495e";
+      rev = "b290fa8fcb828c520b2d7dd4b963e4b00131b416";
       fetchSubmodules = false;
-      sha256 = "sha256-JIDbZ0+9Qb4D6fAi73NO5mRY5mFRupfSm4xyOAjGP5g=";
+      sha256 = "sha256-5zkogpXPIU1Tnp1/wqw8hYQiR3jPzfCqQryYaoS2tSY=";
     };
   };
   source-feishu = {
