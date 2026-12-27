@@ -9,12 +9,12 @@
   libxtst,
 }:
 let
-  version = "0.86.0";
+  version = "0.87.0";
 
   # Prebuilt release binary; the crate is not packaged in nixpkgs.
   asset = {
     url = "https://github.com/trycua/cua/releases/download/cua-driver-rs-v${version}/cua-driver-rs-${version}-linux-x86_64-binary.tar.gz";
-    hash = "sha256-B7Sek8GwX59NYPUO0l4B8Kjvk+z/tl8lWXAHXDJ3r/8=";
+    hash = "sha256-gCBtWkVz+fjtAz3K21ss6zX8C3S/0wdHVvYJtci+0TE=";
   };
 in
 stdenv.mkDerivation {
@@ -39,7 +39,6 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
     install -Dm755 cua-driver $out/bin/cua-driver
-    install -Dm755 cua-cursor-theme $out/lib/cua-driver/cua-cursor-theme
     install -Dm755 libcua_driver_sdk.so $out/lib/cua-driver/libcua_driver_sdk.so
     install -Dm755 cua_driver_node_runtime.node $out/lib/cua-driver/cua_driver_node_runtime.node
     install -Dm644 cua_driver_abi.h $out/include/cua-driver/cua_driver_abi.h
