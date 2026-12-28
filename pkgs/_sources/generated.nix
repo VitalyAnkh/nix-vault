@@ -63,29 +63,29 @@
   };
   source-godot-master = {
     pname = "source-godot-master";
-    version = "1d0a6fe97e8e19781f4915dafa6f745f795ce73e";
+    version = "b729a56c899680fdc5093270d727c5c8f31479a9";
     src = fetchFromGitHub {
       owner = "godotengine";
       repo = "godot";
-      rev = "1d0a6fe97e8e19781f4915dafa6f745f795ce73e";
+      rev = "b729a56c899680fdc5093270d727c5c8f31479a9";
       fetchSubmodules = false;
-      sha256 = "sha256-hQgy0uHm4hjS3ovtbJRY+B/FLoWrbYF3p4YoNEDKWh0=";
+      sha256 = "sha256-Vw0CreYvpdWyay3hvFOrvJpf4n2+QHrhaD6gNxAdytU=";
     };
   };
   source-grok-build-aarch64-linux = {
     pname = "source-grok-build-aarch64-linux";
-    version = "5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/arm64/Cursor-3.36.4-aarch64";
+    version = "5c09263f429eb7cf507fe340eafd085d06af34b3/linux/arm64/Cursor-3.36.17-aarch64";
     src = fetchurl {
-      url = "https://downloads.cursor.com/production/5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/arm64/Cursor-3.36.4-aarch64.AppImage";
-      sha256 = "sha256-PqF1SstGjJ3r+ZtyFYsS2IFzJqwKC34u32mEujn+rkI=";
+      url = "https://downloads.cursor.com/production/5c09263f429eb7cf507fe340eafd085d06af34b3/linux/arm64/Cursor-3.36.17-aarch64.AppImage";
+      sha256 = "sha256-r4eWn2Rp2/jvJXIpywWj9MxyrsU+vdMhBPsxj5lA1Gg=";
     };
   };
   source-grok-build-x86_64-linux = {
     pname = "source-grok-build-x86_64-linux";
-    version = "5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/x64/Cursor-3.36.4-x86_64";
+    version = "5c09263f429eb7cf507fe340eafd085d06af34b3/linux/x64/Cursor-3.36.17-x86_64";
     src = fetchurl {
-      url = "https://downloads.cursor.com/production/5bc9968f8fd296fb222e9752a5194c9ae05aa76c/linux/x64/Cursor-3.36.4-x86_64.AppImage";
-      sha256 = "sha256-zdMbKsaQMf1i9I07PgtzmyN8Ya2bbEgo8qkTakJa2dg=";
+      url = "https://downloads.cursor.com/production/5c09263f429eb7cf507fe340eafd085d06af34b3/linux/x64/Cursor-3.36.17-x86_64.AppImage";
+      sha256 = "sha256-vkliWqt3oQG5TXYoQagaabMc9HmRXxdwOQbcGenzkFg=";
     };
   };
   source-nutstore-client = {
@@ -114,13 +114,13 @@
   };
   source-warp-terminal = {
     pname = "source-warp-terminal";
-    version = "1ee63fe1878495b0a28875e95e1531d5cbb349a5";
+    version = "7df5de9aeb6a5c78db9f4f8211f11eed93469bc6";
     src = fetchFromGitHub {
       owner = "warpdotdev";
       repo = "Warp";
-      rev = "1ee63fe1878495b0a28875e95e1531d5cbb349a5";
+      rev = "7df5de9aeb6a5c78db9f4f8211f11eed93469bc6";
       fetchSubmodules = false;
-      sha256 = "sha256-tPecFBSlvpTfMpDas8pq+vInCGeGhMkBEPIikEgR2jo=";
+      sha256 = "sha256-vUaceAX0iT+DbYOoWHrjkEy/bSLdZgQ5P6njWMfo9I0=";
     };
   };
 }
