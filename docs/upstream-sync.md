@@ -1766,6 +1766,21 @@ Emacs 上游新增的 `igc-tests-finalization-2`
   Verge 包和模块、GNOME 截图后备程序。复用现有 26.11 输入的包和模块，不切换 EVA、MUON 的代理后端，保留 TUN、桌面自启和 NetworkManager。腾讯已下架 QQ
   3.2.35，沙箱版暂用 3.2.36 的源信息（nixpkgs #604027），上游追平后直接返回原包。
 
+本轮同时复核 12 项 nvfetcher 来源、手动固定的包和独立输入：
+
+- Godot 更新到 `b729a56c`。nixpkgs 已提供 1.1.65 的 OpenXR loader，包含 Godot 需要的
+  `XR_EXT_spatial_container`，移除额外的主分支固定。Warp 更新到
+  `7df5de9a`，保留本地快捷键补丁。Linux 两种架构的 JetBrains
+  Toolbox 跟进 3.10.2.90612，nixpkgs 追平后用原包。
+- Bambu Studio 稳定版仍为 02.09.02.65，保留共享 Zink 封装。Doom core 仍为
+  `49213b43`，保留子模块和本地补丁。Firefox 更新到 `4e0c2ba3`。EVA 和 MUON 默认用 Nightly
+  164.0a1（构建号 `20261227215031`），保留 Developer Edition 163.0b7。Astra 频道不变。
+- `llm-agents` 更新到 `62d69db4`。11 个 Linux 输出均通过 Numtide 签名验证，其中 Grok
+  CLI、Kimi、MiniMax Code 和 Orca 分别升至 2.0.30、2.11.1、0.9.3 和 1.4.325。Grok
+  Build 桌面版单独更新官方 AppImage 到 3.36.17；独立的 Magpie 升至 0.1.7929。
+- UU Remote 升至 0.2.93，含 `3f137d9c`
+  的关机指令解析修复。账号模式下可从设备列表发起远程重启或关机，无需进入远控桌面，权限仍由 polkit 决定。884 项测试通过、18 项忽略。EVA 仍启用服务，MUON 仍只安装，未重启服务。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
