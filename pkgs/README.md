@@ -131,14 +131,13 @@ rm -f ~/.local/share/nvfetcher/.shake.lock
 
 下列包不经过 nvfetcher，版本和哈希直接写在包文件中，更新时手动改到最新版：
 
-| 文件                               | 最新版本的来源                                                                                                      | 要更新的内容                                                                                                                                         |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `zed-editor/zed-editor-bin.nix`    | [Zed 最新稳定版](https://github.com/zed-industries/zed/releases/latest)                                             | `version`，aarch64 和 x86_64 两个 DMG 的哈希                                                                                                         |
-| `android-studio-tools/package.nix` | [仓库索引](https://dl.google.com/android/repository/repository2-3.xml)中最新的 cmdline-tools 构建号                 | `version`，`mac_arm64` 和 `mac_x86_64` 两个归档的哈希                                                                                                |
-| `computer-use-linux/package.nix`   | [最新 release](https://github.com/agent-sh/computer-use-linux/releases/latest)                                      | `version`，x86_64 和 aarch64 两个文件的哈希                                                                                                          |
-| `cua-driver/package.nix`           | [trycua/cua](https://github.com/trycua/cua/releases) 中最新的 `cua-driver-rs-v*`                                    | `version` 与哈希                                                                                                                                     |
-| `jetbrains-toolbox/package.nix`    | [JetBrains 的最新 release](https://data.services.jetbrains.com/products/releases?code=TBA&latest=true&type=release) | Darwin 的 `version` 与 `macM1` DMG 的哈希（`checksumLink` 给出 SHA-256）；Linux 沿用 nixpkgs 的版本和哈希，只把下载地址换成 `download.jetbrains.com` |
-| `godot/package.nix`                | [OpenXR-SDK-Source](https://github.com/KhronosGroup/OpenXR-SDK-Source) 的 `main`                                    | OpenXR loader 的 `rev`、`hash` 和 `version` 中的日期；Godot 本身由 nvfetcher 更新                                                                    |
+| 文件                               | 最新版本的来源                                                                                                      | 要更新的内容                                                                                         |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `zed-editor/zed-editor-bin.nix`    | [Zed 最新稳定版](https://github.com/zed-industries/zed/releases/latest)                                             | `version`，aarch64 和 x86_64 两个 DMG 的哈希                                                         |
+| `android-studio-tools/package.nix` | [仓库索引](https://dl.google.com/android/repository/repository2-3.xml)中最新的 cmdline-tools 构建号                 | `version`，`mac_arm64` 和 `mac_x86_64` 两个归档的哈希                                                |
+| `computer-use-linux/package.nix`   | [最新 release](https://github.com/agent-sh/computer-use-linux/releases/latest)                                      | `version`，x86_64 和 aarch64 两个文件的哈希                                                          |
+| `cua-driver/package.nix`           | [trycua/cua](https://github.com/trycua/cua/releases) 中最新的 `cua-driver-rs-v*`                                    | `version` 与哈希                                                                                     |
+| `jetbrains-toolbox/package.nix`    | [JetBrains 的最新 release](https://data.services.jetbrains.com/products/releases?code=TBA&latest=true&type=release) | 共用 `version`；Darwin 用 `macM1` DMG 的 SHA-256，Linux 用两种架构的解包哈希。nixpkgs 追平后回到原包 |
 
 `codex-desktop` 的后端版本直接读取源码中的 `Cargo.toml`，不需要手动维护。
 
@@ -154,10 +153,9 @@ rm -f ~/.local/share/nvfetcher/.shake.lock
   nix hash convert --hash-algo sha256 --to sri <十六进制>
   ```
 
-- `fetchzip` 解包后的哈希（Android）：`nix store prefetch-file --unpack --json <url>` 输出中的
-  `hash`。
-- `fetchFromGitHub`（OpenXR）：`nix flake prefetch --json github:<owner>/<repo>/<rev>` 输出中的
-  `hash`。
+- `fetchzip`
+  解包后的哈希（Android、Linux 版 Toolbox）：`nix store prefetch-file --unpack --json <url>`
+  输出中的 `hash`。
 
 GitHub 对单个连接的 release 下载可能很慢。可以多连接分段下载，再把文件加入 store，`fetchurl`
 会直接使用它（文件名必须与 `fetchurl` 的 `name` 相同，默认是 URL 的最后一段）：

@@ -1,31 +1,39 @@
 {
+  lib,
   stdenv,
+  buildFHSEnv,
   fetchurl,
   fetchzip,
   jetbrains-toolbox,
 }:
 let
-  # nixpkgs downloads from download-cdn.jetbrains.com, which answers 404 from
-  # some regions; download.jetbrains.com redirects to the regional CDN.
-  regionalUrl =
-    builtins.replaceStrings
-      [ "https://download-cdn.jetbrains.com/" ]
-      [ "https://download.jetbrains.com/" ];
+  version = "3.10.2.90612";
+  base = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}";
 in
-if !stdenv.hostPlatform.isDarwin then
-  # Same archive and hash as nixpkgs, so the package keeps nixpkgs' store paths.
-  jetbrains-toolbox.override {
-    fetchzip = args: fetchzip (args // { url = regionalUrl args.url; });
+if lib.versionAtLeast jetbrains-toolbox.version version then
+  jetbrains-toolbox
+else if stdenv.hostPlatform.isDarwin then
+  jetbrains-toolbox.overrideAttrs {
+    inherit version;
+    src = fetchurl {
+      url = "${base}-arm64.dmg";
+      hash = "sha256-DXKn/0+xBV2n5E4PBUC48x/V4Gx6ltk6T5Gh+83czUM=";
+    };
   }
 else
-  jetbrains-toolbox.overrideAttrs (
-    finalAttrs: _: {
-      # Keep this on the newest release listed by
-      # https://data.services.jetbrains.com/products/releases?code=TBA&latest=true&type=release.
-      version = "3.10.2.90612";
-      src = fetchurl {
-        url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${finalAttrs.version}-arm64.dmg";
-        hash = "sha256-DXKn/0+xBV2n5E4PBUC48x/V4Gx6ltk6T5Gh+83czUM=";
+  # The Linux FHS wrapper embeds src in both runScript and the desktop entry.
+  # Override its inputs before construction rather than just its final attrs.
+  jetbrains-toolbox.override {
+    buildFHSEnv = args: buildFHSEnv (args // { inherit version; });
+    fetchzip =
+      _:
+      fetchzip {
+        url = "${base}${lib.optionalString stdenv.hostPlatform.isAarch64 "-arm64"}.tar.gz";
+        hash =
+          {
+            x86_64-linux = "sha256-dBfE4k9XuiuNa7+drXvSehuU/svvffYV0qFyhWXNByM=";
+            aarch64-linux = "sha256-K3CrBis2L1sf13966RB2WuGqlfp5svHXnAZeaNqyIAg=";
+          }
+          .${stdenv.hostPlatform.system};
       };
-    }
-  )
+  }
