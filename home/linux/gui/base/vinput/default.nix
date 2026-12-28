@@ -38,7 +38,7 @@ in
       };
       Service = {
         Type = "dbus";
-        BusName = "org.fcitx.Vinput";
+        BusName = "org.vinput.Daemon";
         ExecStart = "${vinput}/bin/vinput-daemon";
         Restart = "on-failure";
         RestartSec = 3;

@@ -1,6 +1,6 @@
 {
   enablesLocalAsr = true;
   enablesLitePackage = false;
-  hasVinputDaemon = true;
+  daemonBusName = "org.vinput.Daemon";
   usesCustomRime = true;
 }

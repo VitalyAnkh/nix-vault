@@ -448,7 +448,7 @@ emacs-reload:
 #
 # =================================================
 
-# Start the dsh web UI without opening a browser, proxied via mihomo's mixed port.
+# Start the dsh web UI without opening a browser, using the local mixed proxy port.
 # `just dsh-web lan` listens on this host's static IP from vars/networking.nix (plain HTTP);
 # `just dsh-web tailnet` listens on its Tailscale IPv4 address instead.
 [group('agents')]
@@ -462,35 +462,13 @@ dsh-web listen="local":
     "tailnet" => [--host (^tailscale ip -4 | lines | first)]
     _ => []
   }
-  # no_proxy keeps local endpoints out of the proxy; the proxy is here for fake-ip.
-  # dsh's web fetch refuses a DNS answer it does not call public and fake-ip answers
-  # with 198.18.0.0/15, so a proxied hop makes mihomo resolve the origin instead.
-  # That makes mihomo a dependency of every Node fetch the harness makes, so it has
-  # to stop at the LAN: without no_proxy the llama-swap endpoint (aquamarine,
-  # 192.168.5.101) goes through it too. Node reads only lowercase `no_proxy` and
-  # matches exact hosts, not CIDR; curl and Go do honor CIDR.
-  #
-  # Local: the fake-ip reason above is stale. dsh 0.2.1-rc.2 dropped the
-  # public-address check (upgrade guide web-fetch-private-destinations), so a
-  # fetch behind a TUN proxy works as is. The variables still matter because dsh
-  # takes its proxy only from them, never from the macOS or GNOME system proxy:
-  # eva's proxy is a TUN and needs none, but astra's is a system proxy, so
-  # without them dsh reaches only sites that need no proxy. Both listen on 7911,
-  # not on mihomo's (and Clash Verge's) 7897, which only muon still uses; an
-  # unreachable proxy fails every request dsh makes, model API calls included.
-  # no_proxy keeps the caller's own entries instead of replacing them, and drops
-  # Ryan's LAN hosts.
-  let proxy = "http://127.0.0.1:7911"
-  let no_proxy = (
-    [$env.no_proxy? $env.NO_PROXY? "localhost,127.0.0.1,::1,[::1],10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"]
-    | compact --empty | str join "," | split row "," | uniq | str join ","
-  )
-  with-env {
-    HTTPS_PROXY: $proxy
-    HTTP_PROXY: $proxy
-    no_proxy: $no_proxy
-    NO_PROXY: $no_proxy
-  } { ^dsh --profile web --no-open ...$host_args }
+  # dsh reads proxy variables, not the desktop proxy. Capture both spellings
+  # before Nushell folds case, and pass them through just as escaped data.
+  let proxy = if $nu.os-info.name == "macos" { "http://127.0.0.1:7911" } else { "http://127.0.0.1:7897" }
+  let defaults = "localhost,127.0.0.1,::1,[::1],10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+  let inherited = ("{{encode_uri_component(env_var_or_default("no_proxy", "") + "," + env_var_or_default("NO_PROXY", ""))}}" | url decode)
+  let bypass = ($"($defaults),($inherited)" | split row ',' | str trim | where { |host| $host != '' } | uniq | str join ',')
+  ^env $"HTTPS_PROXY=($proxy)" $"HTTP_PROXY=($proxy)" $"no_proxy=($bypass)" $"NO_PROXY=($bypass)" dsh --profile web --no-open ...$host_args
 
 # Render the mihomo config from this repo and validate it with the live core.
 [linux]

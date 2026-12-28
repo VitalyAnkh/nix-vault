@@ -1,5 +1,6 @@
 {
   nixpkgs,
+  pkgs-stable,
   mylib,
   crane,
   rust-overlay,
@@ -25,6 +26,7 @@
           // {
             inherit
               nixpkgs
+              pkgs-stable
               crane
               rust-overlay
               ;

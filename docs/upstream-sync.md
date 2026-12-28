@@ -1096,7 +1096,7 @@ Code。合并审计的差异均为本文所列的取舍和依赖更新。更广�
 | `secrets/README.md`                                                                                                                                 | b    | 私有 secrets 仓库仍用 `secrets.nix`；上游 01d2e764 把它的私有仓库改为 `agenix-rules.nix`，并去掉了规则键的 `./` 前缀                                                                     |
 | `home/base/tui/tuios/config.toml`                                                                                                                   | b    | leader 键为 Ctrl+Z                                                                                                                                                                       |
 | `justfile` 的 `clean`                                                                                                                               | b    | 保留 `--older-than 7d`，不像上游 59f194f0 那样清除全部历史 generation                                                                                                                    |
-| `justfile` 的 `dsh-web`                                                                                                                             | b    | 代理用 eva、astra 的 7911，不用上游的 7897（muon 的 Clash Verge 仍在 7897，muon 上 dsh 的请求都会失败）；`no_proxy` 合并已有条目，去掉 Ryan 局域网的地址                                 |
+| `justfile` 的 `dsh-web`                                                                                                                             | b    | EVA、MUON 用 7897，Astra 保留 7911；合并已有的 `no_proxy` 和 `NO_PROXY`，不带入 Ryan 局域网的地址                                                                                        |
 | `home/darwin/ssh.nix`                                                                                                                               | c    | 上游 b44d2770 改用系统级 SSH 配置并删除此文件；独立 HM 输出 `vitalyr@aarch64-darwin` 不经过 nix-darwin，主机别名只能来自这里；不采用 359c05c7 的 ssh-agent（见 2026-11-29 合并）         |
 | `home/darwin/default.nix`                                                                                                                           | b    | Home Manager 26.05 在 Darwin 上默认 `programs.man.package = null`，因此关闭 man 缓存                                                                                                     |
 | `home/darwin/proxy`                                                                                                                                 | b    | 加了启用开关；proxychains 的链接指向 `repoRoot` 下的仓库，而不是上游的 `~/nix-config`                                                                                                    |
@@ -1745,6 +1745,26 @@ cores 构建，未激活。主机对比未发现启动、磁盘、交换空间�
 
 Emacs 上游新增的 `igc-tests-finalization-2`
 在新旧构建上均未在首次回收时触发终结器。新版 IGC 默认测试通过 11/12。改在独立线程创建弱引用值、线程退出后再回收，旧版读取终结器时中止，新版连续 32 次正确返回已用终结器并在下一次回收时清除条目。保留上游修复，不改测试或关闭 IGC。
+
+### 2026-12-29：合并桌面模块与构建策略
+
+从 `99c8ff58` 合并 `ryan/main` 的 `125673ae..5d55f426`。本轮没有 Darwin 专属路径变更。
+
+- `55298b4a`、`8fcc4044` 保留在上游 AI 主机。其 32 GiB 内存和 24
+  GiB 显存对应的限制不直接套到 EVA：本机约 60 GiB 可用物理内存、64 GiB swap、16
+  GiB 显存，已启用显存保存，`/tmp` 与 `/var/tmp`
+  都在 Btrfs 上。不改启动参数或 nix-daemon 内存上限，验证仍用 8 jobs、8 cores。
+- `e70fabc3` 合到小写
+  `justfile`。在 Nushell 折叠大小写前读取两种代理例外变量并去重。EVA 实测只有 7897 可用，Linux 跟随上游，Astra 保留 7911。按
+  `8ae08113` 移除 Youko 的 USTC 反代，保留本机直连缓存和验签。按 `5d55f426`
+  更新 gcloud 的浏览器登录指引。
+- 按输入依赖关系同步上游锁，保留可独立更新的 `llm-agents` URL，具体修订只锁在
+  `flake.lock`。Linux 的 Ghostty 使用 Home Manager 默认包，Darwin 继续用 Homebrew。改用 Home
+  Manager 的 tuios 模块，配置仍可写。Vinput 3 切换到
+  `org.vinput.Daemon`，不替换本地输入法。显式关闭 Nixpak 新增的系统总线代理。
+- 新 unstable 移除了 Clash
+  Verge 包和模块、GNOME 截图后备程序。复用现有 26.11 输入的包和模块，不切换 EVA、MUON 的代理后端，保留 TUN、桌面自启和 NetworkManager。腾讯已下架 QQ
+  3.2.35，沙箱版暂用 3.2.36 的源信息（nixpkgs #604027），上游追平后直接返回原包。
 
 ## 常见问题
 

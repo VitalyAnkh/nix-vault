@@ -1,6 +1,6 @@
 {
   lib,
-  gnome-screenshot,
+  pkgs-stable,
   python3,
   runCommand,
   wl-clipboard,
@@ -8,6 +8,8 @@
 }:
 
 let
+  # Unstable dropped the native fallback used for area and window captures.
+  inherit (pkgs-stable) gnome-screenshot;
   python = python3.withPackages (ps: [ ps.dbus-next ]);
   wrapper = writeShellApplication {
     name = "gnome-screenshot";

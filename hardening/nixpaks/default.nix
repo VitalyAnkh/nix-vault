@@ -43,7 +43,9 @@ in
   nixpkgs.overlays = [
     (_: super: {
       nixpaks = {
-        qq = wrapper pkgs-master ./qq.nix;
+        qq = pkgs-master.callPackage ./qq.nix (
+          callArgs // { qq = pkgs-master.callPackage ../../pkgs/qq/lib.nix { }; }
+        );
         telegram-desktop = wrapper super ./telegram-desktop.nix;
         firefox = super.callPackage ./firefox.nix (
           callArgs // { firefox = firefox.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin; }

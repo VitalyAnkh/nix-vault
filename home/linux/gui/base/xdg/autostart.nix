@@ -6,7 +6,7 @@
 }:
 let
   # osConfig is null in standalone Home Manager configurations.
-  clashVerge = osConfig.programs.clash-verge or { enable = false; };
+  clashVerge = osConfig.vr.proxy.clashVerge or { enable = false; };
 in
 {
   # XDG autostart entries. All of them are globally ordered after the

@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs-stable,
   ...
 }:
 # TUN proxy for eva and muon.
@@ -30,8 +31,20 @@
 # (see home/base/tui/ssh.nix).
 let
   cfg = config.vr.proxy;
+  # Unstable removed both the package and programs.clash-verge. Reuse the
+  # 26.11 module under our own namespace, including its service restrictions,
+  # TUN wrapper and firewall assertion, until these hosts migrate to mihomo.
+  verge = import (pkgs-stable.path + "/nixos/modules/programs/clash-verge.nix") {
+    inherit lib;
+    pkgs = pkgs-stable;
+    config = {
+      inherit (config) networking;
+      programs.clash-verge = cfg.clashVerge;
+    };
+  };
 in
 {
+  options.vr.proxy.clashVerge = verge.options.programs.clash-verge;
   options.vr.proxy.backend = lib.mkOption {
     type = lib.types.enum [
       "clash-verge"
@@ -43,17 +56,16 @@ in
   };
 
   config = lib.mkMerge [
-    (lib.mkIf (cfg.backend == "clash-verge") {
-      programs.clash-verge = {
-        enable = true;
-        # The default pkgs.clash-verge-rev: unstable caught up with the 2.5.2
-        # that 9ee947dc took from nixpkgs-master, and master now fails to build
-        # it (aws-lc-sys wants a system AWS-LC since nixpkgs #577681).
-        autoStart = false;
+    verge.config
+    {
+      vr.proxy.clashVerge = {
+        enable = cfg.backend == "clash-verge";
         serviceMode = true;
         tunMode = true;
       };
-    })
+      # Keep the desktop client installed even when another backend is active.
+      environment.systemPackages = lib.optional (!cfg.clashVerge.enable) cfg.clashVerge.package;
+    }
     (lib.mkIf (cfg.backend == "mihomo") {
       modules.networking.mihomo.enable = true;
     })

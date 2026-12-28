@@ -1,7 +1,6 @@
 {
   config,
   myvars,
-  pkgs,
   ...
 }:
 let
@@ -10,7 +9,7 @@ let
   configDir = "${myvars.repoRoot or "${config.home.homeDirectory}/nix-vault"}/home/base/tui/tuios";
 in
 {
-  home.packages = [ pkgs.tuios ];
+  programs.tuios.enable = true;
 
   xdg.configFile."tuios/config.toml".source =
     config.lib.file.mkOutOfStoreSymlink "${configDir}/config.toml";

@@ -9,7 +9,6 @@
     gnomeExtensions.kimpanel
     gnomeExtensions.user-themes
     gnome-screenshot-portal
-    clash-verge-rev
     clash-nyanpasu
     # hiddify-app
     # flclash was removed from nixpkgs (low usage / unmaintained). Keep
