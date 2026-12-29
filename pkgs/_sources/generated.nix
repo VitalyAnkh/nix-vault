@@ -16,13 +16,13 @@
   };
   source-codex-desktop-linux = {
     pname = "source-codex-desktop-linux";
-    version = "52c01e85ed062a1faa7a0a232a64f3baebf09263";
+    version = "807bc884d8007ef15418e069f65a4b5316cb74db";
     src = fetchFromGitHub {
       owner = "ilysenko";
       repo = "codex-desktop-linux";
-      rev = "52c01e85ed062a1faa7a0a232a64f3baebf09263";
+      rev = "807bc884d8007ef15418e069f65a4b5316cb74db";
       fetchSubmodules = false;
-      sha256 = "sha256-HTv3qlC14KZzIP5OMMg2aeO2p/RlO6wMlR9X4DaCDRE=";
+      sha256 = "sha256-c1eHVO5ZZCqq4BcCvgOnHKw+BQ5Mb4yvMvY0nZ4hT8o=";
     };
   };
   source-emacs-lsp-booster = {
@@ -74,18 +74,18 @@
   };
   source-grok-build-aarch64-linux = {
     pname = "source-grok-build-aarch64-linux";
-    version = "5c09263f429eb7cf507fe340eafd085d06af34b3/linux/arm64/Cursor-3.36.17-aarch64";
+    version = "f95ea8356c851019b59cc1c68184dccdb45b10a9/linux/arm64/Cursor-3.36.19-aarch64";
     src = fetchurl {
-      url = "https://downloads.cursor.com/production/5c09263f429eb7cf507fe340eafd085d06af34b3/linux/arm64/Cursor-3.36.17-aarch64.AppImage";
-      sha256 = "sha256-r4eWn2Rp2/jvJXIpywWj9MxyrsU+vdMhBPsxj5lA1Gg=";
+      url = "https://downloads.cursor.com/production/f95ea8356c851019b59cc1c68184dccdb45b10a9/linux/arm64/Cursor-3.36.19-aarch64.AppImage";
+      sha256 = "sha256-grDDtJ+5FzEOQkrBwuZNmqU2UXw9cICh97P1UdNC24c=";
     };
   };
   source-grok-build-x86_64-linux = {
     pname = "source-grok-build-x86_64-linux";
-    version = "5c09263f429eb7cf507fe340eafd085d06af34b3/linux/x64/Cursor-3.36.17-x86_64";
+    version = "f95ea8356c851019b59cc1c68184dccdb45b10a9/linux/x64/Cursor-3.36.19-x86_64";
     src = fetchurl {
-      url = "https://downloads.cursor.com/production/5c09263f429eb7cf507fe340eafd085d06af34b3/linux/x64/Cursor-3.36.17-x86_64.AppImage";
-      sha256 = "sha256-vkliWqt3oQG5TXYoQagaabMc9HmRXxdwOQbcGenzkFg=";
+      url = "https://downloads.cursor.com/production/f95ea8356c851019b59cc1c68184dccdb45b10a9/linux/x64/Cursor-3.36.19-x86_64.AppImage";
+      sha256 = "sha256-bKm8tkyY1FGAZkjw/AToOjiwGbEmIWAeR/BHKQGhjyE=";
     };
   };
   source-nutstore-client = {
@@ -114,13 +114,13 @@
   };
   source-warp-terminal = {
     pname = "source-warp-terminal";
-    version = "7df5de9aeb6a5c78db9f4f8211f11eed93469bc6";
+    version = "37ef90c8f83fcbbce6bb9a5df6ad7889744085c3";
     src = fetchFromGitHub {
       owner = "warpdotdev";
       repo = "Warp";
-      rev = "7df5de9aeb6a5c78db9f4f8211f11eed93469bc6";
+      rev = "37ef90c8f83fcbbce6bb9a5df6ad7889744085c3";
       fetchSubmodules = false;
-      sha256 = "sha256-vUaceAX0iT+DbYOoWHrjkEy/bSLdZgQ5P6njWMfo9I0=";
+      sha256 = "sha256-LvAw7IhSgl7p45dV1fjLUJXYMmiG6HQkR31FE1KNS5U=";
     };
   };
 }
