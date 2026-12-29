@@ -1781,6 +1781,24 @@ Emacs 上游新增的 `igc-tests-finalization-2`
 - UU Remote 升至 0.2.93，含 `3f137d9c`
   的关机指令解析修复。账号模式下可从设备列表发起远程重启或关机，无需进入远控桌面，权限仍由 polkit 决定。884 项测试通过、18 项忽略。EVA 仍启用服务，MUON 仍只安装，未重启服务。
 
+### 2026-12-29：复核上游并更新桌面软件和 AI 工具
+
+基线 `0d32d7e4` 已包含 `ryan/main` 的
+`5d55f426`，没有新增的 AI 主机、Darwin 或 Justfile 改动，不创建空合并。
+
+- 复核 12 项 nvfetcher 来源和手动固定的包。Warp 更新到 `37ef90c8`，保留本地快捷键补丁。社区版 Codex
+  Desktop 更新到 `807bc884`（26.1218.102019），内置 Computer Use
+  Linux 仍为 0.7.77。cua-driver 升至 0.88.0。
+- Bambu Studio 稳定版仍为 02.09.02.65，保留共享 Zink 封装。Doom core 仍为
+  `49213b43`，保留子模块。Firefox 更新到
+  `0c48680c`，只推进它自己的 nixpkgs。EVA、MUON 默认用 Nightly 164.0a1（构建号
+  `20261228214803`），保留 Developer Edition 163.0b7。Astra 频道不变。
+- `llm-agents` 更新到 `22ff4c18`，11 个 Linux 输出均通过 Numtide 签名验证。Antigravity CLI、Grok
+  CLI、Grok Bot 和 Orca 分别升至 1.6.5、2.0.31、1.16.0 和 1.4.326，其余 7 个输出未变。Grok
+  Build 桌面版单独更新两种架构的官方 AppImage 至 3.36.19；独立的 Magpie 升至 0.1.7976。
+- UU
+  Remote 升至 0.2.96，改进多屏切换、解码和 Windows 剪贴板。907 项测试通过、18 项忽略。EVA 仍启用服务，MUON 仍只安装，不重启服务。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
