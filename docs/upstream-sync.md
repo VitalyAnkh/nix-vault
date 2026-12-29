@@ -156,9 +156,9 @@ SSH 完成。
    cd /tmp/nv-merge && git merge ryan/main
    ```
 
-   这个 worktree 中提交时不会运行 pre-commit 钩子：`core.hooksPath` 是相对路径
-   `.git/hooks`，而链接的 worktree 中 `.git` 是文件。提交前手动对改动的文件运行
-   `.pre-commit-config.yaml` 中的 nixfmt、prettier 和 typos。
+   不要只根据 `core.hooksPath` 判断钩子是否启用。`prek`
+   也能通过 Git 配置注册钩子，链接的 worktree 同样会运行。若提示缺少
+   `.pre-commit-config.yaml`，在该工作区进入开发环境生成配置，或在检查规则未变化时链接主工作区已生成的配置。未安装钩子时，提交前手动对改动的文件运行 nixfmt、prettier 和 typos。
 
 4. **推到 eva 的独立分支，在 eva 上用单独的 worktree 验证。** 不要动 eva 自己的
    `~/nix-vault`：那里可能有未提交的改动，或者正在运行的 agent 会话。被检出的分支不能被推送覆盖，所以推到
@@ -1798,6 +1798,18 @@ Emacs 上游新增的 `igc-tests-finalization-2`
   Build 桌面版单独更新两种架构的官方 AppImage 至 3.36.19；独立的 Magpie 升至 0.1.7976。
 - UU
   Remote 升至 0.2.96，改进多屏切换、解码和 Windows 剪贴板。907 项测试通过、18 项忽略。EVA 仍启用服务，MUON 仍只安装，不重启服务。
+
+### 2026-12-29 晚：更新 Nightly、Magpie 和 cua-driver
+
+`0c16404f` 已包含上游 `5d55f426`，没有新的主机或命令改动。复核 12 项 nvfetcher 来源，生成文件不变。
+
+- Firefox 更新到 `728189a0`，只推进它自己的 nixpkgs。Linux 默认仍为 Nightly 164.0a1（构建号
+  `20261229094315`），保留 Developer Edition 163.0b7。用临时配置验证了 Nightly 无头渲染。
+- Magpie 单独升至 0.1.7988。cua-driver 按 `cua-driver-rs-v0.88.1`
+  的 Linux 发行包更新，保留原有服务命令，不切换到同版本号的 Nightly。
+- `llm-agents` 仍为 `22ff4c18`，11 个 Linux 输出未变，均通过 Numtide 签名验证。Grok
+  Build 桌面版仍为官方 3.36.19，UU Remote 仍为 0.2.96，Bambu Studio 稳定版仍为 02.09.02.65，Doom
+  core 仍为 `49213b43`。
 
 ## 常见问题
 
