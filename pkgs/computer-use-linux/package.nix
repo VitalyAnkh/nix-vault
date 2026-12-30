@@ -6,17 +6,17 @@
   libxkbcommon,
 }:
 let
-  version = "0.7.77";
+  version = "0.7.78";
 
   # Use the upstream GNU release for each Linux architecture.
   assets = {
     x86_64-linux = {
       target = "x86_64-unknown-linux-gnu";
-      hash = "sha256-mnzbtEs0LjAxiTdW5PM4CjIn9Zonobzs3RH07B2xzYg=";
+      hash = "sha256-JbI5P7QLJCRM3eCbgrtl4rXCjcWmvN+BgrC/+KAPcio=";
     };
     aarch64-linux = {
       target = "aarch64-unknown-linux-gnu";
-      hash = "sha256-wviisiaXgq9Yxbdh9wDNCdCpynd2Q3CT4fk9FE/5RQI=";
+      hash = "sha256-KhQgzE8Z8L7gYzUpcbi04MV1E+O3C6X4tyuxd4kqDhs=";
     };
   };
 
