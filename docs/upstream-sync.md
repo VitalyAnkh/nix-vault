@@ -1811,6 +1811,25 @@ Emacs 上游新增的 `igc-tests-finalization-2`
   Build 桌面版仍为官方 3.36.19，UU Remote 仍为 0.2.96，Bambu Studio 稳定版仍为 02.09.02.65，Doom
   core 仍为 `49213b43`。
 
+### 2026-12-30：更新 Warp、UU Remote、Doom 和桌面工具
+
+`610270b9` 已包含 `ryan/main` 的
+`5d55f426`。没有新的 AI 主机、Darwin 或 Justfile 改动，不创建空合并。
+
+- 复核 12 项 nvfetcher 来源，只有 Warp 更新到 `4636c671`，保留本地快捷键补丁。Bambu Studio
+  稳定版仍为 02.09.02.65，沿用共享 Zink 封装。手动固定的独立 Computer Use Linux 和 cua-driver
+  分别升至 0.7.78 和 0.88.2，均通过 MCP 握手。社区版 Codex Desktop 内置的后端仍随其源码，为 0.7.77。
+- UU Remote 升至 0.2.97，修复 Windows 控制端下载停在 0% 的问题，支持通过文本通道切换到桌面。
+  909 项测试通过，18 项忽略。EVA 仍启用服务，MUON 仍只安装。
+- Doom core 更新到 `e7852306`，保留子模块和 straight 依赖补丁。用 Emacs IGC 在临时目录验证了
+  `doom help sync`、钩子顺序、版本比较和上下文恢复。
+- Firefox 更新到 `4d2e8014`，只推进它自己的 nixpkgs。Linux 默认 Nightly 164.0a1（构建号
+  `20261229222836`）通过无头渲染验证，保留 Developer Edition 163.0b7。Astra 频道不变。
+- `llm-agents` 更新到 `db0755f1`。ZCode 4.2.3、Grok Bot 1.16.1、Orca 1.4.327、DSH 0.4.0-rc.2、
+  MiniMax Code 0.9.4 和 OpenCode
+  2.7.0 来自 Numtide 缓存，其余 5 个 Linux 输出未变，全部 11 个通过验签。
+  Grok Build 桌面版仍为官方 3.36.19，独立的 Magpie 升至 0.1.8045。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
