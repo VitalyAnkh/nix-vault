@@ -1853,6 +1853,23 @@ ISO 测试。没有 AI 主机、Darwin 或 Justfile 改动，不把 Aquamarine �
 `-5` 在 MPS 下失败：终结器运行时已无法从弱键表取回它引用的键。最新的非 MPS 修复不覆盖此情况。
 保留上游 IGC，不修改回收顺序或测试。原生编译、Doom 初始化、LSP Booster 测试通过。
 
+### 2027-01-01：更新 Roxy、Nightly、Magpie 和 Antigravity 桌面入口
+
+从 `4283cf64` 复核，`ryan/main` 仍为已合入的 `0df8d80c`，没有新提交。以下版本以北京时间
+00:03 的复核为准。
+
+- 12 项 nvfetcher 来源中只有 RoxyBrowser 升至 4.1.7。版本查询重定向到返回 403 的阿里云对象，
+  继续从厂商的 Vultr 地址下载。独立下载与 nvfetcher 的 SHA-256 一致，DEB 和包内应用版本匹配。
+  Bambu Studio 仍为稳定版 02.09.02.65，沿用共享 Zink 封装。UU Remote 仍为 0.2.98，
+  Doom core 仍为 `e7852306`，保留子模块和 straight 补丁。
+- Firefox 更新到 `982cd601`，只推进其私有 nixpkgs。Linux 默认 Nightly 164.0a1（构建号
+  `20261231094419`），保留 Developer Edition 163.0b7。Magpie 独立升至 0.1.8144。
+- `llm-agents` 更新到 `8d72f831`。11 个 Linux 输出均通过 Numtide 验签，只有 Antigravity Hub
+  2.43.1 的输出变化。[上游 #14564](https://github.com/numtide/llm-agents.nix/pull/14564)
+  将桌面入口和窗口类名对齐到 `antigravity-app`。用 EVA 和 MUON 的构建产物验证了
+  `antigravity://` 由新入口处理，`antigravity-ide://` 仍交给 IDE。Grok Build 桌面版继续跟随官方
+  AppImage（3.37.9），与 `llm-agents.grok` 的终端版分开。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
