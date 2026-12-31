@@ -1830,6 +1830,29 @@ Emacs 上游新增的 `igc-tests-finalization-2`
   2.7.0 来自 Numtide 缓存，其余 5 个 Linux 输出未变，全部 11 个通过验签。
   Grok Build 桌面版仍为官方 3.36.19，独立的 Magpie 升至 0.1.8045。
 
+### 2026-12-31：合并 Aquamarine 运行时电源管理修复，更新桌面与 AI 工具
+
+从 `78439a1c` 合入 `ryan/main` 的 `5d55f426..0df8d80c`。#554 在双 R9700 上试用 BACO，#555
+因系统休眠卡死恢复 `amdgpu.runpm=0`，回归测试改为要求只有这一项。保留两次提交、测量记录及本地安装
+ISO 测试。没有 AI 主机、Darwin 或 Justfile 改动，不把 Aquamarine 的硬件参数移到 EVA 或 MUON。
+
+- 12 项 nvfetcher 来源中更新 5 项：Emacs IGC `180bfd64`、Warp `9a7a2114`、社区版 Codex Desktop
+  `4a882755` 和两种架构的 Grok Build 3.37.9。桌面版仍来自官方 AppImage，不是 `llm-agents.grok`。
+  Codex 内置 Computer Use 为 0.7.78；独立的 Computer Use Linux、cua-driver 分别为 0.7.81、0.91.0。
+- `llm-agents` 更新到 `7fd9a79b`，11 个 Linux 输出均通过验签。Numtide 缓存提供了 5 个更新：
+  Antigravity CLI 1.6.7、Grok Bot 1.17.0、Kimi 2.12.0、Orca 1.4.328 和 ZCode 4.2.4。
+  Grok CLI 仍为 2.0.31，Antigravity Hub 仍为 2.43.1。Magpie 独立升至 0.1.8112。
+- Firefox 更新到 `a3563e8c`，只推进其私有 nixpkgs。Linux 默认 Nightly 164.0a1（构建号
+  `20261230204114`），保留 Developer Edition 163.0b7。Astra 频道不变。Bambu Studio 稳定版仍为
+  02.09.02.65，沿用共享 Zink 封装。Doom core 仍为 `e7852306`。
+- UU Remote 0.2.98 新增原生 Wayland 图片剪贴板同步，GNOME Portal 仍只支持文本。
+  925 项测试通过，18 项忽略。EVA 仍启用服务，MUON 仍只安装。
+
+[Emacs #82530](https://debbugs.gnu.org/cgi/bugreport.cgi?bug=82530)：同一套上游 IGC 默认测试，旧版
+`b290fa8f` 通过 12/15，新版通过 14/15。新版修复了 `igc-tests-finalization-2` 至 `-4`，但
+`-5` 在 MPS 下失败：终结器运行时已无法从弱键表取回它引用的键。最新的非 MPS 修复不覆盖此情况。
+保留上游 IGC，不修改回收顺序或测试。原生编译、Doom 初始化、LSP Booster 测试通过。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
