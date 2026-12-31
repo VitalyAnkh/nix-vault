@@ -1870,6 +1870,26 @@ ISO 测试。没有 AI 主机、Darwin 或 Justfile 改动，不把 Aquamarine �
   `antigravity://` 由新入口处理，`antigravity-ide://` 仍交给 IDE。Grok Build 桌面版继续跟随官方
   AppImage（3.37.9），与 `llm-agents.grok` 的终端版分开。
 
+### 2027-01-01 清晨：更新 Emacs IGC、Warp、Codex Desktop、Orca 和 Magpie
+
+从 `b0f750cb` 复核，`ryan/main` 仍为已合入的 `0df8d80c`，没有新的 AI 主机或 Darwin
+改动。以下版本以北京时间 05:27 的复核为准。
+
+- 12 项 nvfetcher 来源中更新了 3 项。Emacs IGC 到
+  [`769f77e8`](https://github.com/emacs-mirror/emacs/commit/769f77e8659e6807b3e869ef38e0fb85d8db52e7)，
+  用 GC 句柄保留终结器回调。用同一份上游测试和 JSON 语法库对照，`180bfd64` 通过 15/18，
+  新版通过 18/18，修复了上次记录的 `igc-tests-finalization-5`，新增的 `-6` 和 `-8` 也不再失败。
+  Emacs 仍为 32.0.50，原生编译、隔离的 Doom 初始化和 7 项 LSP Booster 测试通过。
+- Warp OSS 到 `9d7a0640`，更新网关模型设置和私有仓库克隆错误提示，保留本地快捷键补丁。
+  社区版 Codex Desktop 到 `4567ac01`，修复下载中断后的清理及录制回放的运行目录权限，
+  应用仍为 26.1218.102019。19 项 Warp 设置测试及 86 项社区版回归测试通过。
+- `llm-agents` 到 `03b6432a`。11 个已安装的 Linux 输出均通过 Numtide 验签，只有 Orca
+  从 1.4.328 升至 1.4.329。Grok Build 桌面版仍为官方 AppImage 3.37.9。Magpie 独立升级到
+  0.1.8163，核对了 8 项发布哈希。EVA 和 MUON 均构建通过，启动和持久化配置不变。
+
+UU Remote 0.2.98、Bambu Studio 稳定版 02.09.02.65、Doom core `e7852306` 和 Firefox `982cd601`
+均未变。Linux 仍默认使用 Nightly（`20261231094419`），保留 Developer Edition 163.0b7。
+
 ## 常见问题
 
 **GitHub HTTPS 拉取 git
