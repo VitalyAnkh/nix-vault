@@ -72,12 +72,12 @@
       "name": null,
       "owner": "emacs-mirror",
       "repo": "emacs",
-      "rev": "180bfd64fdd98173df1ca9caab65806f9de4bfe7",
-      "sha256": "sha256-b8BDfjxSWX20pnGKKQkQ2MJpSaDjp4IyXS0crl6qv0g=",
+      "rev": "769f77e8659e6807b3e869ef38e0fb85d8db52e7",
+      "sha256": "sha256-WbErAqFCa0qdnZtKoYeOamYce9JWE4lTSk6ZOPN2Pgg=",
       "sparseCheckout": [],
       "type": "github"
     },
-    "version": "180bfd64fdd98173df1ca9caab65806f9de4bfe7"
+    "version": "769f77e8659e6807b3e869ef38e0fb85d8db52e7"
   },
   "source-feishu": {
     "cargoLock": null,
