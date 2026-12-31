@@ -273,11 +273,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1798593045,
-        "narHash": "sha256-QPDHyGTw+7JKeJa9S0/RLkE+VmKVu+Nxbzf15VyWcEc=",
+        "lastModified": 1798670410,
+        "narHash": "sha256-ro/j2hXUESTp2FVhwKeLnG4Dp5wjzrX76IdM2Hy6BmI=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "4d2e8014216aaab4eed3c76adaa129184cb74b5d",
+        "rev": "a3563e8c9e62b0eaee1837515b859e92b0a009b1",
         "type": "github"
       },
       "original": {
@@ -687,11 +687,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1798591932,
-        "narHash": "sha256-inRW780cLXf/HKJIc36nohC/+FEbwHvyKMM4xelxG3k=",
+        "lastModified": 1798708862,
+        "narHash": "sha256-z9L4Z82QuLVfNgQolYUc3DYiSfTL2CO/3V9zt44kUF8=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "db0755f1ded9795ba4164ece803a1e8b6e42cc6d",
+        "rev": "7fd9a79bb16e1ce2b0276dc489aa00168353f8bb",
         "type": "github"
       },
       "original": {
@@ -707,11 +707,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798596816,
-        "narHash": "sha256-oD+td2Z/YgvgiEet7yeqZiOPbnWJ0LM4TK77UNOeYrU=",
+        "lastModified": 1798710866,
+        "narHash": "sha256-wiNU6BoPb4X7XbCcTIiu/Ssd08TVsPG65TCBslXIvYw=",
         "owner": "yetone",
         "repo": "magpie-releases",
-        "rev": "420db89809e7e129083ee72fffc44056f01993e0",
+        "rev": "723719d6b7164a711cd891c5ae141760647c5921",
         "type": "github"
       },
       "original": {
@@ -1136,11 +1136,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1798556937,
-        "narHash": "sha256-+MtIdFOrkm0NkMte4320Wn+gmpuCHyvsm5HVfGaBh2M=",
+        "lastModified": 1798643810,
+        "narHash": "sha256-lCwV4ujBYWCsohxC/Jy+tYiahTT3ZVkz1/FxD32eztY=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c0eafb79b26b6750abc8e131123b2c407ecdcc4b",
+        "rev": "b81e9f8b143b78e7e088b77540d808d900dcaf88",
         "type": "github"
       },
       "original": {
@@ -1606,11 +1606,11 @@
         "systems": "systems_5"
       },
       "locked": {
-        "lastModified": 1798575415,
-        "narHash": "sha256-69XI2lZP1tLD4gz4ijxszimtmfdsyWwqBUQu7W1ZgeE=",
+        "lastModified": 1798633108,
+        "narHash": "sha256-jjcLH9IIwZ6LLb0uK6O8kq9/QaY0hzfsGO3hqNyIs4g=",
         "owner": "VallierDev",
         "repo": "uu-remote-linux",
-        "rev": "fdbd47ec30c411e9e7d80583aa841a06d8c7a41d",
+        "rev": "267f9ac4cdf1d99c00cbaa9a47013bbd26a0810e",
         "type": "github"
       },
       "original": {
