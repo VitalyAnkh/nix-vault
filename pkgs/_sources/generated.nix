@@ -106,10 +106,10 @@
   };
   source-roxy-browser = {
     pname = "source-roxy-browser";
-    version = "4.1.6";
+    version = "4.1.7";
     src = fetchurl {
-      url = "https://sgp1.vultrobjects.com/roxybrowseross/private/package/app/Linux/x64/4.1.6/RoxyBrowser_x64_4.1.6.deb";
-      sha256 = "sha256-HSDReDx6gXwvJOFzSgD8whQCk/4cWI6Gt9oliq8khZE=";
+      url = "https://sgp1.vultrobjects.com/roxybrowseross/private/package/app/Linux/x64/4.1.7/RoxyBrowser_x64_4.1.7.deb";
+      sha256 = "sha256-5BwNjAiwzT7tgqEAKWX2feN5kmlbmjgiwMXxS6PT7kI=";
     };
   };
   source-warp-terminal = {

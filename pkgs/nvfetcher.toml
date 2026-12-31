@@ -27,8 +27,8 @@ fetch.github = "ilysenko/codex-desktop-linux"
 [source-roxy-browser]
 src.httpheader = "https://dl.roxybrowser.com/app-download/Linux-64-latest"
 src.regex = "RoxyBrowser_x64_([0-9]+\\.[0-9]+\\.[0-9]+)\\.deb"
-# The latest-download link redirects here; the old Aliyun OSS path now serves
-# another file for every version.
+# Use the redirect only for version discovery. It can point to an inaccessible
+# Aliyun object; the versioned DEB is also available from the vendor's Vultr bucket.
 fetch.url = "https://sgp1.vultrobjects.com/roxybrowseross/private/package/app/Linux/x64/$ver/RoxyBrowser_x64_$ver.deb"
 
 [source-nutstore-client]

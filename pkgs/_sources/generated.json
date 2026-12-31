@@ -184,11 +184,11 @@
     "pinned": false,
     "src": {
       "name": null,
-      "sha256": "sha256-HSDReDx6gXwvJOFzSgD8whQCk/4cWI6Gt9oliq8khZE=",
+      "sha256": "sha256-5BwNjAiwzT7tgqEAKWX2feN5kmlbmjgiwMXxS6PT7kI=",
       "type": "url",
-      "url": "https://sgp1.vultrobjects.com/roxybrowseross/private/package/app/Linux/x64/4.1.6/RoxyBrowser_x64_4.1.6.deb"
+      "url": "https://sgp1.vultrobjects.com/roxybrowseross/private/package/app/Linux/x64/4.1.7/RoxyBrowser_x64_4.1.7.deb"
     },
-    "version": "4.1.6"
+    "version": "4.1.7"
   },
   "source-warp-terminal": {
     "cargoLock": null,
